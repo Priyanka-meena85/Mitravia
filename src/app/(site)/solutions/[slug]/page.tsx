@@ -29,8 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.metaTitle,
     description: s.metaDescription,
     keywords: s.keywords,
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     alternates: { canonical: `/solutions/${s.slug}` },
-    openGraph: { url: `/solutions/${s.slug}`, title: s.metaTitle, description: s.metaDescription },
+    openGraph: {
+      type: "website",
+      url: `/solutions/${s.slug}`,
+      title: s.metaTitle,
+      description: s.metaDescription,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: s.metaTitle }],
+    },
+    twitter: { card: "summary_large_image", title: s.metaTitle, description: s.metaDescription, images: ["/opengraph-image"] },
   };
 }
 
@@ -150,13 +158,27 @@ export default async function SolutionPage({ params }: Props) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: s.metaTitle,
-          serviceType: s.name,
-          description: s.metaDescription,
-          url: `${site.url}/solutions/${s.slug}`,
-          provider: { "@id": `${site.url}/#organization` },
-          areaServed: ["IN", "Worldwide"],
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": `${site.url}/solutions/${s.slug}#service`,
+              name: s.metaTitle,
+              serviceType: s.name,
+              description: s.metaDescription,
+              url: `${site.url}/solutions/${s.slug}`,
+              provider: { "@id": `${site.url}/#organization` },
+              areaServed: ["IN", "Worldwide"],
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${site.url}/solutions/${s.slug}#faq`,
+              mainEntity: s.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: { "@type": "Answer", text: faq.a },
+              })),
+            },
+          ],
         }}
       />
       <CTA title={`Build your ${s.name.split(" ")[0].toLowerCase()} product`} />

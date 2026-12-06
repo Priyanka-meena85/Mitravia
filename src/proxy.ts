@@ -5,12 +5,26 @@ const PUBLIC = new Set(["/admin/login", "/api/admin/login"]);
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "";
+  const proto = req.headers.get("x-forwarded-proto");
+  const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1");
+
+  // Force HTTPS in production behind TLS-terminating proxies when accessed over plain HTTP.
+  if (process.env.NODE_ENV === "production" && !isLocal && proto === "http") {
+    const httpsUrl = req.nextUrl.clone();
+    httpsUrl.protocol = "https:";
+    return NextResponse.redirect(httpsUrl, 301);
+  }
+
+  if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
+    return NextResponse.next();
+  }
+
   const isApi = pathname.startsWith("/api/");
 
   // CSRF: state-changing admin requests must come from this site.
   if (isApi && !["GET", "HEAD", "OPTIONS"].includes(req.method)) {
     const origin = req.headers.get("origin");
-    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
     if (!origin || new URL(origin).host !== host) {
       return NextResponse.json({ error: "Cross-site request blocked." }, { status: 403 });
     }
@@ -27,4 +41,6 @@ export async function proxy(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/admin/:path*", "/api/admin/:path*"] };
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon).*)"],
+};

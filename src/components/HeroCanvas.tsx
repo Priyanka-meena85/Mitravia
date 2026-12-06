@@ -19,6 +19,7 @@ export default function HeroCanvas() {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     if (w.requestIdleCallback) w.requestIdleCallback(() => setReady(true));

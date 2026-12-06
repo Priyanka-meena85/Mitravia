@@ -1,0 +1,86 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Cookie, X } from "lucide-react";
+
+const STORAGE_KEY = "mv-cookie-consent";
+
+function persistConsent(choice: "all" | "essential") {
+  try {
+    localStorage.setItem(STORAGE_KEY, choice);
+  } catch {}
+  const secure = typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `mv_consent=${choice}; path=/; max-age=15552000; SameSite=Lax${secure}`;
+}
+
+export default function CookieBanner() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) setVisible(true);
+    } catch {
+      setVisible(true);
+    }
+    const onReopen = () => setVisible(true);
+    window.addEventListener("mv:open-cookie-banner", onReopen);
+    return () => window.removeEventListener("mv:open-cookie-banner", onReopen);
+  }, []);
+
+  if (!visible) return null;
+
+  const choose = (choice: "all" | "essential") => {
+    persistConsent(choice);
+    setVisible(false);
+  };
+
+  return (
+    <aside
+      aria-label="Cookie consent"
+      className="fixed bottom-24 left-3 right-3 z-50 mx-auto max-w-xl rounded-[1.5rem] border border-white/15 bg-ink-2/95 p-4 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:bottom-5 sm:left-auto sm:right-5 sm:p-5"
+    >
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet/20 text-violet">
+          <Cookie className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-sm font-semibold text-white">Your privacy &amp; cookies</p>
+            <button
+              type="button"
+              onClick={() => choose("essential")}
+              aria-label="Use essential cookies only and close"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-fog transition hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-fog">
+            We use essential storage for theme preferences and form security. Accept all to enable optional analytics.{" "}
+            <Link href="/privacy" className="text-cyan underline-offset-4 hover:underline">
+              Privacy Policy
+            </Link>
+          </p>
+          <div className="mt-3.5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => choose("all")}
+              className="btn-primary !px-4 !py-2 !text-xs"
+            >
+              Accept all
+            </button>
+            <button
+              type="button"
+              onClick={() => choose("essential")}
+              className="btn-ghost !px-4 !py-2 !text-xs"
+            >
+              Essential only
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}

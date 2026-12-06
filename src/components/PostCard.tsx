@@ -15,7 +15,7 @@ export default function PostCard({ post, featured = false }: { post: PostMeta; f
       {post.coverImage && (
         <div className={`relative overflow-hidden ${featured ? "h-60 md:h-full md:min-h-[320px]" : "h-48"}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.coverImage} alt={post.coverAlt ?? ""} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={post.coverImage} alt={post.coverAlt || `${post.title} cover image`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-2/80 to-transparent" />
         </div>
       )}

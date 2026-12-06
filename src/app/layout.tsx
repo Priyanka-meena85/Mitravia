@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, Caveat } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-const hand = Caveat({ subsets: ["latin"], variable: "--font-handwritten", display: "swap" });
 
 // Runs before first paint so there is no flash of the wrong theme. Dark is the brand default.
 const themeScript = `try{var t=localStorage.getItem("mv-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}`;
@@ -32,7 +31,18 @@ export const metadata: Metadata = {
   authors: [{ name: site.founder.name, url: site.founder.portfolio }],
   creator: site.founder.name,
   publisher: site.name,
-  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/apple-icon",
+  },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": "/feed.xml",
+      "text/plain": "/llms.txt",
+    },
+  },
   openGraph: {
     type: "website",
     locale: site.locale,
@@ -40,11 +50,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — Next.js & Node.js Product Engineering Studio`,
     description: site.description,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} product engineering studio` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — Product Engineering Studio`,
     description: site.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -59,7 +71,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${serif.variable} ${hand.variable}`}>
+    <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

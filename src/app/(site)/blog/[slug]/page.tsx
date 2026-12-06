@@ -36,10 +36,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       modifiedTime: post.updated,
       authors: [post.author],
-      ...(post.coverImage ? { images: [{ url: post.coverImage, alt: post.coverAlt ?? post.title }] } : {}),
+      images: post.coverImage
+        ? [{ url: post.coverImage, alt: post.coverAlt ?? post.title }]
+        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: post.title }],
       tags: post.tags,
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [post.coverImage ?? "/opengraph-image"],
+    },
   };
 }
 
@@ -80,7 +87,7 @@ export default async function PostPage({ params }: Props) {
             <div className="container-x relative mt-12 max-w-5xl">
               <div className="ring-gradient overflow-hidden rounded-[2rem]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={post.coverImage} alt={post.coverAlt ?? post.title} className="aspect-[16/8] w-full object-cover" />
+                <img src={post.coverImage} alt={post.coverAlt ?? post.title} loading="eager" decoding="async" fetchPriority="high" className="aspect-[16/8] w-full object-cover" />
               </div>
             </div>
           )}
@@ -132,15 +139,19 @@ export default async function PostPage({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
+          "@id": `${site.url}/blog/${post.slug}#article`,
           headline: post.title,
           description: post.description,
           datePublished: post.date,
           dateModified: post.updated,
-          mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-          ...(post.coverImage ? { image: post.coverImage.startsWith("/") ? `${site.url}${post.coverImage}` : post.coverImage } : {}),
+          mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/blog/${post.slug}` },
+          image: post.coverImage
+            ? (post.coverImage.startsWith("/") ? `${site.url}${post.coverImage}` : post.coverImage)
+            : `${site.url}/opengraph-image`,
           keywords: post.tags.join(", "),
           articleSection: post.category,
-                    inLanguage: "en-IN",
+          inLanguage: "en-IN",
+          wordCount: post.html.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length,
           author: { "@type": "Person", name: post.author, url: `${site.url}/about` },
           publisher: { "@id": `${site.url}/#organization` },
         }}

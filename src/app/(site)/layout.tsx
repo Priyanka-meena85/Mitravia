@@ -2,6 +2,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
 import JsonLd from "@/components/JsonLd";
+import MobileActionBar from "@/components/MobileActionBar";
+import CookieBanner from "@/components/CookieBanner";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { getAllPosts } from "@/lib/blog";
@@ -60,6 +62,29 @@ const graph = {
       name: site.name,
       inLanguage: "en-IN",
       publisher: { "@id": orgId },
+      potentialAction: [
+        {
+          "@type": "ReserveAction",
+          name: "Book a free 30-minute demo",
+          target: `${site.url}/book-demo`,
+        },
+        {
+          "@type": "CommunicateAction",
+          name: "Contact Mitravia",
+          target: `${site.url}/contact`,
+        },
+      ],
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${site.url}/#webpage`,
+      url: site.url,
+      name: `${site.name} — Next.js & Node.js Product Engineering Studio`,
+      description: site.description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": orgId },
+      primaryImageOfPage: `${site.url}/opengraph-image`,
     },
   ],
 };
@@ -74,6 +99,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <CursorGlow />
       <Header latest={latest} />
       <main id="main" className="relative z-10">{children}</main>
+      <CookieBanner />
+      <MobileActionBar />
       <Footer />
       <JsonLd data={graph} />
     </>

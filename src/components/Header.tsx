@@ -273,7 +273,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                       <div className="relative h-20 overflow-hidden" style={{ background: `linear-gradient(120deg, ${p.cover[0]}55, ${p.cover[1]}33), var(--color-ink-2)` }}>
                         {p.coverImage && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.coverImage} alt="" className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105" />
+                          <img src={p.coverImage} alt={p.title} loading="lazy" decoding="async" className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105" />
                         )}
                         <span className="absolute bottom-2 left-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/90 backdrop-blur" data-theme="dark">{p.category}</span>
                       </div>

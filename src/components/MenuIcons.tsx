@@ -1,12 +1,14 @@
 import {
-  Building2, Cloud, Cpu, CreditCard, Database, Factory, Glasses, Handshake, LineChart, MapPin,
+  Bot, Building2, Cloud, Cpu, CreditCard, Database, Factory, Glasses, Handshake, LineChart, MapPin,
   MessageCircle, Plug, Rocket, Search, ShieldCheck, Stethoscope, UtensilsCrossed,
 } from "lucide-react";
 import type { SolutionIcon as SI } from "@/lib/solutions";
 import type { IntegrationIcon as II } from "@/lib/integrations";
+import type { ProjectIconName as PI } from "@/lib/projects";
 
 const sol = { stethoscope: Stethoscope, handshake: Handshake, utensils: UtensilsCrossed, glasses: Glasses, building: Building2, factory: Factory, rocket: Rocket, search: Search };
 const int = { message: MessageCircle, shield: ShieldCheck, card: CreditCard, database: Database, chart: LineChart, cloud: Cloud, pin: MapPin, cpu: Cpu, plug: Plug };
+const proj = { stethoscope: Stethoscope, handshake: Handshake, factory: Factory, bot: Bot, utensils: UtensilsCrossed, glasses: Glasses, building: Building2 };
 
 export const SolutionIcon = ({ name, className = "h-4 w-4" }: { name: SI; className?: string }) => {
   const I = sol[name];
@@ -14,6 +16,10 @@ export const SolutionIcon = ({ name, className = "h-4 w-4" }: { name: SI; classN
 };
 export const IntegrationIcon = ({ name, className = "h-4 w-4" }: { name: II; className?: string }) => {
   const I = int[name];
+  return <I className={className} />;
+};
+export const ProjectIcon = ({ name, className = "h-4 w-4" }: { name: PI; className?: string }) => {
+  const I = proj[name];
   return <I className={className} />;
 };
 

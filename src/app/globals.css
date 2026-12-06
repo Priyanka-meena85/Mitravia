@@ -18,7 +18,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-serif), ui-serif, Georgia, serif;
-  --font-hand: var(--font-handwritten), "Segoe Script", cursive;
+  --font-hand: var(--font-serif), "Segoe Script", cursive;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-marquee: marquee 40s linear infinite;
@@ -98,10 +98,10 @@
   --color-ink: #f5f5fb;
   --color-ink-2: #ffffff;
   --color-ink-3: #eeeef8;
-  --color-fog: #5b5c78;
+  --color-fog: #52536e;
   --color-snow: #14152e;
   --color-line: rgba(14, 15, 36, 0.09);
-  --color-gold: #a8741a;
+  --color-gold: #8a5d10;
 
   --grid-line: rgba(14, 15, 36, 0.055);
   --glow-1: rgba(139, 92, 246, 0.14);

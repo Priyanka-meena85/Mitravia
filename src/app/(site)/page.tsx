@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "lucide-react";
 import HeroCanvas from "@/components/HeroCanvas";
-import { Greeting, HeroChat, Squiggle, Typewriter } from "@/components/HeroHuman";
-import { IconTile, IntegrationIcon, SolutionIcon } from "@/components/MenuIcons";
+import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
+import { IconTile, IntegrationIcon, ProjectIcon, SolutionIcon } from "@/components/MenuIcons";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import Counter from "@/components/Counter";
@@ -19,6 +20,25 @@ import { solutions } from "@/lib/solutions";
 import { integrationGroups } from "@/lib/integrations";
 import { getAllPosts } from "@/lib/blog";
 
+export const metadata: Metadata = {
+  title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
+  description:
+    "Customize a proven web platform or build a new product from scratch with Mitravia. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    url: "/",
+    title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
+    description:
+      "Customize a proven web platform or build a new product from scratch with Mitravia. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
+    description:
+      "Customize a proven web platform or build a new product from scratch with Mitravia.",
+  },
+};
+
 export default async function Home() {
   const flagships = projects.filter((p) => p.flagship);
   const posts = (await getAllPosts()).slice(0, 3);
@@ -26,48 +46,45 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28">
+      <section className="relative flex min-h-[calc(100svh-24px)] items-center overflow-hidden pb-24 pt-24 sm:min-h-[760px] sm:pb-16 sm:pt-28">
         <div aria-hidden className="absolute inset-0 grid-bg" />
         <div aria-hidden className="absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full bg-violet/15 blur-[120px]" />
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-7">
             <div className="rise"><Greeting /></div>
 
-            <p className="hand rise mt-7 text-3xl text-gold sm:text-4xl" style={{ animationDelay: "80ms" }}>
+            <p className="hand rise mt-5 text-2xl text-gold sm:mt-7 sm:text-4xl" style={{ animationDelay: "80ms" }}>
               Namaste 🙏 I’m Priyanka — founder of Mitravia
             </p>
 
-            <h1 className="rise mt-3 max-w-[760px] text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
-              The right web system for{" "}
+            <h1 className="rise mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
+              Web apps built around{" "}
               <span className="relative inline-block">
                 <span className="font-display font-normal italic tracking-normal text-gradient">how you work.</span>
                 <Squiggle className="-bottom-2 h-3" />
               </span>
             </h1>
 
-            <p className="rise mt-8 max-w-xl text-base leading-relaxed text-fog sm:text-lg" style={{ animationDelay: "240ms" }}>
-              Start with one of our proven platforms and customize it, or bring a completely new idea. Mitravia means <em className="text-white not-italic underline decoration-violet/60 decoration-2 underline-offset-4">friend</em> — so we build with you, step by step. No jargon, no hand-offs.
+            <p className="rise mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg" style={{ animationDelay: "240ms" }}>
+              Customize a proven platform or create a completely new product. You work directly with one founder-engineer from first call to launch.
             </p>
 
-            <p className="rise mt-6 text-lg text-white/90 sm:text-xl" style={{ animationDelay: "300ms" }}>
-              I’ve built for{" "}
-              <Typewriter words={["clinics", "service marketplaces", "restaurants", "eyewear stores", "rental platforms", "industrial teams", "your idea ✨"]} />
-            </p>
-
-            <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "360ms" }}>
+            <div className="rise mt-7 sm:mt-9" style={{ animationDelay: "360ms" }}>
               <Link href="/book-demo" className="btn-primary !px-7 !py-3.5">
-                Let’s talk — it’s free <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link href="/work" className="btn-ghost !px-7 !py-3.5">
-                See what I’ve built <ArrowRight className="h-4 w-4" />
+                Start with a free call <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
             <div className="rise mt-10 flex flex-col gap-5 sm:flex-row sm:items-center" style={{ animationDelay: "420ms" }}>
               <div className="flex -space-x-2.5" aria-hidden>
                 {projects.slice(0, 5).map((p) => (
-                  <span key={p.slug} className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink font-display text-base italic" style={{ background: `linear-gradient(135deg, ${p.hue[0]}, ${p.hue[1]})`, color: "#fff" }}>
-                    {p.name.charAt(0)}
+                  <span
+                    key={p.slug}
+                    title={p.name}
+                    className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink text-white shadow-sm"
+                    style={{ background: `linear-gradient(135deg, ${p.hue[0]}, ${p.hue[1]})` }}
+                  >
+                    <ProjectIcon name={p.icon} className="h-4 w-4" />
                   </span>
                 ))}
                 <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-ink-3 text-xs font-medium text-white">+{projects.length - 5}</span>
@@ -85,7 +102,7 @@ export default async function Home() {
 
           {/* Right: floating orb, chat card and a sticky note */}
           <div className="relative lg:col-span-5 lg:h-[640px]">
-            <div className="pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(closest-side,#000_62%,transparent)] lg:pointer-events-auto lg:-left-24 lg:-top-24 lg:bottom-auto lg:right-auto lg:h-[480px] lg:w-[480px] lg:opacity-100">
+            <div className="pointer-events-none absolute inset-0 hidden opacity-50 [mask-image:radial-gradient(closest-side,#000_62%,transparent)] lg:pointer-events-auto lg:-left-24 lg:-top-24 lg:bottom-auto lg:right-auto lg:block lg:h-[480px] lg:w-[480px] lg:opacity-100">
               <HeroCanvas />
             </div>
             <div className="relative z-10 flex justify-center lg:absolute lg:bottom-0 lg:right-0 lg:justify-end">
@@ -109,14 +126,13 @@ export default async function Home() {
         </div>
       </section>
 
-      
 {/* PEDIGREE MARQUEE */}
       <section aria-label="Experience" className="relative border-y border-white/[0.06] py-7">
         <p className="sr-only">Engineering experience across</p>
         <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
           <ul className="flex shrink-0 animate-marquee items-center gap-14 pr-14">
             {[...pedigree, ...pedigree].map((p, i) => (
-              <li key={i} aria-hidden={i >= pedigree.length} className="flex items-center gap-14 whitespace-nowrap font-display text-2xl italic text-white/45">
+              <li key={i} aria-hidden={i >= pedigree.length} className="flex items-center gap-14 whitespace-nowrap font-display text-2xl italic text-white/60">
                 {p}
                 <span className="h-1.5 w-1.5 rounded-full bg-violet/60" />
               </li>

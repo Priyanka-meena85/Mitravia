@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
+import CookieSettingsButton from "./CookieSettingsButton";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
 import { site, nav } from "@/lib/site";
 import { services } from "@/lib/services";
@@ -78,8 +79,14 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/[0.06]">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-fog sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 pb-24 text-xs text-fog sm:flex-row sm:pb-6">
           <p>© {new Date().getFullYear()} {site.name}. Founded by {site.founder.name}.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white">Terms of Use</Link>
+            <CookieSettingsButton />
+            <Link href="/llms.txt" className="hover:text-white">llms.txt</Link>
+          </div>
           <p>Designed & engineered in {site.location.city}, India.</p>
         </div>
       </div>

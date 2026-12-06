@@ -1,8 +1,11 @@
+export type ProjectIconName = "stethoscope" | "handshake" | "factory" | "bot" | "utensils" | "glasses" | "building";
+
 export type Project = {
   slug: string;
   name: string;
   title: string;
   category: "Healthcare" | "Marketplace" | "SEO & AEO" | "Automation" | "Hospitality" | "Retail" | "PropTech";
+  icon: ProjectIconName;
   flagship?: boolean;
   year: string;
   summary: string;
@@ -14,6 +17,8 @@ export type Project = {
   metrics: { value: string; label: string }[];
   stack: string[];
   live?: string;
+  /** Whether the external live site allows cross-origin iframe embedding */
+  embeddable?: boolean;
   github?: string;
   /** two-stop gradient used for the 3D card art */
   hue: [string, string];
@@ -26,6 +31,7 @@ export const projects: Project[] = [
     name: "AroClin",
     title: "AroClin — Multi-Speciality Clinic & OPD Portal",
     category: "Healthcare",
+    icon: "stethoscope",
     flagship: true,
     year: "2026",
     summary:
@@ -52,6 +58,7 @@ export const projects: Project[] = [
     ],
     stack: ["Tailwind CSS", "JavaScript", "REST APIs", "Firebase Auth", "PWA", "AI", "WhatsApp Automation"],
     live: "https://arolin.vercel.app/",
+    embeddable: false,
     github: "https://github.com/Priyanka-meena85/aroclin",
     hue: ["#8b5cf6", "#22d3ee"],
     relatedPost: "multi-role-rbac-healthcare-portal",
@@ -61,6 +68,7 @@ export const projects: Project[] = [
     name: "KaamMitra",
     title: "KaamMitra — Bharat-First Service Marketplace",
     category: "Marketplace",
+    icon: "handshake",
     flagship: true,
     year: "2026",
     summary:
@@ -87,6 +95,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS", "Vercel"],
     live: "https://kaammitra-blue.vercel.app/",
+    embeddable: true,
     github: "https://github.com/Priyanka-meena85/kaammitra",
     hue: ["#8b5cf6", "#e9c46a"],
     relatedPost: "preventing-idor-with-server-side-state-machines",
@@ -96,6 +105,7 @@ export const projects: Project[] = [
     name: "ForgeFlow",
     title: "ForgeFlow — Industrial SEO & AEO Engine",
     category: "SEO & AEO",
+    icon: "factory",
     flagship: true,
     year: "2026",
     summary:
@@ -122,6 +132,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "JSON-LD", "AEO / SEO", "Closed-loop QA", "Vercel"],
     live: "https://forgeflow-three-khaki.vercel.app/",
+    embeddable: false,
     github: "https://github.com/Priyanka-meena85/forgeflow",
     hue: ["#22d3ee", "#8b5cf6"],
     relatedPost: "answer-engine-optimization-guide",
@@ -131,6 +142,7 @@ export const projects: Project[] = [
     name: "AI Content Engine",
     title: "AI Content Automation Engine",
     category: "Automation",
+    icon: "bot",
     flagship: true,
     year: "2026",
     summary:
@@ -165,6 +177,7 @@ export const projects: Project[] = [
     name: "RestoNexa",
     title: "RestoNexa — Complete Restaurant OS",
     category: "Hospitality",
+    icon: "utensils",
     year: "2026",
     summary:
       "A zero-commission restaurant operating system: geofenced QR ordering, kitchen display, inventory, loyalty and multi-branch reports.",
@@ -190,6 +203,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA", "Vercel"],
     live: "https://restrosutra-demo.vercel.app/",
+    embeddable: false,
     github: "https://github.com/Priyanka-meena85/restrosutra-demo",
     hue: ["#22d3ee", "#e9c46a"],
   },
@@ -198,6 +212,7 @@ export const projects: Project[] = [
     name: "The Optical Hub",
     title: "The Optical Hub — Eyewear Store & Admin",
     category: "Retail",
+    icon: "glasses",
     year: "2026",
     summary:
       "A full-stack eyewear store with virtual try-on, lens price calculator, prescription vault and an AI optical assistant.",
@@ -223,6 +238,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     live: "https://theopticalhub.vercel.app/",
+    embeddable: true,
     github: "https://github.com/Priyanka-meena85/THE-OPTICAL-HUB",
     hue: ["#8b5cf6", "#22d3ee"],
   },
@@ -231,6 +247,7 @@ export const projects: Project[] = [
     name: "RentMitraa",
     title: "RentMitraa — Verified Zero-Brokerage Rentals",
     category: "PropTech",
+    icon: "building",
     year: "2026",
     summary:
       "A zero-brokerage home and shop rental platform for Delhi-NCR with locality search, scorecards, token lock and digital agreements.",
@@ -256,6 +273,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "Tailwind CSS", "Node.js"],
     live: "https://rentmitra-ruby.vercel.app/",
+    embeddable: true,
     github: "https://github.com/Priyanka-meena85/rentmitra",
     hue: ["#e9c46a", "#22d3ee"],
   },

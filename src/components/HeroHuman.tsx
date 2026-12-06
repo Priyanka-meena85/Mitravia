@@ -12,6 +12,7 @@ export function Greeting() {
   const [now, setNow] = useState<{ text: string; time: string; emoji: string } | null>(null);
 
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     const tick = () => {
       const d = new Date();
       const parts = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }).formatToParts(d);
@@ -43,39 +44,6 @@ export function Greeting() {
   );
 }
 
-/** Types out each phrase, pauses, deletes, moves on. Shows the first phrase statically for reduced-motion users. */
-export function Typewriter({ words }: { words: string[] }) {
-  const [i, setI] = useState(0);
-  const [n, setN] = useState(words[0].length);
-  const [deleting, setDeleting] = useState(true);
-  const [still, setStill] = useState(true);
-
-  useEffect(() => {
-    setStill(reduced());
-  }, []);
-
-  useEffect(() => {
-    if (still) return;
-    const word = words[i];
-    let t: ReturnType<typeof setTimeout>;
-    if (!deleting && n === word.length) t = setTimeout(() => setDeleting(true), 1700);
-    else if (deleting && n === 0) {
-      t = setTimeout(() => {
-        setDeleting(false);
-        setI((x) => (x + 1) % words.length);
-      }, 250);
-    } else t = setTimeout(() => setN((x) => x + (deleting ? -1 : 1)), deleting ? 35 : 70);
-    return () => clearTimeout(t);
-  }, [n, deleting, i, words, still]);
-
-  return (
-    <span className="whitespace-nowrap">
-      <span className="font-display italic text-gradient">{words[i].slice(0, n)}</span>
-      <span aria-hidden className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.18em] animate-blink bg-violet" />
-    </span>
-  );
-}
-
 type Msg = { from: "me" | "you"; text: string };
 const script: Msg[] = [
   { from: "you", text: "Hi! I have an idea for our clinic, but we need our own booking flow 🏥" },
@@ -100,6 +68,11 @@ export function HeroChat() {
   const [typing, setTyping] = useState(false);
 
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) {
+      setShown(0);
+      setTyping(false);
+      return;
+    }
     if (reduced()) {
       setShown(script.length);
       return;

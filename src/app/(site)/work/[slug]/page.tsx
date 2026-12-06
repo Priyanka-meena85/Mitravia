@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
-import { ProjectArt } from "@/components/ProjectCard";
+import ProjectPreview from "@/components/ProjectPreview";
 import { GithubIcon } from "@/components/Icons";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
@@ -25,10 +25,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: `${p.title} — Case Study`,
-    description: `${p.summary} ${p.outcome}`,
+    description: `${p.summary} ${p.outcome}`.slice(0, 160),
     keywords: [p.name, p.category, ...p.stack],
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { url: `/work/${p.slug}`, type: "article", title: p.title, description: p.summary },
+    openGraph: {
+      url: `/work/${p.slug}`,
+      type: "article",
+      title: p.title,
+      description: p.summary,
+      publishedTime: `${p.year}-01-01`,
+      images: [{ url: `/work/${p.slug}/opengraph-image`, width: 1200, height: 630, alt: `${p.name} case study by Mitravia` }],
+    },
+    twitter: { card: "summary_large_image", title: p.title, description: p.summary, images: [`/work/${p.slug}/opengraph-image`] },
   };
 }
 
@@ -63,8 +72,8 @@ export default async function ProjectPage({ params }: Props) {
       <section className="container-x mt-8">
         <Reveal>
           <TiltCard className="rounded-[2.5rem]" intensity={4}>
-            <div className="ring-gradient relative h-[340px] overflow-hidden rounded-[2.5rem] sm:h-[460px]">
-              <ProjectArt p={p} index={idx} />
+            <div className="ring-gradient relative h-[420px] overflow-hidden rounded-[2.5rem] sm:h-[560px]">
+              <ProjectPreview project={p} index={idx} interactive />
             </div>
           </TiltCard>
         </Reveal>
@@ -137,15 +146,24 @@ export default async function ProjectPage({ params }: Props) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          name: p.title,
-          description: p.summary,
-          url: `${site.url}/work/${p.slug}`,
-          dateCreated: p.year,
-          creator: { "@id": `${site.url}/#founder` },
-          publisher: { "@id": `${site.url}/#organization` },
-          keywords: p.stack.join(", "),
-          ...(p.live ? { sameAs: p.live } : {}),
+          "@graph": [
+            {
+              "@type": "Article",
+              "@id": `${site.url}/work/${p.slug}#article`,
+              headline: p.title,
+              name: p.title,
+              description: p.summary,
+              url: `${site.url}/work/${p.slug}`,
+              datePublished: `${p.year}-01-01`,
+              dateModified: `${p.year}-01-01`,
+              author: { "@id": `${site.url}/#founder` },
+              creator: { "@id": `${site.url}/#founder` },
+              publisher: { "@id": `${site.url}/#organization` },
+              mainEntityOfPage: `${site.url}/work/${p.slug}`,
+              keywords: p.stack.join(", "),
+              ...(p.live ? { sameAs: p.live } : {}),
+            },
+          ],
         }}
       />
       <CTA title={`Want a product like ${p.name}?`} />
