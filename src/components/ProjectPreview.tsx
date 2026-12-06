@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink, Globe, RotateCw } from "lucide-react";
 import { ProjectArt } from "./ProjectArt";
 import { ProjectIcon } from "./MenuIcons";
+import WorkflowTreeAnimation from "./WorkflowTreeAnimation";
 import type { Project } from "@/lib/projects";
 
 const DESKTOP_W = 1280;
@@ -34,6 +35,7 @@ export default function ProjectPreview({
   const [scale, setScale] = useState(0.45);
 
   const canEmbed = Boolean(project.live && project.embeddable);
+  const hasWorkflow = project.preview === "workflow";
   const host = hostOf(project.live);
 
   useEffect(() => {
@@ -89,6 +91,11 @@ export default function ProjectPreview({
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Live embed
             </span>
+          ) : hasWorkflow ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet/40 bg-violet/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-violet">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
+              Live workflow
+            </span>
           ) : (
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-fog">
               {project.live ? "External app" : "Pipeline"}
@@ -135,7 +142,11 @@ export default function ProjectPreview({
 
       {/* Preview body */}
       <div ref={wrapRef} className="relative flex-1 overflow-hidden">
-        <ProjectArt p={project} index={index} />
+        {hasWorkflow ? (
+          <WorkflowTreeAnimation interactive={interactive} />
+        ) : (
+          <ProjectArt p={project} index={index} />
+        )}
 
         {canEmbed && inView && !showArt && (
           interactive ? (

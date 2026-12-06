@@ -19,6 +19,8 @@ export type Project = {
   live?: string;
   /** Whether the external live site allows cross-origin iframe embedding */
   embeddable?: boolean;
+  /** Built-in interactive visualization when there is no external web UI */
+  preview?: "workflow";
   github?: string;
   /** two-stop gradient used for the 3D card art */
   hue: [string, string];
@@ -168,6 +170,7 @@ export const projects: Project[] = [
       { value: "0", label: "Runtime queries" },
     ],
     stack: ["Node.js", "JSON-LD", "XML Sitemaps", "QA Scripts", "SEO"],
+    preview: "workflow",
     github: "https://github.com/Priyanka-meena85/auto-fill-json-data",
     hue: ["#e9c46a", "#8b5cf6"],
     relatedPost: "automating-50-seo-pages-a-day-with-nodejs",
