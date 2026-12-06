@@ -3,8 +3,8 @@ export const site = {
   legalName: "Mitravia",
   tagline: "Engineering fast, secure, search-ready web platforms.",
   description:
-    "Mitravia is a product engineering studio founded by Priyanka Meena. We design and build fast Next.js & Node.js platforms — SaaS products, multi-role portals, marketplaces and automated SEO pipelines — for businesses that want to grow online.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia.com").replace(/\/$/, ""),
+    "Mitravia is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia-mu.vercel.app").replace(/\/$/, ""),
   locale: "en_IN",
   email: "Priyankameena4656@gmail.com",
   phone: "+91 85039 96575",
@@ -19,6 +19,11 @@ export const site = {
     github: "https://github.com/Priyanka-meena85",
   },
   keywords: [
+    "custom web development",
+    "custom web application development India",
+    "clinic management software",
+    "restaurant ordering system",
+    "marketplace app development",
     "Next.js development agency",
     "Node.js developer India",
     "full-stack developer Jaipur",

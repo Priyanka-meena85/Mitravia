@@ -4,10 +4,19 @@ export type Service = {
   short: string;
   description: string;
   deliverables: string[];
-  icon: "layers" | "server" | "gauge" | "search" | "bot" | "shield";
+  icon: "layers" | "server" | "gauge" | "search" | "bot" | "shield" | "sparkles";
 };
 
 export const services: Service[] = [
+  {
+    id: "custom",
+    title: "Custom Web Development",
+    short: "Got a unique idea? We design and build it from scratch.",
+    description:
+      "You are not limited to the products we have already built. Tell us the problem and we will design, build and launch a web product made for your business — from a booking system or internal tool to a full SaaS platform.",
+    deliverables: ["Discovery & scoping call", "Tailor-made design", "Full-stack build", "Launch & training", "Ongoing support"],
+    icon: "sparkles",
+  },
   {
     id: "web-apps",
     title: "Full-Stack Web Apps & SaaS",

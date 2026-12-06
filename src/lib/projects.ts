@@ -53,7 +53,7 @@ export const projects: Project[] = [
     stack: ["Tailwind CSS", "JavaScript", "REST APIs", "Firebase Auth", "PWA", "AI", "WhatsApp Automation"],
     live: "https://arolin.vercel.app/",
     github: "https://github.com/Priyanka-meena85/aroclin",
-    hue: ["#22d3ee", "#6366f1"],
+    hue: ["#8b5cf6", "#22d3ee"],
     relatedPost: "multi-role-rbac-healthcare-portal",
   },
   {
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS", "Vercel"],
     live: "https://kaammitra-blue.vercel.app/",
     github: "https://github.com/Priyanka-meena85/kaammitra",
-    hue: ["#f59e0b", "#ef4444"],
+    hue: ["#8b5cf6", "#e9c46a"],
     relatedPost: "preventing-idor-with-server-side-state-machines",
   },
   {
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "JSON-LD", "AEO / SEO", "Closed-loop QA", "Vercel"],
     live: "https://forgeflow-three-khaki.vercel.app/",
     github: "https://github.com/Priyanka-meena85/forgeflow",
-    hue: ["#a3e635", "#14b8a6"],
+    hue: ["#22d3ee", "#8b5cf6"],
     relatedPost: "answer-engine-optimization-guide",
   },
   {
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     ],
     stack: ["Node.js", "JSON-LD", "XML Sitemaps", "QA Scripts", "SEO"],
     github: "https://github.com/Priyanka-meena85/auto-fill-json-data",
-    hue: ["#e879f9", "#8b5cf6"],
+    hue: ["#e9c46a", "#8b5cf6"],
     relatedPost: "automating-50-seo-pages-a-day-with-nodejs",
   },
   {
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA", "Vercel"],
     live: "https://restrosutra-demo.vercel.app/",
     github: "https://github.com/Priyanka-meena85/restrosutra-demo",
-    hue: ["#fb923c", "#e11d48"],
+    hue: ["#22d3ee", "#e9c46a"],
   },
   {
     slug: "the-optical-hub",
@@ -224,7 +224,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     live: "https://theopticalhub.vercel.app/",
     github: "https://github.com/Priyanka-meena85/THE-OPTICAL-HUB",
-    hue: ["#38bdf8", "#0ea5e9"],
+    hue: ["#8b5cf6", "#22d3ee"],
   },
   {
     slug: "rentmitraa",
@@ -257,7 +257,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Tailwind CSS", "Node.js"],
     live: "https://rentmitra-ruby.vercel.app/",
     github: "https://github.com/Priyanka-meena85/rentmitra",
-    hue: ["#34d399", "#06b6d4"],
+    hue: ["#e9c46a", "#22d3ee"],
   },
 ];
 

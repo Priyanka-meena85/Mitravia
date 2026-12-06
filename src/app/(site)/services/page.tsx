@@ -27,7 +27,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Engineering that moves"
         accent="the needle."
-        text="Six focused services, one senior engineering standard. Pick one, or let us own your product end-to-end."
+        text="From a custom build to a proven platform we tailor for you. Pick a focused service or let us own your product end-to-end."
       />
 
       <section className="container-x mt-10 space-y-5">

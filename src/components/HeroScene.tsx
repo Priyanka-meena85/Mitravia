@@ -70,10 +70,10 @@ function Satellites() {
     if (group.current) group.current.rotation.y += dt * 0.25;
   });
   const items: [number, number, number, string, number][] = [
-    [2.6, 0.6, 0, "#a78bfa", 0.16],
-    [-2.3, -0.9, 1.2, "#67e8f9", 0.12],
+    [2.6, 0.6, 0, "#8b5cf6", 0.16],
+    [-2.3, -0.9, 1.2, "#22d3ee", 0.12],
     [0.4, 1.5, -2.4, "#e9c46a", 0.09],
-    [-1.2, 1.1, 2.2, "#f0abfc", 0.07],
+    [-1.2, 1.1, 2.2, "#8b5cf6", 0.07],
   ];
   return (
     <group ref={group}>

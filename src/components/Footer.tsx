@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="md:col-span-2">
           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Company</h3>
           <ul className="mt-5 space-y-3 text-sm text-fog">
-            {[...nav, { href: "/blog", label: "Blogs" }, { href: "/articles", label: "Articles" }, { href: "/resources", label: "Resource Center" }, { href: "/faq", label: "FAQ's" }].map((n) => (
+            {[{ href: "/solutions", label: "Solutions" }, { href: "/integrations", label: "Integrations" }, { href: "/custom-web-development", label: "Custom web development" }, ...nav.filter((n) => n.href !== "/services"), { href: "/blog", label: "Blogs" }, { href: "/articles", label: "Articles" }, { href: "/resources", label: "Resource Center" }, { href: "/faq", label: "FAQ's" }].map((n) => (
               <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>
             ))}
             <li><Link className="hover:text-white" href="/book-demo">Book a demo</Link></li>

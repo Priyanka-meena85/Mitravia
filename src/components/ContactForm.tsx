@@ -113,7 +113,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               <>
                 <div>
                   <label className="label" htmlFor="date">Preferred date *</label>
-                  <input className="field [color-scheme:dark]" id="date" name="date" type="date" min={today} required />
+                  <input className="field" id="date" name="date" type="date" min={today} required />
                 </div>
                 <div>
                   <label className="label" htmlFor="slot">Preferred time *</label>

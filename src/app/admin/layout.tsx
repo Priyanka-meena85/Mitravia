@@ -6,5 +6,10 @@ export const metadata: Metadata = {
 };
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // The admin panel is always dark, whatever theme the public site is using.
+  return (
+    <div data-theme="dark" className="min-h-screen bg-ink text-snow">
+      {children}
+    </div>
+  );
 }

@@ -41,7 +41,7 @@ export default function ProjectCard({ p, index, large = false }: { p: Project; i
 export function ProjectArt({ p, index }: { p: Project; index: number }) {
   const [a, b] = p.hue;
   return (
-    <div className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 20% 0%, ${a}55, transparent 55%), radial-gradient(90% 90% at 100% 100%, ${b}66, transparent 60%), #0a0a14` }}>
+    <div data-theme="dark" className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 20% 0%, ${a}55, transparent 55%), radial-gradient(90% 90% at 100% 100%, ${b}66, transparent 60%), #0a0a14` }}>
       <div className="absolute inset-0 grid-bg opacity-70" />
       <div
         className="absolute left-1/2 top-1/2 h-[140%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 transition-transform duration-[1.2s] group-hover:rotate-45"

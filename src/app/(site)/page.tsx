@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "lucide-react";
 import HeroCanvas from "@/components/HeroCanvas";
+import { Greeting, HeroChat, Squiggle, Typewriter } from "@/components/HeroHuman";
+import { IconTile, IntegrationIcon, SolutionIcon } from "@/components/MenuIcons";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import Counter from "@/components/Counter";
@@ -13,6 +15,8 @@ import CTA from "@/components/CTA";
 import { faqs, pedigree, site, stats, testimonials } from "@/lib/site";
 import { services, process } from "@/lib/services";
 import { projects } from "@/lib/projects";
+import { solutions } from "@/lib/solutions";
+import { integrationGroups } from "@/lib/integrations";
 import { getAllPosts } from "@/lib/blog";
 
 export default async function Home() {
@@ -22,64 +26,91 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-28">
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28">
         <div aria-hidden className="absolute inset-0 grid-bg" />
-        <div className="container-x relative grid items-center gap-8 lg:grid-cols-12">
+        <div aria-hidden className="absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full bg-violet/15 blur-[120px]" />
+        <div className="container-x relative grid items-center gap-12 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-7">
-            <div className="rise" style={{ animationDelay: "0ms" }}>
-              <span className="eyebrow">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
-                </span>
-                Booking new projects · {new Date().getFullYear()}
+            <div className="rise"><Greeting /></div>
+
+            <p className="hand rise mt-7 text-3xl text-gold sm:text-4xl" style={{ animationDelay: "80ms" }}>
+              Namaste 🙏 I’m Priyanka — founder of Mitravia
+            </p>
+
+            <h1 className="rise mt-3 max-w-[760px] text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
+              The right web system for{" "}
+              <span className="relative inline-block">
+                <span className="font-display font-normal italic tracking-normal text-gradient">how you work.</span>
+                <Squiggle className="-bottom-2 h-3" />
               </span>
+            </h1>
+
+            <p className="rise mt-8 max-w-xl text-base leading-relaxed text-fog sm:text-lg" style={{ animationDelay: "240ms" }}>
+              Start with one of our proven platforms and customize it, or bring a completely new idea. Mitravia means <em className="text-white not-italic underline decoration-violet/60 decoration-2 underline-offset-4">friend</em> — so we build with you, step by step. No jargon, no hand-offs.
+            </p>
+
+            <p className="rise mt-6 text-lg text-white/90 sm:text-xl" style={{ animationDelay: "300ms" }}>
+              I’ve built for{" "}
+              <Typewriter words={["clinics", "service marketplaces", "restaurants", "eyewear stores", "rental platforms", "industrial teams", "your idea ✨"]} />
+            </p>
+
+            <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "360ms" }}>
+              <Link href="/book-demo" className="btn-primary !px-7 !py-3.5">
+                Let’s talk — it’s free <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link href="/work" className="btn-ghost !px-7 !py-3.5">
+                See what I’ve built <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <div className="rise" style={{ animationDelay: "80ms" }}>
-              <h1 className="mt-7 text-[2.9rem] font-semibold leading-[1.0] tracking-[-0.035em] text-white sm:text-7xl xl:text-[5.1rem]">
-                We engineer web products that{" "}
-                <span className="font-display font-normal italic tracking-normal text-gradient">grow</span> your business.
-              </h1>
-            </div>
-            <div className="rise" style={{ animationDelay: "160ms" }}>
-              <p className="mt-7 max-w-xl text-base leading-relaxed text-fog sm:text-lg">
-                {site.name} is a product engineering studio by <Link href="/about" className="text-white underline decoration-violet/60 underline-offset-4 hover:decoration-white">{site.founder.name}</Link>.
-                We build fast, secure Next.js & Node.js platforms — SaaS, portals, marketplaces and SEO engines — that load in under 2.5 seconds and rank on Google.
+
+            <div className="rise mt-10 flex flex-col gap-5 sm:flex-row sm:items-center" style={{ animationDelay: "420ms" }}>
+              <div className="flex -space-x-2.5" aria-hidden>
+                {projects.slice(0, 5).map((p) => (
+                  <span key={p.slug} className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink font-display text-base italic" style={{ background: `linear-gradient(135deg, ${p.hue[0]}, ${p.hue[1]})`, color: "#fff" }}>
+                    {p.name.charAt(0)}
+                  </span>
+                ))}
+                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-ink-3 text-xs font-medium text-white">+{projects.length - 5}</span>
+              </div>
+              <p className="text-sm leading-snug text-fog">
+                <strong className="font-semibold text-white">{projects.length} products live</strong> in production
+                <br />
+                <span className="inline-flex flex-wrap gap-x-4">
+                  <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-violet" /> Free 30-min call</span>
+                  <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-cyan" /> You own the code</span>
+                </span>
               </p>
             </div>
-            <div className="rise" style={{ animationDelay: "240ms" }}>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <Link href="/book-demo" className="btn-primary !px-7 !py-3.5">
-                  Book a free demo <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link href="/work" className="btn-ghost !px-7 !py-3.5">
-                  Explore our work <ArrowRight className="h-4 w-4" />
-                </Link>
+          </div>
+
+          {/* Right: floating orb, chat card and a sticky note */}
+          <div className="relative lg:col-span-5 lg:h-[640px]">
+            <div className="pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(closest-side,#000_62%,transparent)] lg:pointer-events-auto lg:-left-24 lg:-top-24 lg:bottom-auto lg:right-auto lg:h-[480px] lg:w-[480px] lg:opacity-100">
+              <HeroCanvas />
+            </div>
+            <div className="relative z-10 flex justify-center lg:absolute lg:bottom-0 lg:right-0 lg:justify-end">
+              <div className="rise w-full max-w-[360px] lg:[transform:perspective(1200px)_rotateY(-7deg)_rotateX(2deg)]" style={{ animationDelay: "300ms" }}>
+                <HeroChat />
               </div>
             </div>
-            <div className="rise" style={{ animationDelay: "320ms" }}>
-              <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fog">
-                {["Next.js · Node.js · TypeScript", "LCP < 2.5s", "SEO & JSON-LD built in", "Defence-grade security"].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Sparkles className="h-3.5 w-3.5 text-gold" /> {t}
-                  </li>
-                ))}
-              </ul>
+            <div
+              aria-hidden
+              className="hand absolute right-0 top-2 hidden w-44 rounded-sm p-4 text-[1.65rem] leading-[1.05] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)] lg:block"
+              style={{ background: "#e9c46a", color: "#05050a", animation: "sway 6s ease-in-out infinite" }}
+            >
+              no jargon,
+              <br />
+              just honest
+              <br />
+              engineering ✌️
+              <span className="mt-1 block text-right text-xl opacity-70">— P.</span>
             </div>
           </div>
-
-          <div className="pointer-events-none absolute inset-0 opacity-50 lg:pointer-events-auto lg:relative lg:col-span-5 lg:-mr-24 lg:h-[680px] lg:opacity-100 lg:[mask-image:linear-gradient(90deg,transparent,#000_18%)]">
-            <HeroCanvas />
-          </div>
-        </div>
-
-        <div aria-hidden className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-fog md:flex">
-          Scroll
-          <span className="h-10 w-px bg-gradient-to-b from-fog to-transparent" />
         </div>
       </section>
 
-      {/* PEDIGREE MARQUEE */}
+      
+{/* PEDIGREE MARQUEE */}
       <section aria-label="Experience" className="relative border-y border-white/[0.06] py-7">
         <p className="sr-only">Engineering experience across</p>
         <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
@@ -109,7 +140,103 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SERVICES */}
+      {/* STARTING POINTS */}
+      <section className="container-x mt-28">
+        <SectionHeading
+          eyebrow="Your starting point"
+          title="You do not need a blank"
+          accent="page."
+          text="Choose the faster route that fits your idea. We can customize a proven product or design a completely custom system around your workflow."
+          align="center"
+        />
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <Reveal>
+            <Link href="/work" className="ring-gradient group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-[2rem] bg-ink-2 p-8 transition-colors hover:bg-ink-3 sm:p-10">
+              <div aria-hidden className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-cyan/15 blur-[80px]" />
+              <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-cyan">Fastest route</span>
+              <h3 className="relative mt-5 max-w-md text-3xl font-semibold tracking-tight text-white">Customize an existing project</h3>
+              <p className="relative mt-4 max-w-xl text-sm leading-relaxed text-fog">
+                Start with a live clinic, marketplace, restaurant, retail or SaaS foundation, then adapt the design, workflows, integrations and features for your business.
+              </p>
+              <ul className="relative mt-6 grid gap-2 text-sm text-white/85 sm:grid-cols-2">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Proven user journeys</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan" /> Faster delivery</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Live demo available</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Tailored branding</li>
+              </ul>
+              <span className="relative mt-auto inline-flex items-center gap-2 pt-8 font-medium text-white">
+                Explore live projects <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <Link href="/custom-web-development" className="ring-gradient group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-[2rem] bg-ink-2 p-8 transition-colors hover:bg-ink-3 sm:p-10">
+              <div aria-hidden className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-violet/20 blur-[80px]" />
+              <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-violet">Made only for you</span>
+              <h3 className="relative mt-5 max-w-md text-3xl font-semibold tracking-tight text-white">Build something entirely new</h3>
+              <p className="relative mt-4 max-w-xl text-sm leading-relaxed text-fog">
+                Have a unique idea or need to improve an existing website? We design and develop a custom solution around your users, operations, integrations and growth goals.
+              </p>
+              <ul className="relative mt-6 grid gap-2 text-sm text-white/85 sm:grid-cols-2">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Discovery &amp; scoping</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan" /> Custom architecture</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Any API or integration</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Full source ownership</li>
+              </ul>
+              <span className="relative mt-auto inline-flex items-center gap-2 pt-8 font-medium text-white">
+                Share your idea <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* SOLUTIONS */}
+      <section className="container-x mt-36">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="Solutions"
+            title="Built for your"
+            accent="industry."
+            text="Each of these runs in production today. Pick the closest match and we’ll tailor it — or build something entirely new."
+          />
+          <Reveal>
+            <Link href="/solutions" className="btn-ghost shrink-0">All solutions <ArrowRight className="h-4 w-4" /></Link>
+          </Reveal>
+        </div>
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {solutions.map((s, i) => (
+            <Reveal key={s.slug} delay={(i % 4) * 0.06}>
+              <Link href={`/solutions/${s.slug}`} className="ring-gradient group flex h-full flex-col rounded-[1.5rem] bg-ink-2 p-6 transition-colors hover:bg-ink-3">
+                <IconTile size="h-11 w-11"><SolutionIcon name={s.icon} className="h-5 w-5" /></IconTile>
+                <h3 className="mt-5 text-lg font-semibold text-white">{s.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fog">{s.short}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm text-white/80">
+                  Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-5">
+          <Link href="/custom-web-development" className="ring-gradient group relative flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-ink-2 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div aria-hidden className="absolute -left-10 -top-16 h-52 w-52 rounded-full bg-violet/25 blur-[90px]" />
+            <div aria-hidden className="absolute -bottom-16 right-10 h-52 w-52 rounded-full bg-cyan/15 blur-[90px]" />
+            <div className="relative">
+              <p className="hand text-3xl text-gold">Don’t see your industry?</p>
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                We build <span className="font-display font-normal italic text-gradient">custom</span> web products from scratch.
+              </p>
+              <p className="mt-2 max-w-xl text-sm text-fog">Schools, gyms, logistics, NGOs, internal tools, brand-new ideas — if it runs in a browser, we can build it.</p>
+            </div>
+            <span className="btn-primary relative shrink-0"><Sparkles className="h-4 w-4" /> Share your idea</span>
+          </Link>
+        </Reveal>
+      </section>
+
+      
+{/* SERVICES */}
       <section className="container-x mt-36">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
@@ -164,7 +291,36 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* PROCESS */}
+      {/* INTEGRATIONS */}
+      <section className="container-x mt-36">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="Integrations"
+            title="Plugs into the tools you"
+            accent="already use."
+            text="WhatsApp, AI, payments, sign-in, databases, search tools and your existing software — wired in properly. Don’t see it here? We can connect almost any API or build a custom bridge."
+          />
+          <Reveal>
+            <Link href="/integrations" className="btn-ghost shrink-0">All integrations <ArrowRight className="h-4 w-4" /></Link>
+          </Reveal>
+        </div>
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {integrationGroups.map((g, i) => (
+            <Reveal key={g.id} delay={(i % 3) * 0.05}>
+              <Link href={`/integrations#${g.id}`} className="group flex h-full items-start gap-4 rounded-[1.5rem] border border-white/[0.07] p-5 transition hover:border-white/25 hover:bg-white/[0.02]">
+                <IconTile><IntegrationIcon name={g.icon} /></IconTile>
+                <span>
+                  <span className="block font-medium text-white">{g.name}</span>
+                  <span className="text-sm text-fog">{g.short}</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      
+{/* PROCESS */}
       <section className="container-x mt-36">
         <SectionHeading eyebrow="How we work" title="A clear path from idea to" accent="launch." align="center" />
         <div className="relative mt-16 grid gap-6 md:grid-cols-4">
