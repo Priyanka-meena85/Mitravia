@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import Faq from "@/components/Faq";
+import CTA from "@/components/CTA";
+import { faqs } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "FAQ — Pricing, Timelines, Process & SEO",
+  description:
+    "Answers to common questions about working with Mitravia: what we build, the tech stack, SEO and Google rankings, timelines, pricing and how to get started.",
+  alternates: { canonical: "/faq" },
+  openGraph: { url: "/faq" },
+};
+
+const more = [
+  { q: "Do you work with clients outside India?", a: "Yes. We're based in Jaipur and work remotely with clients worldwide. Calls are scheduled to suit your time zone and all collaboration happens over video, chat and a live preview link." },
+  { q: "How much does a project cost?", a: "It depends on scope. A marketing website starts well under ₹1 lakh, while multi-role web apps and SaaS MVPs are priced per milestone. After the free demo call you get a fixed, itemised proposal — no surprises." },
+  { q: "Do I own the code?", a: "Yes. You get full ownership of the source code, repository and deployment accounts once the project is paid for." },
+  { q: "Can I update my website content myself?", a: "Yes. We can include an admin panel — like the one powering this blog — so you can publish posts, edit pages and upload images without touching code." },
+  { q: "Do you offer support after launch?", a: "Yes. Every project includes a post-launch support window, and we offer monthly plans for updates, monitoring, SEO content and new features." },
+];
+
+export default function FaqPage() {
+  return (
+    <>
+      <PageHero
+        crumbs={[{ name: "FAQ", href: "/faq" }]}
+        eyebrow="FAQ's"
+        title="Questions,"
+        accent="answered."
+        text="Everything you might want to know before starting a project. Can't find your answer? Ask us directly."
+      />
+      <section className="container-x mt-6">
+        <Reveal><Faq items={[...faqs, ...more]} /></Reveal>
+      </section>
+      <CTA title="Still have a question?" />
+    </>
+  );
+}

@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
+import Logo from "./Logo";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
+import { site, nav } from "@/lib/site";
+import { services } from "@/lib/services";
+import { projects } from "@/lib/projects";
+
+export default function Footer() {
+  return (
+    <footer className="relative mt-32 border-t border-white/[0.06]">
+      <div className="pointer-events-none absolute inset-x-0 -top-px mx-auto h-px max-w-4xl bg-gradient-to-r from-transparent via-violet/60 to-transparent" />
+      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Logo />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-fog">{site.description}</p>
+          <div className="mt-6 flex gap-3">
+            {[
+              { href: site.founder.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
+              { href: site.founder.github, label: "GitHub", Icon: GithubIcon },
+              { href: site.whatsapp, label: "WhatsApp", Icon: WhatsappIcon },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener"
+                aria-label={label}
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition hover:border-violet/60 hover:text-white"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="md:col-span-2">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Company</h3>
+          <ul className="mt-5 space-y-3 text-sm text-fog">
+            {[...nav, { href: "/blog", label: "Blogs" }, { href: "/articles", label: "Articles" }, { href: "/resources", label: "Resource Center" }, { href: "/faq", label: "FAQ's" }].map((n) => (
+              <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>
+            ))}
+            <li><Link className="hover:text-white" href="/book-demo">Book a demo</Link></li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Services</h3>
+          <ul className="mt-5 space-y-3 text-sm text-fog">
+            {services.map((s) => (
+              <li key={s.id}><Link className="hover:text-white" href={`/services#${s.id}`}>{s.title}</Link></li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Get in touch</h3>
+          <ul className="mt-5 space-y-3 text-sm text-fog">
+            <li><a className="flex items-center gap-2 hover:text-white" href={`mailto:${site.email}`}><Mail className="h-4 w-4" />{site.email}</a></li>
+            <li><a className="flex items-center gap-2 hover:text-white" href={site.phoneHref}><Phone className="h-4 w-4" />{site.phone}</a></li>
+            <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />{site.location.city}, {site.location.countryName} · Remote worldwide</li>
+          </ul>
+          <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white">Recent work</h3>
+          <ul className="mt-4 flex flex-wrap gap-2 text-xs">
+            {projects.slice(0, 5).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/work/${p.slug}`} className="inline-block rounded-full border border-white/10 px-3 py-1 text-fog hover:border-white/30 hover:text-white">{p.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="container-x relative overflow-hidden">
+        <p aria-hidden className="select-none bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text text-center font-display text-[22vw] leading-[0.8] text-transparent md:text-[16rem]">
+          Mitravia
+        </p>
+      </div>
+
+      <div className="border-t border-white/[0.06]">
+        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-fog sm:flex-row">
+          <p>© {new Date().getFullYear()} {site.name}. Founded by {site.founder.name}.</p>
+          <p>Designed & engineered in {site.location.city}, India.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,154 @@
+export const site = {
+  name: "Mitravia",
+  legalName: "Mitravia",
+  tagline: "Engineering fast, secure, search-ready web platforms.",
+  description:
+    "Mitravia is a product engineering studio founded by Priyanka Meena. We design and build fast Next.js & Node.js platforms — SaaS products, multi-role portals, marketplaces and automated SEO pipelines — for businesses that want to grow online.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia.com").replace(/\/$/, ""),
+  locale: "en_IN",
+  email: "Priyankameena4656@gmail.com",
+  phone: "+91 85039 96575",
+  phoneHref: "tel:+918503996575",
+  whatsapp: "https://wa.me/918503996575",
+  location: { city: "Jaipur", region: "Rajasthan", country: "IN", countryName: "India" },
+  founder: {
+    name: "Priyanka Meena",
+    role: "Founder & Full-Stack Software Engineer",
+    portfolio: "https://priyanka-meena-portfolio-xgl3.vercel.app/",
+    linkedin: "https://www.linkedin.com/in/priyanka-meena-012939255/",
+    github: "https://github.com/Priyanka-meena85",
+  },
+  keywords: [
+    "Next.js development agency",
+    "Node.js developer India",
+    "full-stack developer Jaipur",
+    "SaaS development studio",
+    "web application development",
+    "technical SEO services",
+    "Core Web Vitals optimization",
+    "programmatic SEO",
+    "Answer Engine Optimization",
+    "PWA development",
+    "Priyanka Meena",
+    "Mitravia",
+  ],
+};
+
+export const nav = [
+  { href: "/services", label: "Services" },
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const learnNav = [
+  { href: "/resources", label: "Resource Center", text: "Guides, playbooks and everything in one place", icon: "library" },
+  { href: "/blog", label: "Blogs", text: "Build stories and engineering notes", icon: "pen" },
+  { href: "/articles", label: "Articles", text: "In-depth guides on SEO, speed and security", icon: "book" },
+  { href: "/work", label: "Case Studies", text: "How our live products were built", icon: "briefcase" },
+  { href: "/faq", label: "FAQ's", text: "Pricing, timelines and process answered", icon: "help" },
+  { href: "/contact", label: "Support", text: "Talk to us — we reply within a day", icon: "life" },
+] as const;
+
+export const stats = [
+  { value: 3, suffix: "", label: "Enterprise SaaS products shipped", note: "OxMaint AI, iFactory AI & FleetRabbit" },
+  { value: 7, suffix: "+", label: "Live platforms deployed", note: "Healthcare, marketplace, retail, PropTech" },
+  { value: 50, suffix: "+", label: "Pages / day automated", note: "JSON-to-web SEO pipeline" },
+  { value: 40, suffix: "%", label: "Organic visibility lift", note: "From automated technical SEO" },
+];
+
+export const pedigree = [
+  "JRS Innovation · Enterprise SaaS",
+  "DRDO · Applied Cryptography R&D",
+  "GAIL (India) Ltd. · Anomaly Detection",
+  "OxMaint AI",
+  "iFactory AI",
+  "FleetRabbit",
+  "GEC Ajmer · B.Tech CSE",
+];
+
+export const testimonials = [
+  {
+    quote:
+      "Priyanka is a dependable and thoughtful full-stack engineer who consistently brings a strong sense of ownership to her work.",
+    name: "Karan Singh Rathore",
+    role: "Software Developer, JRS Innovation",
+  },
+  {
+    quote:
+      "During her research internship at DRDO, Priyanka demonstrated exceptional technical acumen.",
+    name: "Internship Supervisor Evaluation",
+    role: "DRDO · Verified Project Review",
+  },
+  {
+    quote:
+      "Priyanka developed a robust water-consumption monitoring and anomaly detection system using Python and SQL.",
+    name: "Engineering Mentor Evaluation",
+    role: "GAIL (India) Limited · Verified Trainee Review",
+  },
+];
+
+export const experience = [
+  {
+    role: "Full-Stack Software Engineering Intern",
+    org: "JRS Innovation Pvt. Ltd.",
+    period: "Feb 2026 – Present",
+    place: "Jaipur, Rajasthan",
+    points: [
+      "Built REST APIs on Node.js/Express and Next.js (SSR/ISR) frontends across 3 live SaaS platforms — OxMaint AI, iFactory AI and FleetRabbit.",
+      "Raised Lighthouse Performance to 85+ with LCP under 2.5s and CLS under 0.1.",
+      "Built a Node.js content automation pipeline (XML sitemaps, JSON-LD, automated QA) publishing 50+ pages/day and driving a 40% organic traffic surge.",
+      "Shipped internal analytics dashboards on the Google Search Console and Ahrefs APIs.",
+    ],
+  },
+  {
+    role: "Research & Development Intern",
+    org: "DRDO — Defence Research & Development Organisation",
+    period: "Jul 2025 – Sep 2025",
+    place: "New Delhi",
+    points: [
+      "Prototyped a server-client telemetry module under simulated packet loss.",
+      "Benchmarked AES-256, RSA and ECC for latency, throughput and key-exchange overhead; profiled socket I/O.",
+    ],
+  },
+  {
+    role: "Software Engineering Trainee",
+    org: "GAIL (India) Limited",
+    period: "May 2025 – Jul 2025",
+    place: "Jaipur",
+    points: [
+      "Built a Python & SQL industrial water-consumption monitoring pipeline with statistical anomaly detection.",
+      "Delivered near real-time sensor-leak flags and visual dashboards.",
+    ],
+  },
+];
+
+export const skills = {
+  "Frontend": ["Next.js (App Router, SSR/ISR)", "React 19", "TypeScript", "Tailwind CSS", "PWA", "WCAG / ARIA"],
+  "Backend": ["Node.js", "Express", "REST APIs", "MongoDB", "PostgreSQL / SQL", "Firebase"],
+  "Security": ["JWT / OTP auth", "RBAC", "CSRF protection", "IDOR / SQLi hardening", "Applied cryptography"],
+  "Growth & Delivery": ["Core Web Vitals", "Technical SEO & JSON-LD", "AEO", "AI automation", "Vercel & Docker", "GitHub Actions CI"],
+};
+
+export const faqs = [
+  {
+    q: "What kind of projects does Mitravia take on?",
+    a: "We build web products end-to-end: SaaS dashboards, multi-role portals (clinics, restaurants, marketplaces, rentals), e-commerce storefronts, and automated SEO/content pipelines. If it runs in a browser and needs to be fast, secure and discoverable, we can help.",
+  },
+  {
+    q: "Which technologies do you use?",
+    a: "Our core stack is Next.js, React and TypeScript on the frontend, Node.js/Express with MongoDB or PostgreSQL on the backend, and Vercel for deployment. We add Firebase, PWA support, WhatsApp automation and AI assistants where they solve a real problem.",
+  },
+  {
+    q: "Will my website rank on Google?",
+    a: "Every build ships with technical SEO built in: server-rendered pages, semantic HTML, JSON-LD structured data, XML sitemaps, canonical URLs and Core Web Vitals budgets (LCP under 2.5s). Rankings also depend on content and competition, so we help you plan articles and landing pages too.",
+  },
+  {
+    q: "How long does a project take?",
+    a: "A marketing website typically takes 2–3 weeks. A multi-role web app or SaaS MVP usually takes 6–10 weeks. You get a clear timeline with milestones after the discovery call.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Book a free 30-minute demo call. We'll walk through your goals, show relevant live projects, and send a scoped proposal within 48 hours.",
+  },
+];
