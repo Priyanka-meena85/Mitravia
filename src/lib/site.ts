@@ -1,9 +1,9 @@
 export const site = {
-  name: "Mitravia",
-  legalName: "Mitravia",
+  name: "Mitravya",
+  legalName: "Mitravya",
   tagline: "Engineering fast, secure, search-ready web platforms.",
   description:
-    "Mitravia is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
+    "Mitravya is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia-mu.vercel.app").replace(/\/$/, ""),
   locale: "en_IN",
   email: "Priyankameena4656@gmail.com",
@@ -35,7 +35,7 @@ export const site = {
     "Answer Engine Optimization",
     "PWA development",
     "Priyanka Meena",
-    "Mitravia",
+    "Mitravya",
   ],
 };
 
@@ -137,7 +137,7 @@ export const skills = {
 
 export const faqs = [
   {
-    q: "What kind of projects does Mitravia take on?",
+    q: "What kind of projects does Mitravya take on?",
     a: "We build web products end-to-end: SaaS dashboards, multi-role portals (clinics, restaurants, marketplaces, rentals), e-commerce storefronts, and automated SEO/content pipelines. If it runs in a browser and needs to be fast, secure and discoverable, we can help.",
   },
   {

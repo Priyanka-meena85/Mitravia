@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-x-0 -top-px mx-auto h-px max-w-4xl bg-gradient-to-r from-transparent via-violet/60 to-transparent" />
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo />
+          <Logo size="md" showTagline />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-fog">{site.description}</p>
           <div className="mt-6 flex gap-3">
             {[
@@ -59,7 +59,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-fog">
             <li><a className="flex items-center gap-2 hover:text-white" href={`mailto:${site.email}`}><Mail className="h-4 w-4" />{site.email}</a></li>
             <li><a className="flex items-center gap-2 hover:text-white" href={site.phoneHref}><Phone className="h-4 w-4" />{site.phone}</a></li>
-            <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />{site.location.city}, {site.location.countryName} · Remote worldwide</li>
+            <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />{site.location.city}, {site.location.countryName}</li>
           </ul>
           <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white">Recent work</h3>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs">
@@ -74,7 +74,7 @@ export default function Footer() {
 
       <div className="container-x relative overflow-hidden">
         <p aria-hidden className="select-none bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text text-center font-display text-[22vw] leading-[0.8] text-transparent md:text-[16rem]">
-          Mitravia
+          Mitravya
         </p>
       </div>
 

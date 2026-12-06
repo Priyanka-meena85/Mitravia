@@ -8,7 +8,7 @@ import { faqs } from "@/lib/site";
 export const metadata: Metadata = {
   title: "FAQ — Pricing, Timelines, Process & SEO",
   description:
-    "Answers to common questions about working with Mitravia: what we build, the tech stack, SEO and Google rankings, timelines, pricing and how to get started.",
+    "Answers to common questions about working with Mitravya: what we build, the tech stack, SEO and Google rankings, timelines, pricing and how to get started.",
   alternates: { canonical: "/faq" },
   openGraph: { url: "/faq" },
 };

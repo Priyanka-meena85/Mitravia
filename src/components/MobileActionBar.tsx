@@ -16,7 +16,7 @@ export default function MobileActionBar() {
     >
       <a
         href={site.phoneHref}
-        aria-label="Call Mitravia now"
+        aria-label="Call Mitravya now"
         className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-violet px-4 text-base font-semibold text-white"
       >
         <Phone className="h-5 w-5" />

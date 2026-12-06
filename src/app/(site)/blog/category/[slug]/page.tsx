@@ -19,20 +19,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {};
   return {
     title: `${cat.name} — Articles & Insights`,
-    description: cat.description || `Articles and blogs about ${cat.name} from Mitravia.`,
+    description: cat.description || `Articles and blogs about ${cat.name} from Mitravya.`,
     robots: { index: true, follow: true },
     alternates: { canonical: `/blog/category/${cat.slug}` },
     openGraph: {
       type: "website",
       url: `/blog/category/${cat.slug}`,
       title: `${cat.name} — Articles & Insights`,
-      description: cat.description || `Articles and blogs about ${cat.name} from Mitravia.`,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${cat.name} insights by Mitravia` }],
+      description: cat.description || `Articles and blogs about ${cat.name} from Mitravya.`,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${cat.name} insights by Mitravya` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${cat.name} — Articles & Insights`,
-      description: cat.description || `Articles and blogs about ${cat.name} from Mitravia.`,
+      description: cat.description || `Articles and blogs about ${cat.name} from Mitravya.`,
       images: ["/opengraph-image"],
     },
   };

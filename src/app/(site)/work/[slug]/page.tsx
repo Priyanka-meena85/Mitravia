@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: p.title,
       description: p.summary,
       publishedTime: `${p.year}-01-01`,
-      images: [{ url: `/work/${p.slug}/opengraph-image`, width: 1200, height: 630, alt: `${p.name} case study by Mitravia` }],
+      images: [{ url: `/work/${p.slug}/opengraph-image`, width: 1200, height: 630, alt: `${p.name} case study by Mitravya` }],
     },
     twitter: { card: "summary_large_image", title: p.title, description: p.summary, images: [`/work/${p.slug}/opengraph-image`] },
   };

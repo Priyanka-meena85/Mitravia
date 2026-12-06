@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Work — Case Studies & Live Projects",
   description:
-    "Case studies of live platforms built by Mitravia: AroClin clinic portal, KaamMitra marketplace, ForgeFlow AEO engine, AI content automation, RestoNexa restaurant OS, The Optical Hub and RentMitraa.",
+    "Case studies of live platforms built by Mitravya: AroClin clinic portal, KaamMitra marketplace, ForgeFlow AEO engine, AI content automation, RestoNexa restaurant OS, The Optical Hub and RentMitraa.",
   alternates: { canonical: "/work" },
   openGraph: { url: "/work" },
 };
@@ -36,7 +36,7 @@ export default function WorkPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Mitravia — Work",
+          name: "Mitravya — Work",
           url: `${site.url}/work`,
           mainEntity: {
             "@type": "ItemList",

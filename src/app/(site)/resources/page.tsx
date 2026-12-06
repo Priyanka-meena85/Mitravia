@@ -15,7 +15,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Resource Center — Guides, Case Studies & Insights",
   description:
-    "The Mitravia Resource Center: in-depth articles, engineering blogs, case studies of live products and answers to common questions — all in one place.",
+    "The Mitravya Resource Center: in-depth articles, engineering blogs, case studies of live products and answers to common questions — all in one place.",
   alternates: { canonical: "/resources" },
   openGraph: { url: "/resources" },
 };

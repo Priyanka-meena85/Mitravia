@@ -321,7 +321,7 @@ export default function PostEditor({ id }: { id?: string }) {
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-fog">Google preview</h2>
             <div className="mt-4 rounded-xl bg-white p-4 text-left">
               <p className="truncate text-xs text-[#202124]">{SITE_HOST} › blog › {effectiveSlug}</p>
-              <p className="mt-1 line-clamp-2 text-[17px] leading-snug text-[#1a0dab]">{form.title || "Your post title"} | Mitravia</p>
+              <p className="mt-1 line-clamp-2 text-[17px] leading-snug text-[#1a0dab]">{form.title || "Your post title"} | Mitravya</p>
               <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-[#4d5156]">{form.description || "Your meta description appears here. Aim for 120–160 characters that make people want to click."}</p>
             </div>
             <ul className="mt-4 space-y-1.5 text-xs">

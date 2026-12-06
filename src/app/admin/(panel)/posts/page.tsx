@@ -17,7 +17,7 @@ export default function PostsPage() {
   const [cat, setCat] = useState("");
 
   useEffect(() => {
-    document.title = "All posts · Admin | Mitravia";
+    document.title = "All posts · Admin | Mitravya";
     Promise.all([api<Row[]>("/api/admin/posts"), api<Cat[]>("/api/admin/categories")])
       .then(([p, c]) => {
         setPosts(p);

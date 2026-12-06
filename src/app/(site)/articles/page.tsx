@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Articles — In-Depth Guides on SEO, Performance & Security",
   description:
-    "In-depth guides from Mitravia: Answer Engine Optimization, Core Web Vitals for Next.js, technical SEO checklists and secure web architecture.",
+    "In-depth guides from Mitravya: Answer Engine Optimization, Core Web Vitals for Next.js, technical SEO checklists and secure web architecture.",
   alternates: { canonical: "/articles" },
   openGraph: { url: "/articles" },
 };

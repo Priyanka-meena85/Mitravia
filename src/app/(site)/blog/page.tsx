@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Blogs — Build Stories & Engineering Notes",
   description:
-    "The Mitravia blog: behind-the-scenes build stories, case studies and engineering notes on Next.js, Node.js, security and SEO from real client projects.",
+    "The Mitravya blog: behind-the-scenes build stories, case studies and engineering notes on Next.js, Node.js, security and SEO from real client projects.",
   alternates: { canonical: "/blog" },
   openGraph: { url: "/blog" },
 };

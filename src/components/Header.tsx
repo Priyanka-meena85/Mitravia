@@ -132,7 +132,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
           scrolled || open || menu ? "glass shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)]" : "border border-transparent"
         }`}
       >
-        <Link href="/" aria-label="Mitravia home">
+        <Link href="/" aria-label="Mitravya home">
           <Logo />
         </Link>
 

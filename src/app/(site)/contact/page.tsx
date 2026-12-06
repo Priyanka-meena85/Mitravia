@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact — Start Your Project",
   description:
-    "Contact Mitravia to start a web app, SaaS, technical SEO or performance project. Email, phone, WhatsApp or send a message — we reply within one business day.",
+    "Contact Mitravya to start a web app, SaaS, technical SEO or performance project. Email, phone, WhatsApp or send a message — we reply within one business day.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact" },
 };

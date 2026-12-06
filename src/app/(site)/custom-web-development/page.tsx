@@ -62,7 +62,7 @@ export default function CustomPage() {
         eyebrow="Built from scratch"
         title="Got an idea nobody’s built yet?"
         accent="Let’s build it."
-        text="Mitravia isn’t limited to the products you see here. Tell us the problem — we’ll design, build and launch a web product made only for your business."
+        text="Mitravya isn’t limited to the products you see here. Tell us the problem — we’ll design, build and launch a web product made only for your business."
       >
         <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "120ms" }}>
           <Link href="/book-demo" className="btn-primary"><Sparkles className="h-4 w-4" /> Share your idea</Link>

@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Book a Free Demo — 30-Minute Discovery Call",
   description:
-    "Book a free 30-minute demo with Mitravia. See live products, discuss your web app, SaaS or SEO goals, and get a scoped proposal within 48 hours.",
+    "Book a free 30-minute demo with Mitravya. See live products, discuss your web app, SaaS or SEO goals, and get a scoped proposal within 48 hours.",
   alternates: { canonical: "/book-demo" },
   openGraph: { url: "/book-demo" },
 };

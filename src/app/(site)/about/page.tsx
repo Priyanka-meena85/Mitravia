@@ -12,7 +12,7 @@ import { experience, site, skills, testimonials } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About — Priyanka Meena, Founder & Full-Stack Engineer",
   description:
-    "Meet Priyanka Meena, founder of Mitravia: full-stack software engineer building production SaaS at JRS Innovation, with R&D experience at DRDO and GAIL. Next.js, Node.js, TypeScript.",
+    "Meet Priyanka Meena, founder of Mitravya: full-stack software engineer building production SaaS at JRS Innovation, with R&D experience at DRDO and GAIL. Next.js, Node.js, TypeScript.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", type: "profile" },
 };
@@ -29,10 +29,10 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ name: "About", href: "/about" }]}
-        eyebrow="About Mitravia"
+        eyebrow="About Mitravya"
         title="A studio built on"
         accent="craft & ownership."
-        text="Mitravia — from 'Mitra', a friend — is a product engineering studio that treats every client's product like our own."
+        text="Mitravya — from 'Mitra', a friend — is a product engineering studio that treats every client's product like our own."
       />
 
       <section className="container-x mt-10 grid items-start gap-12 lg:grid-cols-12">
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 At <strong className="text-white">JRS Innovation</strong> I ship features across three live enterprise SaaS platforms — OxMaint AI, iFactory AI and FleetRabbit — and built the content automation pipeline that publishes 50+ pages a day. Before that, I researched applied cryptography at <strong className="text-white">DRDO</strong> and built anomaly-detection systems at <strong className="text-white">GAIL</strong>.
               </p>
               <p>
-                I started Mitravia to bring that same production standard to startups and growing businesses: products that are fast, secure, beautiful and found on Google.
+                I started Mitravya to bring that same production standard to startups and growing businesses: products that are fast, secure, beautiful and found on Google.
               </p>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">

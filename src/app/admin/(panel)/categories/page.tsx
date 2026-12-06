@@ -16,7 +16,7 @@ export default function CategoriesPage() {
 
   const load = () => api<Cat[]>("/api/admin/categories").then(setCats).catch((e) => toast(e.message, "error"));
   useEffect(() => {
-    document.title = "Categories · Admin | Mitravia";
+    document.title = "Categories · Admin | Mitravya";
     load();
   }, []);
 

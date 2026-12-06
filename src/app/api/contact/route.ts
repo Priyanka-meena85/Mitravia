@@ -89,7 +89,7 @@ export async function POST(req: Request) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL || "Mitravia <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL || "Mitravya <onboarding@resend.dev>",
       to: [to],
       reply_to: data.email,
       subject: `${isDemo ? "New demo booking" : "New enquiry"} — ${data.name}${data.company ? ` (${data.company})` : ""}`,

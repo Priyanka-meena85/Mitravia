@@ -1,6 +1,6 @@
 import { ogImage, ogSize } from "@/lib/og";
 
-export const alt = "Mitravia — Next.js & Node.js product engineering studio";
+export const alt = "Mitravya — Next.js & Node.js product engineering studio";
 export const size = ogSize;
 export const contentType = "image/png";
 

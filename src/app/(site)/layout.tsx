@@ -70,7 +70,7 @@ const graph = {
         },
         {
           "@type": "CommunicateAction",
-          name: "Contact Mitravia",
+          name: "Contact Mitravya",
           target: `${site.url}/contact`,
         },
       ],

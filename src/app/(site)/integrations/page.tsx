@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Integrations — WhatsApp, Payments, Auth, SEO APIs & More",
   description:
-    "Integrations Mitravia builds into web apps: WhatsApp automation, AI assistants, Firebase and JWT auth, UPI payments, MongoDB and PostgreSQL, Search Console and Ahrefs APIs, Vercel and your CRM or ERP.",
+    "Integrations Mitravya builds into web apps: WhatsApp automation, AI assistants, Firebase and JWT auth, UPI payments, MongoDB and PostgreSQL, Search Console and Ahrefs APIs, Vercel and your CRM or ERP.",
   alternates: { canonical: "/integrations" },
   openGraph: { url: "/integrations" },
 };

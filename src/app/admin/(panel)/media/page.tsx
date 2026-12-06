@@ -15,7 +15,7 @@ export default function MediaPage() {
 
   const load = () => api<M[]>("/api/admin/media").then(setItems).catch((e) => toast(e.message, "error"));
   useEffect(() => {
-    document.title = "Media · Admin | Mitravia";
+    document.title = "Media · Admin | Mitravya";
     load();
   }, []);
 

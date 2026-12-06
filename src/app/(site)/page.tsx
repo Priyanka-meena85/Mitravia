@@ -23,19 +23,19 @@ import { getAllPosts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
   description:
-    "Customize a proven web platform or build a new product from scratch with Mitravia. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
+    "Customize a proven web platform or build a new product from scratch with Mitravya. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
     title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
     description:
-      "Customize a proven web platform or build a new product from scratch with Mitravia. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
+      "Customize a proven web platform or build a new product from scratch with Mitravya. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
     description:
-      "Customize a proven web platform or build a new product from scratch with Mitravia.",
+      "Customize a proven web platform or build a new product from scratch with Mitravya.",
   },
 };
 
@@ -54,7 +54,7 @@ export default async function Home() {
             <div className="rise"><Greeting /></div>
 
             <p className="hand rise mt-5 text-2xl text-gold sm:mt-7 sm:text-4xl" style={{ animationDelay: "80ms" }}>
-              Namaste 🙏 I’m Priyanka — founder of Mitravia
+              Namaste 🙏 I’m Priyanka — founder of Mitravya
             </p>
 
             <h1 className="rise mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
@@ -380,7 +380,7 @@ export default async function Home() {
               eyebrow="Meet the founder"
               title="Built by an engineer who"
               accent="ships."
-              text="Mitravia is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation (OxMaint AI, iFactory AI, FleetRabbit), researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
+              text="Mitravya is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation (OxMaint AI, iFactory AI, FleetRabbit), researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-2xl leading-relaxed text-fog">

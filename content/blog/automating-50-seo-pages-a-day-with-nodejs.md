@@ -63,4 +63,4 @@ We tracked results with the **Google Search Console and Ahrefs APIs** in an inte
 
 Programmatic SEO works best when you have **many variations of a genuine need** — products × industries, services × cities, features × use cases. If that sounds like your business, a content pipeline can give you a compounding search advantage your competitors can't match by hand.
 
-At Mitravia we design these pipelines end-to-end: the data model, templates, schema, QA and the dashboard to measure it. [Book a free demo](/book-demo) and we'll map out which pages your site is missing.
+At Mitravya we design these pipelines end-to-end: the data model, templates, schema, QA and the dashboard to measure it. [Book a free demo](/book-demo) and we'll map out which pages your site is missing.

@@ -1,4 +1,4 @@
-# Mitravia — Product Engineering Studio Website
+# Mitravya — Product Engineering Studio Website
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Three.js (React Three Fiber) · Framer Motion
 
