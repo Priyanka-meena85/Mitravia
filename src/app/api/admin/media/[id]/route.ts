@@ -1,13 +1,15 @@
-import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { handleError, requireAdmin, unauthorized } from "@/lib/admin-api";
+import { assertUuid, handleError, noStoreJson, requireAdmin, unauthorized } from "@/lib/admin-api";
 
-export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(_: Request, { params }: Ctx) {
   if (!(await requireAdmin())) return unauthorized();
   try {
-    const ok = await (await getStore()).deleteMedia((await params).id);
-    return ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Image not found." }, { status: 404 });
+    const id = assertUuid((await params).id);
+    const ok = await (await getStore()).deleteMedia(id);
+    return ok ? noStoreJson({ ok: true }) : noStoreJson({ error: "Image not found." }, 404);
   } catch (e) {
     return handleError(e);
   }
 }
+
+type Ctx = { params: Promise<{ id: string }> };

@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ExternalLink, Quote, Sparkles } from "lucide-react";
 import HeroCanvas from "@/components/HeroCanvas";
 import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
 import { IconTile, IntegrationIcon, ProjectIcon, SolutionIcon } from "@/components/MenuIcons";
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const flagships = projects.filter((p) => p.flagship);
+  const moreLive = projects.filter((p) => !p.flagship);
   const posts = (await getAllPosts()).slice(0, 3);
 
   return (
@@ -305,6 +307,64 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
+
+        {moreLive.length > 0 && (
+          <div className="mt-14">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fog">
+                More live platforms you can customize today
+              </p>
+              <Link href="/book-demo" className="inline-flex items-center gap-1 text-xs font-medium text-cyan hover:underline">
+                Book a live walkthrough <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="mt-5 grid gap-5 md:grid-cols-3">
+              {moreLive.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 0.06}>
+                  <article className="ring-gradient group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-ink-2 transition-colors hover:bg-ink-3">
+                    <Link href={`/work/${p.slug}`} className="relative block h-44 overflow-hidden bg-[#0a0a14]">
+                      {p.screenshot ? (
+                        <Image
+                          src={p.screenshot}
+                          alt={`${p.name} live web application screenshot`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 400px"
+                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      ) : null}
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink-2 to-transparent" />
+                      <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                        <ProjectIcon name={p.icon} className="h-3 w-3 text-cyan" />
+                        {p.category}
+                      </span>
+                    </Link>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="text-lg font-semibold text-white">
+                        <Link href={`/work/${p.slug}`} className="hover:text-cyan transition-colors">{p.name}</Link>
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-fog">{p.outcome}</p>
+                      <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs">
+                        <Link href={`/work/${p.slug}`} className="font-medium text-white hover:text-cyan">
+                          Case study →
+                        </Link>
+                        {p.live && (
+                          <a
+                            href={p.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-fog hover:text-white"
+                          >
+                            Live app <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* INTEGRATIONS */}

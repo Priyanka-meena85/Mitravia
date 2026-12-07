@@ -1,16 +1,16 @@
-import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
+import { assertUuid, handleError, noStoreJson, readJsonObject, refreshSite, requireAdmin, unauthorized } from "@/lib/admin-api";
 import { parsePostInput } from "@/lib/content";
-import { handleError, refreshSite, requireAdmin, unauthorized } from "@/lib/admin-api";
 
 type Ctx = { params: Promise<{ id: string }> };
-const notFound = () => NextResponse.json({ error: "Post not found." }, { status: 404 });
+const notFound = () => noStoreJson({ error: "Post not found." }, 404);
 
 export async function GET(_: Request, { params }: Ctx) {
   if (!(await requireAdmin())) return unauthorized();
   try {
-    const post = await (await getStore()).getPostById((await params).id);
-    return post ? NextResponse.json(post) : notFound();
+    const id = assertUuid((await params).id);
+    const post = await (await getStore()).getPostById(id);
+    return post ? noStoreJson(post) : notFound();
   } catch (e) {
     return handleError(e);
   }
@@ -19,12 +19,13 @@ export async function GET(_: Request, { params }: Ctx) {
 export async function PUT(req: Request, { params }: Ctx) {
   if (!(await requireAdmin())) return unauthorized();
   try {
+    const id = assertUuid((await params).id);
     const store = await getStore();
-    const input = parsePostInput(await req.json(), await store.listCategories());
-    const post = await store.updatePost((await params).id, input);
+    const input = parsePostInput(await readJsonObject(req, 1_000_000), await store.listCategories());
+    const post = await store.updatePost(id, input);
     if (!post) return notFound();
     refreshSite();
-    return NextResponse.json(post);
+    return noStoreJson(post);
   } catch (e) {
     return handleError(e);
   }
@@ -33,10 +34,11 @@ export async function PUT(req: Request, { params }: Ctx) {
 export async function DELETE(_: Request, { params }: Ctx) {
   if (!(await requireAdmin())) return unauthorized();
   try {
-    const ok = await (await getStore()).deletePost((await params).id);
+    const id = assertUuid((await params).id);
+    const ok = await (await getStore()).deletePost(id);
     if (!ok) return notFound();
     refreshSite();
-    return NextResponse.json({ ok: true });
+    return noStoreJson({ ok: true });
   } catch (e) {
     return handleError(e);
   }

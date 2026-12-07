@@ -6,8 +6,15 @@ import { seedCategories, seedPosts } from "./seed";
 
 const g = globalThis as typeof globalThis & { _mvMongo?: Promise<Db> };
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 async function connect(): Promise<Db> {
-  const client = new MongoClient(process.env.MONGODB_URI!, { maxPoolSize: 10 });
+  const client = new MongoClient(process.env.MONGODB_URI!, {
+    maxPoolSize: 10,
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000,
+    socketTimeoutMS: 15000,
+  });
   await client.connect();
   const db = client.db(process.env.MONGODB_DB || "mitravia");
   await Promise.all([
@@ -51,9 +58,11 @@ export const mongoStore: Store = {
     return (await db()).collection<Post>("posts").find(q, noId).sort({ date: -1 }).toArray();
   },
   async getPostById(id) {
+    if (!UUID_RE.test(id)) return null;
     return (await db()).collection<Post>("posts").findOne({ id }, noId);
   },
   async getPostBySlug(slug) {
+    if (!/^[a-z0-9-]+$/.test(slug) || slug.length > 120) return null;
     return (await db()).collection<Post>("posts").findOne({ slug }, noId);
   },
   async createPost(input: PostInput) {
@@ -66,6 +75,7 @@ export const mongoStore: Store = {
     return post;
   },
   async updatePost(id, input) {
+    if (!UUID_RE.test(id)) return null;
     const post: Post = { ...input, id, updated: new Date().toISOString() };
     try {
       const r = await (await db()).collection<Post>("posts").replaceOne({ id }, post);
@@ -75,6 +85,7 @@ export const mongoStore: Store = {
     }
   },
   async deletePost(id) {
+    if (!UUID_RE.test(id)) return false;
     return (await (await db()).collection("posts").deleteOne({ id })).deletedCount === 1;
   },
 
@@ -91,6 +102,7 @@ export const mongoStore: Store = {
     return c;
   },
   async updateCategory(id, input) {
+    if (!UUID_RE.test(id)) return null;
     const d = await db();
     const old = await d.collection<Category>("categories").findOne({ id });
     if (!old) return null;
@@ -103,6 +115,7 @@ export const mongoStore: Store = {
     return { ...input, id };
   },
   async deleteCategory(id) {
+    if (!UUID_RE.test(id)) return false;
     const d = await db();
     const c = await d.collection<Category>("categories").findOne({ id });
     if (!c) return false;
@@ -120,12 +133,14 @@ export const mongoStore: Store = {
     return m;
   },
   async getMedia(id) {
+    if (!UUID_RE.test(id)) return null;
     const doc = await (await db()).collection("media").findOne({ id }, noId);
     if (!doc) return null;
     const { data, ...meta } = doc as unknown as Media & { data: Binary };
     return { meta, data: Buffer.from(data.buffer) };
   },
   async deleteMedia(id) {
+    if (!UUID_RE.test(id)) return false;
     return (await (await db()).collection("media").deleteOne({ id })).deletedCount === 1;
   },
 };

@@ -42,7 +42,8 @@ export function sanitizeContent(html: string) {
     },
     allowedStyles: { "*": SAFE_STYLE },
     allowedSchemes: ["http", "https", "mailto", "tel"],
-    allowedSchemesByTag: { img: ["http", "https", "data"] },
+    allowedSchemesByTag: { img: ["http", "https"] },
+    allowProtocolRelative: false,
     allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com", "player.vimeo.com", "www.loom.com"],
     exclusiveFilter: (frame) => frame.tag === "input" && frame.attribs.type !== "checkbox",
     transformTags: {
@@ -71,7 +72,7 @@ export function processHtml(html: string) {
     return `<h${level}${cleanAttrs} id="${id}"><a href="#${id}" class="anchor" aria-hidden="true">#</a>${inner}</h${level}>`;
   });
   out = out.replace(/<a ([^>]*href="https?:\/\/[^"]+"[^>]*)>/gi, (m, attrs: string) =>
-    /target=/.test(attrs) ? m : `<a ${attrs} target="_blank" rel="noopener">`
+    /target=/.test(attrs) ? m : `<a ${attrs} target="_blank" rel="noopener noreferrer">`
   );
   return { html: out, headings };
 }
@@ -126,6 +127,7 @@ export function parseCategory(body: Record<string, unknown>) {
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
   if (!name) throw new StoreError("Category name is required.");
   const slug = slugify(typeof body.slug === "string" && body.slug.trim() ? body.slug : name);
+  if (!slug) throw new StoreError("Category URL slug is required.");
   const description = typeof body.description === "string" ? body.description.trim().slice(0, 300) : "";
   return { name, slug, description };
 }

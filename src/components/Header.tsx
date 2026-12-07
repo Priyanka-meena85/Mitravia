@@ -59,7 +59,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -128,8 +128,10 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
       <div
         ref={bar}
         onMouseLeave={scheduleClose}
-        className={`relative mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-6 ${
-          scrolled || open || menu ? "glass shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)]" : "border border-transparent"
+        className={`relative mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 ${
+          scrolled || open || menu
+            ? "nav-glass"
+            : "border border-white/[0.06] bg-ink/80 backdrop-blur-md"
         }`}
       >
         <Link href="/" aria-label="Mitravya home">

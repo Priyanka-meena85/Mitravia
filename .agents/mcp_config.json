@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "palate": {
+      "command": "npx.cmd",
+      "args": ["-y", "@palate/cli", "mcp"],
+      "timeoutSeconds": 600
+    }
+  }
+}

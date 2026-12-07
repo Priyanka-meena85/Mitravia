@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink, Globe, RotateCw } from "lucide-react";
 import { ProjectArt } from "./ProjectArt";
@@ -36,6 +37,7 @@ export default function ProjectPreview({
 
   const canEmbed = Boolean(project.live && project.embeddable);
   const hasWorkflow = project.preview === "workflow";
+  const hasScreenshot = Boolean(project.screenshot);
   const host = hostOf(project.live);
 
   useEffect(() => {
@@ -96,6 +98,11 @@ export default function ProjectPreview({
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
               Live workflow
             </span>
+          ) : hasScreenshot ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
+              Live snapshot
+            </span>
           ) : (
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-fog">
               {project.live ? "External app" : "Pipeline"}
@@ -109,7 +116,7 @@ export default function ProjectPreview({
                 onClick={() => setShowArt((v) => !v)}
                 className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-white/80 transition hover:border-white/25 hover:text-white"
               >
-                {showArt ? "Show live" : "Cover art"}
+                {showArt ? "Show live" : "Screenshot"}
               </button>
               {!showArt && (
                 <button
@@ -131,7 +138,7 @@ export default function ProjectPreview({
             <a
               href={project.live}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/20"
             >
               Open <ExternalLink className="h-3 w-3" />
@@ -144,6 +151,17 @@ export default function ProjectPreview({
       <div ref={wrapRef} className="relative flex-1 overflow-hidden">
         {hasWorkflow ? (
           <WorkflowTreeAnimation interactive={interactive} />
+        ) : hasScreenshot && project.screenshot ? (
+          <div className="relative h-full w-full overflow-hidden bg-[#0a0a14]">
+            <Image
+              src={project.screenshot}
+              alt={`${project.name} live web application screenshot`}
+              fill
+              sizes={interactive ? "(max-width: 1024px) 100vw, 1200px" : "(max-width: 768px) 100vw, 600px"}
+              className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink-2/70 to-transparent" />
+          </div>
         ) : (
           <ProjectArt p={project} index={index} />
         )}
@@ -157,7 +175,7 @@ export default function ProjectPreview({
               loading="lazy"
               onLoad={() => setLoaded(true)}
               referrerPolicy="strict-origin-when-cross-origin"
-              className={`relative z-10 h-full w-full border-0 bg-white transition-opacity duration-500 ${
+              className={`absolute inset-0 z-10 h-full w-full border-0 bg-white transition-opacity duration-500 ${
                 loaded ? "opacity-100" : "opacity-0"
               }`}
             />
@@ -190,9 +208,9 @@ export default function ProjectPreview({
         {interactive && project.live && !canEmbed && (
           <div className="absolute inset-x-4 bottom-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-ink/85 px-4 py-3 backdrop-blur-xl">
             <p className="text-xs text-fog">
-              <strong className="font-medium text-white">{host}</strong> restricts cross-origin iframe embedding — launch the live app directly.
+              Viewing live snapshot of <strong className="font-medium text-white">{host}</strong> — open the interactive app in a new tab.
             </p>
-            <a href={project.live} target="_blank" rel="noopener" className="btn-primary !px-4 !py-2 !text-xs">
+            <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn-primary !px-4 !py-2 !text-xs">
               Launch live app <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>

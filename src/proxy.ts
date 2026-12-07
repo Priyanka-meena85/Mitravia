@@ -3,6 +3,15 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
 const PUBLIC = new Set(["/admin/login", "/api/admin/login"]);
 
+function isSameOrigin(origin: string | null, host: string) {
+  if (!origin || !host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "";
@@ -24,8 +33,11 @@ export async function proxy(req: NextRequest) {
 
   // CSRF: state-changing admin requests must come from this site.
   if (isApi && !["GET", "HEAD", "OPTIONS"].includes(req.method)) {
-    const origin = req.headers.get("origin");
-    if (!origin || new URL(origin).host !== host) {
+    const fetchSite = req.headers.get("sec-fetch-site");
+    if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
+      return NextResponse.json({ error: "Cross-site request blocked." }, { status: 403 });
+    }
+    if (!isSameOrigin(req.headers.get("origin"), host)) {
       return NextResponse.json({ error: "Cross-site request blocked." }, { status: 403 });
     }
   }
@@ -35,7 +47,9 @@ export async function proxy(req: NextRequest) {
   const ok = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
   if (ok) return NextResponse.next();
 
-  if (isApi) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
+  if (isApi) {
+    return NextResponse.json({ error: "Not signed in." }, { status: 401, headers: { "Cache-Control": "no-store" } });
+  }
   const url = new URL("/admin/login", req.url);
   url.searchParams.set("next", pathname);
   return NextResponse.redirect(url);

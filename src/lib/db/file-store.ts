@@ -53,6 +53,7 @@ function mutate<T>(fn: (db: DB) => T | Promise<T>): Promise<T> {
   return run;
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const byDate = (a: Post, b: Post) => +new Date(b.date) - +new Date(a.date);
 const assertUniqueSlug = (db: DB, slug: string, id?: string) => {
   if (db.posts.some((p) => p.slug === slug && p.id !== id)) throw new StoreError(`The URL "/blog/${slug}" is already used by another post.`, 409);
@@ -66,9 +67,11 @@ export const fileStore: Store = {
       .sort(byDate);
   },
   async getPostById(id) {
+    if (!UUID_RE.test(id)) return null;
     return (await read()).posts.find((p) => p.id === id) ?? null;
   },
   async getPostBySlug(slug) {
+    if (!/^[a-z0-9-]+$/.test(slug) || slug.length > 120) return null;
     return (await read()).posts.find((p) => p.slug === slug) ?? null;
   },
   createPost(input: PostInput) {
@@ -80,6 +83,7 @@ export const fileStore: Store = {
     });
   },
   updatePost(id, input) {
+    if (!UUID_RE.test(id)) return Promise.resolve(null);
     return mutate((db) => {
       const i = db.posts.findIndex((p) => p.id === id);
       if (i < 0) return null;
@@ -89,6 +93,7 @@ export const fileStore: Store = {
     });
   },
   deletePost(id) {
+    if (!UUID_RE.test(id)) return Promise.resolve(false);
     return mutate((db) => {
       const n = db.posts.length;
       db.posts = db.posts.filter((p) => p.id !== id);
@@ -108,6 +113,7 @@ export const fileStore: Store = {
     });
   },
   updateCategory(id, input) {
+    if (!UUID_RE.test(id)) return Promise.resolve(null);
     return mutate((db) => {
       const c = db.categories.find((x) => x.id === id);
       if (!c) return null;
@@ -118,6 +124,7 @@ export const fileStore: Store = {
     });
   },
   deleteCategory(id) {
+    if (!UUID_RE.test(id)) return Promise.resolve(false);
     return mutate((db) => {
       const c = db.categories.find((x) => x.id === id);
       if (!c) return false;
@@ -141,7 +148,7 @@ export const fileStore: Store = {
     return m;
   },
   async getMedia(id) {
-    if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+    if (!UUID_RE.test(id)) return null;
     const meta = (await read()).media.find((m) => m.id === id);
     if (!meta) return null;
     try {
@@ -151,6 +158,7 @@ export const fileStore: Store = {
     }
   },
   deleteMedia(id) {
+    if (!UUID_RE.test(id)) return Promise.resolve(false);
     return mutate(async (db) => {
       const n = db.media.length;
       db.media = db.media.filter((m) => m.id !== id);

@@ -19,6 +19,8 @@ export type Project = {
   live?: string;
   /** Whether the external live site allows cross-origin iframe embedding */
   embeddable?: boolean;
+  /** Local screenshot path under /public/projects used as card preview and embed backdrop */
+  screenshot?: string;
   /** Built-in interactive visualization when there is no external web UI */
   preview?: "workflow";
   github?: string;
@@ -61,6 +63,7 @@ export const projects: Project[] = [
     stack: ["Tailwind CSS", "JavaScript", "REST APIs", "Firebase Auth", "PWA", "AI", "WhatsApp Automation"],
     live: "https://arolin.vercel.app/",
     embeddable: false,
+    screenshot: "/projects/aroclin.png",
     github: "https://github.com/Priyanka-meena85/aroclin",
     hue: ["#8b5cf6", "#22d3ee"],
     relatedPost: "multi-role-rbac-healthcare-portal",
@@ -98,6 +101,7 @@ export const projects: Project[] = [
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS", "Vercel"],
     live: "https://kaammitra-blue.vercel.app/",
     embeddable: true,
+    screenshot: "/projects/kaammitra.png",
     github: "https://github.com/Priyanka-meena85/kaammitra",
     hue: ["#8b5cf6", "#e9c46a"],
     relatedPost: "preventing-idor-with-server-side-state-machines",
@@ -135,6 +139,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "JSON-LD", "AEO / SEO", "Closed-loop QA", "Vercel"],
     live: "https://forgeflow-three-khaki.vercel.app/",
     embeddable: false,
+    screenshot: "/projects/forgeflow.png",
     github: "https://github.com/Priyanka-meena85/forgeflow",
     hue: ["#22d3ee", "#8b5cf6"],
     relatedPost: "answer-engine-optimization-guide",
@@ -207,6 +212,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA", "Vercel"],
     live: "https://restrosutra-demo.vercel.app/",
     embeddable: false,
+    screenshot: "/projects/restonexa.png",
     github: "https://github.com/Priyanka-meena85/restrosutra-demo",
     hue: ["#22d3ee", "#e9c46a"],
   },
@@ -242,6 +248,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     live: "https://theopticalhub.vercel.app/",
     embeddable: true,
+    screenshot: "/projects/the-optical-hub.png",
     github: "https://github.com/Priyanka-meena85/THE-OPTICAL-HUB",
     hue: ["#8b5cf6", "#22d3ee"],
   },
@@ -277,6 +284,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Tailwind CSS", "Node.js"],
     live: "https://rentmitra-ruby.vercel.app/",
     embeddable: true,
+    screenshot: "/projects/rentmitraa.png",
     github: "https://github.com/Priyanka-meena85/rentmitra",
     hue: ["#e9c46a", "#22d3ee"],
   },
