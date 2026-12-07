@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, ExternalLink } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/Icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact — Start Your Project",
   description:
-    "Contact Mitravya to start a web app, SaaS, technical SEO or performance project. Email, phone, WhatsApp or send a message — we reply within one business day.",
+    "Contact Mitravya by email or Gmail to start a web app, SaaS, technical SEO or performance project — we reply within one business day.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact" },
 };
 
 export default function ContactPage() {
   const channels = [
-    { Icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { Icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
-    { Icon: WhatsappIcon, label: "WhatsApp", value: "Chat instantly", href: site.whatsapp },
+    { Icon: Mail, label: "Email", value: site.email, href: site.emailHref },
+    { Icon: ExternalLink, label: "Gmail", value: "Compose directly in Gmail", href: site.gmailHref },
     { Icon: LinkedinIcon, label: "LinkedIn", value: "Priyanka Meena", href: site.founder.linkedin },
     { Icon: GithubIcon, label: "GitHub", value: "Priyanka-meena85", href: site.founder.github },
+    { Icon: InstagramIcon, label: "Instagram", value: site.instagramHandle, href: site.instagram },
   ];
   return (
     <>
@@ -37,7 +37,7 @@ export default function ContactPage() {
             <Reveal key={label} delay={i * 0.05}>
               <a
                 href={href}
-                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="ring-gradient group flex items-center gap-4 rounded-[1.5rem] bg-ink-2 p-5 transition-colors hover:bg-ink-3"
               >
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-white ring-1 ring-white/10 transition group-hover:bg-violet/30"><Icon className="h-5 w-5" /></span>
@@ -48,8 +48,8 @@ export default function ContactPage() {
               </a>
             </Reveal>
           ))}
-          <Reveal delay={0.3} className="flex items-center gap-3 px-2 pt-3 text-sm text-fog">
-            <MapPin className="h-4 w-4" /> Based in Jaipur, India · Serving clients worldwide
+          <Reveal delay={0.25} className="flex items-center gap-3 px-2 pt-3 text-sm text-fog">
+            <MapPin className="h-4 w-4" /> Based in {site.location.city}, {site.location.countryName}
           </Reveal>
         </div>
         <Reveal className="lg:col-span-8" delay={0.1}>

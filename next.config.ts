@@ -1,16 +1,27 @@
 import type { NextConfig } from "next";
 
+const siteOrigin = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin : "";
+  } catch {
+    return "";
+  }
+})();
+
 const extraEmbedOrigins = (process.env.EMBED_ALLOWED_ORIGINS || "")
   .split(/[,\s]+/)
   .map((s) => s.trim())
   .filter(Boolean);
 
-const frameAncestors = [
-  "'self'",
-  "https://mitravia-mu.vercel.app",
-  "https://*.vercel.app",
-  ...extraEmbedOrigins,
-].join(" ");
+const frameAncestors = Array.from(
+  new Set([
+    "'self'",
+    "https://mitravia-mu.vercel.app",
+    "https://*.vercel.app",
+    ...(siteOrigin ? [siteOrigin] : []),
+    ...extraEmbedOrigins,
+  ])
+).join(" ");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

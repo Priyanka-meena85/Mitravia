@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin } from "lucide-react";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
 import { site, nav } from "@/lib/site";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
@@ -17,15 +17,15 @@ export default function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-fog">{site.description}</p>
           <div className="mt-6 flex gap-3">
             {[
-              { href: site.founder.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
-              { href: site.founder.github, label: "GitHub", Icon: GithubIcon },
-              { href: site.whatsapp, label: "WhatsApp", Icon: WhatsappIcon },
-            ].map(({ href, label, Icon }) => (
+              { href: site.founder.linkedin, label: "LinkedIn", Icon: LinkedinIcon, external: true },
+              { href: site.founder.github, label: "GitHub", Icon: GithubIcon, external: true },
+              { href: site.instagram, label: `Instagram (${site.instagramHandle})`, Icon: InstagramIcon, external: true },
+              { href: site.gmailHref, label: "Gmail", Icon: Mail, external: true },
+            ].map(({ href, label, Icon, external }) => (
               <a
                 key={label}
                 href={href}
-                target="_blank"
-                rel="noopener"
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 aria-label={label}
                 className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition hover:border-violet/60 hover:text-white"
               >
@@ -57,9 +57,9 @@ export default function Footer() {
         <div className="md:col-span-3">
           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Get in touch</h3>
           <ul className="mt-5 space-y-3 text-sm text-fog">
-            <li><a className="flex items-center gap-2 hover:text-white" href={`mailto:${site.email}`}><Mail className="h-4 w-4" />{site.email}</a></li>
-            <li><a className="flex items-center gap-2 hover:text-white" href={site.phoneHref}><Phone className="h-4 w-4" />{site.phone}</a></li>
-            <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />{site.location.city}, {site.location.countryName}</li>
+            <li><a className="flex items-center gap-2 hover:text-white" href={site.emailHref}><Mail className="h-4 w-4 shrink-0" />{site.email}</a></li>
+            <li><a className="flex items-center gap-2 hover:text-white" href={site.gmailHref} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4 shrink-0" />Compose in Gmail</a></li>
+            <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0" />{site.location.city}, {site.location.countryName}</li>
           </ul>
           <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white">Recent work</h3>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs">

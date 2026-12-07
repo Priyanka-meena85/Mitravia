@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     h: "1. Information we collect",
-    p: "When you fill out our contact or demo booking form, we collect only the details you submit — such as your name, work email, company name, phone/WhatsApp number, project preferences, and message. We also store a minimal local preference for your chosen color theme (dark or light) and cookie consent status.",
+    p: "When you fill out our contact or demo booking form, we collect only the details you submit — such as your name, work email, company name, optional phone number, project preferences, and message. We also store a minimal local preference for your chosen color theme (dark or light) and cookie consent status.",
   },
   {
     h: "2. How we use your information",

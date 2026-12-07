@@ -6,6 +6,7 @@ import { ArrowUpRight, ExternalLink, Globe, RotateCw } from "lucide-react";
 import { ProjectArt } from "./ProjectArt";
 import { ProjectIcon } from "./MenuIcons";
 import WorkflowTreeAnimation from "./WorkflowTreeAnimation";
+import { site } from "@/lib/site";
 import type { Project } from "@/lib/projects";
 
 const DESKTOP_W = 1280;
@@ -83,7 +84,7 @@ export default function ProjectPreview({
           </span>
           <span className="flex min-w-0 items-center gap-1.5 truncate rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-white/80">
             <Globe className="h-3 w-3 shrink-0 text-cyan" />
-            <span className="truncate">{host ?? `${project.slug}.mitravia.dev`}</span>
+            <span className="truncate">{host ?? `${hostOf(site.url) ?? "mitravya"}/work/${project.slug}`}</span>
           </span>
         </div>
 

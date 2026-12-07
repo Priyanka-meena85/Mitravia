@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Loader2, RotateCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Loader2, Mail, RotateCw, ShieldCheck } from "lucide-react";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -69,13 +69,14 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
         return;
       }
       if (json.fallback) {
-        // Email delivery isn't configured on the server: open the visitor's mail app with a prefilled message.
+        // Email delivery isn't configured on the server: redirect to Gmail / default mail app with prefilled message.
         const subject = mode === "demo" ? `Demo request from ${data.name}` : `Enquiry from ${data.name}`;
         const body = Object.entries(data)
           .filter(([k, v]) => v && k !== "website" && k !== "captchaAnswer")
           .map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`)
           .join("\n");
-        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
         setStatus("sent");
         loadCaptcha();
         return;
@@ -104,10 +105,13 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               {mode === "demo" ? "Your demo is requested" : "Message received"}
             </h3>
             <p className="mt-3 max-w-sm text-fog">
-              Thank you! We reply within one business day. For anything urgent, message us on WhatsApp.
+              Thank you! We reply within one business day. For anything urgent, email us directly via Gmail or your mail app.
             </p>
-            <div className="mt-8 flex gap-3">
-              <a href={site.whatsapp} target="_blank" rel="noopener" className="btn-primary">WhatsApp us</a>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a href={site.gmailHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                <Mail className="h-4 w-4" /> Open in Gmail <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+              <a href={site.emailHref} className="btn-ghost">Mail app</a>
               <button type="button" onClick={() => setStatus("idle")} className="btn-ghost">Send another</button>
             </div>
           </motion.div>
@@ -126,7 +130,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               <input className="field" id="company" name="company" maxLength={120} autoComplete="organization" placeholder="Company or project" />
             </div>
             <div>
-              <label className="label" htmlFor="phone">Phone / WhatsApp</label>
+              <label className="label" htmlFor="phone">Phone (optional)</label>
               <input className="field" id="phone" name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="+91 ..." />
             </div>
             <div>

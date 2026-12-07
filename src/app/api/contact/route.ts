@@ -58,7 +58,7 @@ export async function POST(req: Request) {
     return json({ ok: false, error: "Please enter a valid work email." }, 422);
   }
   if (data.phone && !/^[+\d\s()-]{7,20}$/.test(data.phone)) {
-    return json({ ok: false, error: "Please enter a valid phone or WhatsApp number." }, 422);
+    return json({ ok: false, error: "Please enter a valid phone number." }, 422);
   }
 
   const isDemo = data.type === "demo";

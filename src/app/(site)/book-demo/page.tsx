@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { CalendarCheck, Clock, FileText, Video } from "lucide-react";
+import { CalendarCheck, ExternalLink, FileText, Mail, Video } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
-import { WhatsappIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,8 +41,15 @@ export default function BookDemoPage() {
             </Reveal>
           ))}
           <Reveal delay={0.25} className="rounded-[1.75rem] border border-white/[0.07] p-6">
-            <p className="flex items-center gap-2 text-sm text-fog"><Clock className="h-4 w-4" /> Prefer to chat right now?</p>
-            <a href={site.whatsapp} target="_blank" rel="noopener" className="btn-ghost mt-4 w-full"><WhatsappIcon className="h-4 w-4" /> Message on WhatsApp</a>
+            <p className="flex items-center gap-2 text-sm text-fog"><Mail className="h-4 w-4" /> Prefer to write directly?</p>
+            <div className="mt-4 flex flex-col gap-2.5">
+              <a href={site.gmailHref} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full">
+                Compose in Gmail <ExternalLink className="h-4 w-4" />
+              </a>
+              <a href={site.emailHref} className="btn-ghost w-full">
+                <Mail className="h-4 w-4" /> {site.email}
+              </a>
+            </div>
           </Reveal>
         </div>
         <Reveal className="lg:col-span-8" delay={0.1}>

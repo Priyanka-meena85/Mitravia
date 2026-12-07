@@ -19,8 +19,9 @@ export function GET() {
         location: site.location,
         contact: {
           email: site.email,
-          phone: site.phone,
-          whatsapp: site.whatsapp,
+          emailHref: site.emailHref,
+          gmailHref: site.gmailHref,
+          instagram: site.instagram,
           bookDemoUrl: `${site.url}/book-demo`,
           contactUrl: `${site.url}/contact`,
         },

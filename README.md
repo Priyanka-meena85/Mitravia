@@ -11,8 +11,9 @@ npm run build && npm start   # production (also port 4317)
 
 ## Configure
 Copy `.env.example` to `.env.local` and set:
-- `NEXT_PUBLIC_SITE_URL` — your real domain (used for canonical URLs, sitemap, Open Graph). **Set this before going live.**
+- `NEXT_PUBLIC_SITE_URL` — your real domain (used for canonical URLs, sitemap, Open Graph, and `frame-ancestors`). **Set this before going live.**
 - `RESEND_API_KEY` + `CONTACT_TO_EMAIL` — makes the demo/contact forms email you directly (free at resend.com). Without it, forms open the visitor's mail app with a prefilled message.
+- `CAPTCHA_SECRET` — optional HMAC key for the contact/demo anti-spam CAPTCHA (defaults to `ADMIN_SECRET`).
 - `NEXT_PUBLIC_GSC_VERIFICATION` — Google Search Console verification token.
 
 ## Admin panel — http://localhost:4317/admin
@@ -29,15 +30,15 @@ Publishing refreshes the blog, home page, sitemap and RSS automatically.
 
 **Storage:** with `MONGODB_URI` set, everything is stored in MongoDB (required on Vercel). Without it, posts and images are saved to `./data` — fine for local use. A new database is seeded with the starter articles in `content/blog/`.
 
-**Security:** signed httpOnly session cookie (7 days), login rate-limiting, cross-site request blocking, server-side checks on every admin API, HTML sanitising, and image type detection from file contents.
+**Security:** signed httpOnly session cookie (7 days, bound to `ADMIN_PASSWORD`), login and contact rate-limiting, cross-site request blocking, server-signed one-time CAPTCHA, HSTS/CSP headers, HTML sanitising, and image type detection from file contents.
 
 ## Edit content
 - `src/lib/site.ts` — contact details, stats, experience, skills, testimonials, FAQs
 - `src/lib/projects.ts` — case studies
 - `src/lib/services.ts` — services and process
 
-## SEO built in
-Server-rendered static pages · per-page titles/descriptions/canonicals · JSON-LD (ProfessionalService, Person, WebSite, Service, BreadcrumbList, FAQPage, BlogPosting, CreativeWork) · `sitemap.xml` · `robots.txt` · RSS · dynamic OG/Twitter images · web manifest · semantic HTML & accessible markup · 3D scene lazy-loaded so it never blocks content.
+## SEO & Agentic Search built in
+Server-rendered static pages · per-page titles/descriptions/canonicals · JSON-LD (ProfessionalService, Person, WebSite, Service, BreadcrumbList, FAQPage, Article, CollectionPage) · `sitemap.xml` · `robots.txt` (with AI crawler rules) · `llms.txt` & `llms-full.txt` · `/api/catalog` · `/api/health` · RSS · dynamic OG/Twitter images · web manifest · semantic HTML & accessible markup · 3D scene lazy-loaded so it never blocks content.
 
 ## Deploy
-Push to GitHub and import into Vercel; add the env vars above. Then submit `https://mitravia-mu.vercel.app/sitemap.xml` in Google Search Console.
+Push to GitHub and import into Vercel; add the env vars above (and allow `0.0.0.0/0` in MongoDB Atlas Network Access). When you attach your custom domain, update `NEXT_PUBLIC_SITE_URL`, redeploy, verify `/api/health`, and submit `https://<your-domain>/sitemap.xml` in Google Search Console.

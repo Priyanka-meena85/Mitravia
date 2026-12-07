@@ -7,9 +7,11 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia-mu.vercel.app").replace(/\/$/, ""),
   locale: "en_IN",
   email: "Priyankameena4656@gmail.com",
-  phone: "+91 85039 96575",
-  phoneHref: "tel:+918503996575",
-  whatsapp: "https://wa.me/918503996575",
+  emailHref: "mailto:Priyankameena4656@gmail.com",
+  gmailHref:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=Priyankameena4656@gmail.com&su=Project%20Enquiry%20%E2%80%94%20Mitravya",
+  instagram: "https://www.instagram.com/mitra_vya/",
+  instagramHandle: "@mitra_vya",
   location: { city: "Jaipur", region: "Rajasthan", country: "IN", countryName: "India" },
   founder: {
     name: "Priyanka Meena",

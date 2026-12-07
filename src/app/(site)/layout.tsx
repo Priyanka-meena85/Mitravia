@@ -23,7 +23,6 @@ const graph = {
       image: `${site.url}/opengraph-image`,
       description: site.description,
       email: site.email,
-      telephone: site.phone,
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
@@ -33,7 +32,7 @@ const graph = {
       },
       areaServed: ["IN", "Worldwide"],
       founder: { "@id": personId },
-      sameAs: [site.founder.linkedin, site.founder.github],
+      sameAs: [site.founder.linkedin, site.founder.github, site.instagram],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Services",
