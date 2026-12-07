@@ -30,7 +30,7 @@ const NODES: WorkflowNode[] = [
     h: 74,
     title: "JSON Dataset",
     subtitle: "Trigger · 50+ records",
-    accent: "#8b6cf0",
+    accent: "#a855f7",
     payload: '{ "slug": "clinic-opd-jaipur", "type": "landing", "faqs": 4 }',
     Icon: Database,
   },
@@ -43,7 +43,7 @@ const NODES: WorkflowNode[] = [
     h: 74,
     title: "Node.js Worker",
     subtitle: "Synthesize & validate",
-    accent: "#8b6cf0",
+    accent: "#8b5cf6",
     payload: "Validated 52 JSON records · 0 schema errors · 0 missing fields",
     Icon: Cpu,
   },
@@ -56,7 +56,7 @@ const NODES: WorkflowNode[] = [
     h: 72,
     title: "Static Pages",
     subtitle: "HTML + semantic H1/H2",
-    accent: "#7cc4d6",
+    accent: "#22d3ee",
     payload: "Emitted /clinic-opd-jaipur, /opd-queue-software, +50 static routes",
     Icon: FileCode2,
   },
@@ -69,7 +69,7 @@ const NODES: WorkflowNode[] = [
     h: 72,
     title: "JSON-LD Schema",
     subtitle: "FAQ · Product · Article",
-    accent: "#8b6cf0",
+    accent: "#6366f1",
     payload: "Injected Schema.org WebPage + BreadcrumbList + FAQPage JSON-LD",
     Icon: Braces,
   },
@@ -82,7 +82,7 @@ const NODES: WorkflowNode[] = [
     h: 72,
     title: "XML Sitemap",
     subtitle: "Atomic lastmod sync",
-    accent: "#d9bc7c",
+    accent: "#e9c46a",
     payload: "Atomically updated /sitemap.xml with 52 new canonical URLs",
     Icon: Globe,
   },
@@ -108,21 +108,21 @@ const NODES: WorkflowNode[] = [
     h: 74,
     title: "Edge Publish",
     subtitle: "+40% organic lift",
-    accent: "#7cc4d6",
+    accent: "#22d3ee",
     payload: "Deployed 52 static pages to CDN edge · 0 runtime DB queries",
     Icon: Sparkles,
   },
 ];
 
 const EDGES: { id: string; from: NodeId; to: NodeId; stage: number; color: string }[] = [
-  { id: "json-worker", from: "json", to: "worker", stage: 0, color: "#8b6cf0" },
-  { id: "worker-pages", from: "worker", to: "pages", stage: 1, color: "#7cc4d6" },
-  { id: "worker-schema", from: "worker", to: "schema", stage: 1, color: "#a898f3" },
-  { id: "worker-sitemap", from: "worker", to: "sitemap", stage: 1, color: "#d9bc7c" },
+  { id: "json-worker", from: "json", to: "worker", stage: 0, color: "#a855f7" },
+  { id: "worker-pages", from: "worker", to: "pages", stage: 1, color: "#22d3ee" },
+  { id: "worker-schema", from: "worker", to: "schema", stage: 1, color: "#818cf8" },
+  { id: "worker-sitemap", from: "worker", to: "sitemap", stage: 1, color: "#e9c46a" },
   { id: "pages-qa", from: "pages", to: "qa", stage: 2, color: "#34d399" },
   { id: "schema-qa", from: "schema", to: "qa", stage: 2, color: "#34d399" },
-  { id: "sitemap-publish", from: "sitemap", to: "publish", stage: 2, color: "#7cc4d6" },
-  { id: "pages-publish", from: "pages", to: "publish", stage: 2, color: "#7cc4d6" },
+  { id: "sitemap-publish", from: "sitemap", to: "publish", stage: 2, color: "#22d3ee" },
+  { id: "pages-publish", from: "pages", to: "publish", stage: 2, color: "#22d3ee" },
 ];
 
 const NODE_MAP = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<NodeId, WorkflowNode>;
@@ -170,7 +170,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
       className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#070711]"
       style={{
         backgroundImage:
-          "radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px), radial-gradient(80% 70% at 50% 50%, rgba(139,108,240,0.14), transparent 70%)",
+          "radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px), radial-gradient(80% 70% at 50% 50%, rgba(139,92,246,0.14), transparent 70%)",
         backgroundSize: "20px 20px, 100% 100%",
       }}
     >
@@ -179,7 +179,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
         <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d0d1b]/90 px-3 py-1 text-[11px] text-white/85 backdrop-blur-md">
           <span
             className={`h-2 w-2 rounded-full ${
-              playing && !reduced ? "animate-pulse bg-cyan" : "bg-cyan"
+              playing && !reduced ? "animate-pulse bg-emerald-400" : "bg-cyan"
             }`}
           />
           <span className="font-mono text-white/90">Batch #{runCount}</span>
@@ -194,7 +194,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
               onClick={() => setPlaying((p) => !p)}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0d0d1b]/90 px-3 py-1 text-[11px] font-medium text-white/90 transition hover:border-white/30"
             >
-              {playing ? <Pause className="h-3 w-3 text-gold" /> : <Play className="h-3 w-3 text-cyan" />}
+              {playing ? <Pause className="h-3 w-3 text-amber-300" /> : <Play className="h-3 w-3 text-emerald-400" />}
               {playing ? "Pause" : "Play"}
             </button>
             <button
@@ -307,7 +307,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
                   fill="#111122"
                   stroke={
                     isSelected
-                      ? "#7cc4d6"
+                      ? "#22d3ee"
                       : running || done
                         ? node.accent
                         : "rgba(255,255,255,0.14)"
@@ -382,7 +382,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
                 {/* Done badge */}
                 {done && (
                   <foreignObject x={node.x + node.w - 22} y={node.y + 6} width={18} height={18}>
-                    <div className="grid h-4 w-4 place-items-center rounded-full bg-cyan/20 text-cyan">
+                    <div className="grid h-4 w-4 place-items-center rounded-full bg-emerald-500/20 text-emerald-400">
                       <CheckCircle2 className="h-3 w-3" />
                     </div>
                   </foreignObject>
@@ -413,7 +413,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
             ))}
           </div>
         )}
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">
           n8n-style tree · 0 runtime queries
         </span>
       </div>

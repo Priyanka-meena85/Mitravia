@@ -20,9 +20,9 @@ export default function AppleIcon() {
         <svg width="132" height="110" viewBox="0 0 48 40" fill="none">
           <defs>
             <linearGradient id="m" x1="4" y1="30" x2="42" y2="10" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#8b6cf0" />
-              <stop offset="0.5" stopColor="#8b6cf0" />
-              <stop offset="1" stopColor="#7cc4d6" />
+              <stop offset="0" stopColor="#a855f7" />
+              <stop offset="0.5" stopColor="#6366f1" />
+              <stop offset="1" stopColor="#22d3ee" />
             </linearGradient>
           </defs>
           <path
@@ -38,7 +38,7 @@ export default function AppleIcon() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="38.5" cy="7.5" r="2.7" fill="#7cc4d6" />
+          <circle cx="38.5" cy="7.5" r="2.7" fill="#22d3ee" />
           <path d="M24 23.6L24.95 26.05L27.4 27L24.95 27.95L24 30.4L23.05 27.95L20.6 27L23.05 26.05Z" fill="#ffffff" />
         </svg>
       </div>

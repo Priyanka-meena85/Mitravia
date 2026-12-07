@@ -121,7 +121,7 @@ export default async function Home() {
             <div
               aria-hidden
               className="hand absolute right-0 top-2 hidden w-44 rounded-sm p-4 text-[1.65rem] leading-[1.05] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)] lg:block"
-              style={{ background: "#d9bc7c", color: "#05050a", animation: "sway 6s ease-in-out infinite" }}
+              style={{ background: "#e9c46a", color: "#05050a", animation: "sway 6s ease-in-out infinite" }}
             >
               no jargon,
               <br />
@@ -409,7 +409,7 @@ export default async function Home() {
           <div aria-hidden className="absolute left-0 right-0 top-10 hidden h-px bg-gradient-to-r from-transparent via-white/15 to-transparent md:block" />
           {process.map((p, i) => (
             <Reveal key={p.step} delay={i * 0.1} className="relative">
-              <div className="relative z-10 grid h-20 w-20 place-items-center rounded-full border border-white/10 bg-ink font-display text-3xl italic text-gold shadow-[0_0_40px_-10px_rgba(139,108,240,0.6)]">
+              <div className="relative z-10 grid h-20 w-20 place-items-center rounded-full border border-white/10 bg-ink font-display text-3xl italic text-gold shadow-[0_0_40px_-10px_rgba(139,92,246,0.6)]">
                 {p.step}
               </div>
               <h3 className="mt-7 text-xl font-semibold text-white">{p.title}</h3>
@@ -464,14 +464,14 @@ export default async function Home() {
           <Reveal>
             <TiltCard className="rounded-[2.5rem]" intensity={8}>
               <div className="ring-gradient relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-ink-2 sm:aspect-square">
-                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_30%_20%,rgba(139,108,240,0.45),transparent),radial-gradient(70%_60%_at_80%_90%,rgba(124,196,214,0.3),transparent)]" />
+                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_30%_20%,rgba(139,92,246,0.45),transparent),radial-gradient(70%_60%_at_80%_90%,rgba(34,211,238,0.3),transparent)]" />
                 <div aria-hidden className="absolute inset-0 grid-bg" />
                 <div aria-hidden className="absolute left-1/2 top-1/2 h-[75%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 animate-spin-slow">
-                  <span className="absolute -top-2 left-1/2 h-4 w-4 rounded-full bg-gold shadow-[0_0_24px_#d9bc7c]" />
+                  <span className="absolute -top-2 left-1/2 h-4 w-4 rounded-full bg-gold shadow-[0_0_24px_#e9c46a]" />
                 </div>
                 <div aria-hidden className="absolute left-1/2 top-1/2 h-[52%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15 [animation:spin_26s_linear_infinite_reverse]" />
                 <div className="absolute inset-0 grid place-items-center" style={{ transform: "translateZ(60px)" }}>
-                  <span className="font-display text-[9rem] italic leading-none text-white drop-shadow-[0_20px_60px_rgba(139,108,240,0.8)]">PM</span>
+                  <span className="font-display text-[9rem] italic leading-none text-white drop-shadow-[0_20px_60px_rgba(139,92,246,0.8)]">PM</span>
                 </div>
                 <div className="glass absolute bottom-6 left-6 right-6 rounded-2xl p-5" style={{ transform: "translateZ(50px)" }}>
                   <p className="font-semibold text-white">{site.founder.name}</p>

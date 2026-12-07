@@ -75,9 +75,9 @@ export default function ProjectPreview({
       <div className="relative z-20 flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-[#0d0d19]/95 px-3.5 py-2.5 backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="hidden items-center gap-1.5 sm:flex" aria-hidden>
-            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-300/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
           </div>
           <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white/10 text-white">
             <ProjectIcon name={project.icon} className="h-3.5 w-3.5" />
@@ -90,8 +90,8 @@ export default function ProjectPreview({
 
         <div className="flex shrink-0 items-center gap-1.5">
           {canEmbed ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Live embed
             </span>
           ) : hasWorkflow ? (

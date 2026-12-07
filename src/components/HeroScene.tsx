@@ -50,15 +50,15 @@ function Rings() {
     <group ref={group}>
       <mesh>
         <torusGeometry args={[2.55, 0.012, 16, 200]} />
-        <meshStandardMaterial color="#c9bdf8" emissive="#8b6cf0" emissiveIntensity={2.2} toneMapped={false} />
+        <meshStandardMaterial color="#c4b5fd" emissive="#8b5cf6" emissiveIntensity={2.2} toneMapped={false} />
       </mesh>
       <mesh rotation={[0.35, 0.2, 0]}>
         <torusGeometry args={[3.05, 0.006, 16, 220]} />
-        <meshStandardMaterial color="#a9dbe6" emissive="#7cc4d6" emissiveIntensity={1.8} toneMapped={false} />
+        <meshStandardMaterial color="#67e8f9" emissive="#22d3ee" emissiveIntensity={1.8} toneMapped={false} />
       </mesh>
       <mesh rotation={[-0.5, 0.1, 0.4]}>
         <torusGeometry args={[3.6, 0.004, 16, 240]} />
-        <meshStandardMaterial color="#d9bc7c" emissive="#d9bc7c" emissiveIntensity={1.2} toneMapped={false} />
+        <meshStandardMaterial color="#e9c46a" emissive="#e9c46a" emissiveIntensity={1.2} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -70,10 +70,10 @@ function Satellites() {
     if (group.current) group.current.rotation.y += dt * 0.25;
   });
   const items: [number, number, number, string, number][] = [
-    [2.6, 0.6, 0, "#8b6cf0", 0.16],
-    [-2.3, -0.9, 1.2, "#7cc4d6", 0.12],
-    [0.4, 1.5, -2.4, "#d9bc7c", 0.09],
-    [-1.2, 1.1, 2.2, "#8b6cf0", 0.07],
+    [2.6, 0.6, 0, "#8b5cf6", 0.16],
+    [-2.3, -0.9, 1.2, "#22d3ee", 0.12],
+    [0.4, 1.5, -2.4, "#e9c46a", 0.09],
+    [-1.2, 1.1, 2.2, "#8b5cf6", 0.07],
   ];
   return (
     <group ref={group}>
@@ -110,16 +110,16 @@ export default function HeroScene() {
     >
       <AdaptiveDpr pixelated={false} />
       <ambientLight intensity={0.45} />
-      <directionalLight position={[4, 4, 5]} intensity={1.4} color="#c9bdf8" />
-      <pointLight position={[-4, -2, 3]} intensity={30} color="#7cc4d6" />
+      <directionalLight position={[4, 4, 5]} intensity={1.4} color="#c4b5fd" />
+      <pointLight position={[-4, -2, 3]} intensity={30} color="#22d3ee" />
       <Core />
       <Rings />
       <Satellites />
-      <Sparkles count={90} scale={[11, 7, 6]} size={2.2} speed={0.35} opacity={0.6} color="#c9bdf8" />
+      <Sparkles count={90} scale={[11, 7, 6]} size={2.2} speed={0.35} opacity={0.6} color="#c4b5fd" />
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={4} color="#8b6cf0" position={[-5, 2, -2]} scale={[6, 3, 1]} />
-        <Lightformer form="rect" intensity={3} color="#7cc4d6" position={[5, -1, 1]} scale={[5, 3, 1]} />
-        <Lightformer form="ring" intensity={3} color="#d9bc7c" position={[0, 5, 3]} scale={3} />
+        <Lightformer form="rect" intensity={4} color="#8b5cf6" position={[-5, 2, -2]} scale={[6, 3, 1]} />
+        <Lightformer form="rect" intensity={3} color="#22d3ee" position={[5, -1, 1]} scale={[5, 3, 1]} />
+        <Lightformer form="ring" intensity={3} color="#e9c46a" position={[0, 5, 3]} scale={3} />
         <Lightformer form="rect" intensity={1.5} color="#ffffff" position={[0, 0, 6]} scale={[8, 2, 1]} />
       </Environment>
       <Rig />
