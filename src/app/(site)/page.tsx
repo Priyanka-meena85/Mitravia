@@ -22,21 +22,27 @@ import { integrationGroups } from "@/lib/integrations";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
+  title: {
+    absolute: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
+  },
   description:
-    "Customize a proven web platform or build a new product from scratch with Mitravya. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
+    "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js — direct founder-engineer delivery.",
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
     url: "/",
-    title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
+    siteName: site.name,
+    title: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
     description:
-      "Customize a proven web platform or build a new product from scratch with Mitravya. Direct founder-engineer delivery in Next.js, Node.js, AI automation & SEO.",
+      "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js — direct founder-engineer delivery.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} – Custom Web Development, SaaS & Digital Solutions` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Custom Web Apps, SaaS & Technical SEO Studio`,
+    title: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
     description:
-      "Customize a proven web platform or build a new product from scratch with Mitravya.",
+      "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js.",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -60,7 +66,7 @@ export default async function Home() {
             </p>
 
             <h1 className="rise mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
-              Web apps built around{" "}
+              Mitravya builds web apps &amp; SaaS around{" "}
               <span className="relative inline-block">
                 <span className="font-display font-normal italic tracking-normal text-gradient">how you work.</span>
                 <Squiggle className="-bottom-2 h-3" />
@@ -68,7 +74,7 @@ export default async function Home() {
             </h1>
 
             <p className="rise mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg" style={{ animationDelay: "240ms" }}>
-              Customize a proven platform or create a completely new product. You work directly with one founder-engineer from first call to launch.
+              Custom web development, SaaS platforms, and technical SEO — engineered directly with founder Priyanka Meena from discovery call to launch.
             </p>
 
             <div className="rise mt-7 sm:mt-9" style={{ animationDelay: "360ms" }}>
@@ -410,6 +416,45 @@ export default async function Home() {
               <p className="mt-3 text-sm leading-relaxed text-fog">{p.text}</p>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* ABOUT MITRAVYA */}
+      <section aria-labelledby="about-mitravya-heading" className="container-x mt-36">
+        <div className="ring-gradient relative overflow-hidden rounded-[2.25rem] bg-ink-2 p-8 sm:p-12">
+          <div aria-hidden className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-violet/15 blur-[90px]" />
+          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <span className="eyebrow">
+                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-cyan" />
+                About Mitravya
+              </span>
+              <h2 id="about-mitravya-heading" className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                Engineering built like a <span className="font-display font-normal italic text-gradient">trusted friend.</span>
+              </h2>
+              <p className="mt-5 max-w-2xl leading-relaxed text-fog">
+                <strong className="font-semibold text-white">Mitravya</strong> (rooted in <em>Mitra</em>, meaning friend) is a Jaipur-based web development and SaaS engineering studio led by Priyanka Meena. Whether you adapt one of our production platforms or build a custom web system from scratch, you work directly with the engineer writing your code.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/about-mitravya" className="btn-primary">About Mitravya <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/services" className="btn-ghost">Explore services</Link>
+                <Link href="/blogs" className="btn-ghost">Read Mitravya blogs</Link>
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
+              {[
+                { label: "Custom Web & SaaS", text: "Next.js, React, Node.js, and MongoDB/PostgreSQL platforms built end-to-end." },
+                { label: "Direct Ownership", text: "Full source code, repository, and deployment ownership from day one." },
+                { label: "Search & Speed Ready", text: "Semantic HTML, JSON-LD schema, XML sitemaps, and sub-2.5s Core Web Vitals." },
+                { label: "Security First", text: "Role-based access, CSRF/IDOR hardening, and audited API architecture." },
+              ].map((item) => (
+                <div key={item.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+                  <h3 className="text-sm font-semibold text-white">{item.label}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-fog">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

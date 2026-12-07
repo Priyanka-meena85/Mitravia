@@ -6,10 +6,12 @@ import { site } from "@/lib/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
-// Normalize NEXT_PUBLIC_GSC_VERIFICATION so full <meta> tags or file-method strings don't emit invalid tags.
+// Normalize NEXT_PUBLIC_GSC_VERIFICATION; fall back to verified Search Console tag if unset or set to file-method text.
 const gscToken = (() => {
   const raw = (process.env.NEXT_PUBLIC_GSC_VERIFICATION || "").trim();
-  if (!raw || raw.startsWith("google-site-verification:")) return "";
+  if (!raw || raw.startsWith("google-site-verification:")) {
+    return "3IOg_rSD70Jc_FQtcCrfrc9Eqt3fRd3izAwSai7PMJ4";
+  }
   const match = raw.match(/content=["']([^"']+)["']/i);
   return (match ? match[1] : raw).trim();
 })();
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Next.js & Node.js Product Engineering Studio`,
+    default: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -56,13 +58,13 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: "/",
     siteName: site.name,
-    title: `${site.name} — Next.js & Node.js Product Engineering Studio`,
+    title: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
     description: site.description,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} product engineering studio` }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} – Custom Web Development, SaaS & Digital Solutions` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Product Engineering Studio`,
+    title: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
     description: site.description,
     images: ["/opengraph-image"],
   },

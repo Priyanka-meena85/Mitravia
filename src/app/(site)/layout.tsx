@@ -15,15 +15,29 @@ const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": orgId,
       name: site.name,
+      legalName: site.legalName,
+      alternateName: "Mitravia",
       url: site.url,
-      logo: `${site.url}/icon.svg`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${site.url}/apple-icon`,
+        width: 180,
+        height: 180,
+      },
       image: `${site.url}/opengraph-image`,
       description: site.description,
       email: site.email,
       priceRange: "₹₹",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: site.email,
+        url: `${site.url}/contact`,
+        availableLanguage: ["English", "Hindi"],
+      },
       address: {
         "@type": "PostalAddress",
         addressLocality: site.location.city,
@@ -35,10 +49,11 @@ const graph = {
       sameAs: [site.founder.linkedin, site.founder.github, site.instagram],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Services",
+        name: "Mitravya Services",
         itemListElement: services.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: s.title, description: s.short },
+          url: `${site.url}/services#${s.id}`,
+          itemOffered: { "@type": "Service", name: s.title, description: s.short, url: `${site.url}/services#${s.id}` },
         })),
       },
     },
@@ -59,6 +74,8 @@ const graph = {
       "@id": `${site.url}/#website`,
       url: site.url,
       name: site.name,
+      alternateName: "Mitravia",
+      description: site.description,
       inLanguage: "en-IN",
       publisher: { "@id": orgId },
       potentialAction: [

@@ -21,6 +21,8 @@ export const site = {
     github: "https://github.com/Priyanka-meena85",
   },
   keywords: [
+    "Mitravya",
+    "Mitravya web development",
     "custom web development",
     "custom web application development India",
     "clinic management software",
@@ -37,7 +39,6 @@ export const site = {
     "Answer Engine Optimization",
     "PWA development",
     "Priyanka Meena",
-    "Mitravya",
   ],
 };
 

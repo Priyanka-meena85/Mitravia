@@ -12,11 +12,28 @@ import { services, process } from "@/lib/services";
 import { faqs, site, skills } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services — Web Apps, SaaS, Technical SEO & Performance",
+  title: {
+    absolute: "Mitravya Services – Custom Web Development, SaaS & Technical SEO",
+  },
   description:
-    "Full-stack Next.js & Node.js development, SaaS and portal builds, technical SEO and programmatic content, Core Web Vitals optimization, AI automation and security hardening.",
+    "Mitravya engineering services: full-stack Next.js & Node.js web apps, custom SaaS MVPs, technical SEO and programmatic content, Core Web Vitals optimization, AI automation, and security hardening.",
   alternates: { canonical: "/services" },
-  openGraph: { url: "/services" },
+  openGraph: {
+    type: "website",
+    url: "/services",
+    siteName: site.name,
+    title: "Mitravya Services – Custom Web Development, SaaS & Technical SEO",
+    description:
+      "Full-stack Next.js & Node.js development, custom SaaS builds, technical SEO, Core Web Vitals optimization, AI automation, and security hardening by Mitravya.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Mitravya Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mitravya Services – Custom Web Development, SaaS & Technical SEO",
+    description:
+      "Full-stack Next.js & Node.js development, custom SaaS builds, technical SEO, AI automation, and security hardening by Mitravya.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function ServicesPage() {
@@ -24,11 +41,17 @@ export default function ServicesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Services", href: "/services" }]}
-        eyebrow="Services"
-        title="Engineering that moves"
+        eyebrow="Mitravya Services"
+        title="Engineering by Mitravya that moves"
         accent="the needle."
-        text="From a custom build to a proven platform we tailor for you. Pick a focused service or let us own your product end-to-end."
-      />
+        text="From a custom web build to a proven SaaS platform tailored around your workflow. Pick a focused capability or partner with Mitravya end-to-end."
+      >
+        <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "120ms" }}>
+          <Link href="/book-demo" className="btn-primary">Discuss your scope <ArrowUpRight className="h-4 w-4" /></Link>
+          <Link href="/work" className="btn-ghost">See live work</Link>
+          <Link href="/about-mitravya" className="btn-ghost">About Mitravya</Link>
+        </div>
+      </PageHero>
 
       <section className="container-x mt-10 space-y-5">
         {services.map((s, i) => (
