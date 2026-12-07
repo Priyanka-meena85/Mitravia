@@ -4,16 +4,18 @@ import type { Category, Media, Post, PostInput, Store } from "./types";
 import { StoreError } from "./types";
 import { seedCategories, seedPosts } from "./seed";
 
-const g = globalThis as typeof globalThis & { _mvMongo?: Promise<Db> };
+const g = globalThis as typeof globalThis & { _mvMongo?: Promise<Db>; _mvMongoDownUntil?: number };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const COOLDOWN_MS = 30_000;
 
 async function connect(): Promise<Db> {
   const client = new MongoClient(process.env.MONGODB_URI!, {
     maxPoolSize: 10,
-    serverSelectionTimeoutMS: 5000,
-    connectTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 4000,
+    connectTimeoutMS: 4000,
     socketTimeoutMS: 15000,
+    family: 4,
   });
   await client.connect();
   const db = client.db(process.env.MONGODB_DB || "mitravia");
@@ -39,7 +41,18 @@ async function connect(): Promise<Db> {
 }
 
 function db() {
-  if (!g._mvMongo) g._mvMongo = connect().catch((e) => { g._mvMongo = undefined; throw e; });
+  if (g._mvMongoDownUntil && Date.now() < g._mvMongoDownUntil) {
+    const err = new Error("MongoDB temporarily in cooldown after connection failure");
+    err.name = "MongoNetworkError";
+    return Promise.reject(err);
+  }
+  if (!g._mvMongo) {
+    g._mvMongo = connect().catch((e) => {
+      g._mvMongo = undefined;
+      g._mvMongoDownUntil = Date.now() + COOLDOWN_MS;
+      throw e;
+    });
+  }
   return g._mvMongo;
 }
 
