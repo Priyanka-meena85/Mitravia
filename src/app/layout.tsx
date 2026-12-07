@@ -6,6 +6,14 @@ import { site } from "@/lib/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
+// Normalize NEXT_PUBLIC_GSC_VERIFICATION so full <meta> tags or file-method strings don't emit invalid tags.
+const gscToken = (() => {
+  const raw = (process.env.NEXT_PUBLIC_GSC_VERIFICATION || "").trim();
+  if (!raw || raw.startsWith("google-site-verification:")) return "";
+  const match = raw.match(/content=["']([^"']+)["']/i);
+  return (match ? match[1] : raw).trim();
+})();
+
 // Runs before first paint so there is no flash of the wrong theme. Dark is the brand default.
 const themeScript = `try{var t=localStorage.getItem("mv-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}`;
 
@@ -64,9 +72,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   category: "technology",
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
-    : {}),
+  ...(gscToken ? { verification: { google: gscToken } } : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
