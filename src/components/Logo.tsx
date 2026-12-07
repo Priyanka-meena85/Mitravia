@@ -34,19 +34,19 @@ export default function Logo({ className = "", size = "sm", showTagline = false 
       >
         <defs>
           <linearGradient id={gMain} x1="4" y1="30" x2="42" y2="10" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#a855f7" />
-            <stop offset="0.48" stopColor="#6366f1" />
-            <stop offset="1" stopColor="#22d3ee" />
+            <stop offset="0" stopColor="#8b6cf0" />
+            <stop offset="0.48" stopColor="#8b6cf0" />
+            <stop offset="1" stopColor="#7cc4d6" />
           </linearGradient>
           <linearGradient id={gFold} x1="16" y1="8" x2="32" y2="26" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#c084fc" />
-            <stop offset="0.55" stopColor="#38bdf8" />
-            <stop offset="1" stopColor="#06b6d4" />
+            <stop offset="0" stopColor="#b3a2f5" />
+            <stop offset="0.55" stopColor="#7cc4d6" />
+            <stop offset="1" stopColor="#7cc4d6" />
           </linearGradient>
           <linearGradient id={gOrbit} x1="2" y1="32" x2="45" y2="6" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#c084fc" />
-            <stop offset="0.5" stopColor="#818cf8" />
-            <stop offset="1" stopColor="#22d3ee" />
+            <stop offset="0" stopColor="#b3a2f5" />
+            <stop offset="0.5" stopColor="#a898f3" />
+            <stop offset="1" stopColor="#7cc4d6" />
           </linearGradient>
         </defs>
 

@@ -41,10 +41,10 @@ export default function AboutPage() {
         <Reveal className="lg:col-span-5">
           <TiltCard className="rounded-[2.5rem]" intensity={8}>
             <div className="ring-gradient relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-ink-2">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_70%_10%,rgba(233,196,106,0.35),transparent),radial-gradient(70%_60%_at_10%_90%,rgba(139,92,246,0.45),transparent)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_70%_10%,rgba(233,196,106,0.35),transparent),radial-gradient(70%_60%_at_10%_90%,rgba(139,108,240,0.45),transparent)]" />
               <div aria-hidden className="absolute inset-0 grid-bg" />
               <div className="absolute inset-0 grid place-items-center" style={{ transform: "translateZ(60px)" }}>
-                <span className="font-display text-[10rem] italic leading-none text-white drop-shadow-[0_20px_60px_rgba(139,92,246,0.8)]">PM</span>
+                <span className="font-display text-[10rem] italic leading-none text-white drop-shadow-[0_20px_60px_rgba(139,108,240,0.8)]">PM</span>
               </div>
               <div className="glass absolute bottom-6 left-6 right-6 rounded-2xl p-5" style={{ transform: "translateZ(50px)" }}>
                 <p className="text-lg font-semibold text-white">{site.founder.name}</p>
@@ -84,7 +84,7 @@ export default function AboutPage() {
           {experience.map((e, i) => (
             <Reveal key={e.org} delay={i * 0.06}>
               <li className="relative">
-                <span aria-hidden className="absolute -left-[41px] top-8 h-4 w-4 rounded-full border-2 border-ink bg-gradient-to-br from-violet to-cyan shadow-[0_0_20px_rgba(139,92,246,0.8)] sm:-left-[57px]" />
+                <span aria-hidden className="absolute -left-[41px] top-8 h-4 w-4 rounded-full border-2 border-ink bg-gradient-to-br from-violet to-cyan shadow-[0_0_20px_rgba(139,108,240,0.8)] sm:-left-[57px]" />
                 <div className="ring-gradient rounded-[1.75rem] bg-ink-2 p-7 sm:p-9">
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                     <div>

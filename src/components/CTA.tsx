@@ -14,7 +14,7 @@ export default function CTA({
           <div aria-hidden className="absolute -left-20 -top-24 h-80 w-80 rounded-full bg-violet/30 blur-[110px]" />
           <div aria-hidden className="absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-cyan/20 blur-[110px]" />
           <div aria-hidden className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.05] animate-spin-slow">
-            <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-gold shadow-[0_0_20px_#e9c46a]" />
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-gold shadow-[0_0_20px_#d9bc7c]" />
           </div>
           <div className="relative">
             <span className="eyebrow"><CalendarCheck className="h-3.5 w-3.5" /> Free discovery call</span>

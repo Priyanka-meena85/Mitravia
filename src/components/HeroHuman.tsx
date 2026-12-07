@@ -174,8 +174,8 @@ export function Squiggle({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden className={`pointer-events-none absolute left-0 w-full ${className}`}>
       <defs>
         <linearGradient id="sq" x1="0" x2="1">
-          <stop offset="0" stopColor="#8b5cf6" />
-          <stop offset="1" stopColor="#22d3ee" />
+          <stop offset="0" stopColor="#8b6cf0" />
+          <stop offset="1" stopColor="#7cc4d6" />
         </linearGradient>
       </defs>
       <path

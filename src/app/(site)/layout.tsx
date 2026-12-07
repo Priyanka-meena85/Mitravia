@@ -117,7 +117,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main" className="relative z-10">{children}</main>
       <CookieBanner />
       <MobileActionBar />
-      <Footer />
+      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0"><Footer /></div>
       <JsonLd data={graph} />
     </>
   );
