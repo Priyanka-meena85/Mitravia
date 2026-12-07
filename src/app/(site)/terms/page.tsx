@@ -3,13 +3,13 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description: `Terms and conditions governing use of the ${site.name} website, live product demos, proposals, and software engineering engagements.`,
-  alternates: { canonical: "/terms" },
-  openGraph: { url: "/terms" },
-};
+  path: "/terms",
+});
 
 const sections = [
   {

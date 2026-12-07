@@ -154,6 +154,7 @@ export default async function ProjectPage({ params }: Props) {
               name: p.title,
               description: p.summary,
               url: `${site.url}/work/${p.slug}`,
+              image: `${site.url}${p.screenshot ?? `/work/${p.slug}/opengraph-image`}`,
               datePublished: `${p.year}-01-01`,
               dateModified: `${p.year}-01-01`,
               author: { "@id": `${site.url}/#founder` },

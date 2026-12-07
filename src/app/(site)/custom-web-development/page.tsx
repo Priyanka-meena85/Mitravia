@@ -12,15 +12,15 @@ import { customIdeas } from "@/lib/solutions";
 import { process as steps } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Custom Web Development — Built From Scratch For Your Business",
   description:
     "Custom web application development in India: tell us your idea and we design, build and launch it — portals, SaaS, internal tools, booking systems and more. Next.js, Node.js, SEO and security built in.",
   keywords: ["custom web development", "custom web application development", "bespoke software development India", "build a web app for my business"],
-  alternates: { canonical: "/custom-web-development" },
-  openGraph: { url: "/custom-web-development" },
-};
+  path: "/custom-web-development",
+});
 
 const faqs = [
   {

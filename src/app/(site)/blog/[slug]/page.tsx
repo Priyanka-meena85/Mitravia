@@ -138,7 +138,7 @@ export default async function PostPage({ params }: Props) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "BlogPosting",
+          "@type": post.type === "article" ? "Article" : "BlogPosting",
           "@id": `${site.url}/blog/${post.slug}#article`,
           headline: post.title,
           description: post.description,
@@ -147,7 +147,7 @@ export default async function PostPage({ params }: Props) {
           mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/blog/${post.slug}` },
           image: post.coverImage
             ? (post.coverImage.startsWith("/") ? `${site.url}${post.coverImage}` : post.coverImage)
-            : `${site.url}/opengraph-image`,
+            : `${site.url}/blog/${post.slug}/opengraph-image`,
           keywords: post.tags.join(", "),
           articleSection: post.category,
           inLanguage: "en-IN",

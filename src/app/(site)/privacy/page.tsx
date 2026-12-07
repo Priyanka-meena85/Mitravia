@@ -3,13 +3,13 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: `How ${site.name} collects, uses, and protects information you share when browsing our website, booking a demo, or contacting us.`,
-  alternates: { canonical: "/privacy" },
-  openGraph: { url: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const sections = [
   {

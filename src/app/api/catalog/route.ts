@@ -25,6 +25,8 @@ export function GET() {
           bookDemoUrl: `${site.url}/book-demo`,
           contactUrl: `${site.url}/contact`,
         },
+        aboutMitravyaUrl: `${site.url}/about-mitravya`,
+        blogsUrl: `${site.url}/blogs`,
         llmsTxt: `${site.url}/llms.txt`,
         llmsFullTxt: `${site.url}/llms-full.txt`,
       },

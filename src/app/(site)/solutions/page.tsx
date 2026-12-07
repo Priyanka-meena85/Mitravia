@@ -12,14 +12,14 @@ import { solutions } from "@/lib/solutions";
 import { integrationGroups } from "@/lib/integrations";
 import { getProject } from "@/lib/projects";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Solutions by Industry — Clinics, Marketplaces, Restaurants & More",
   description:
     "Web software for clinics, service marketplaces, restaurants, retail, real estate, industry and startups — each backed by a live project. Don't see your industry? We build custom web products too.",
-  alternates: { canonical: "/solutions" },
-  openGraph: { url: "/solutions" },
-};
+  path: "/solutions",
+});
 
 export default function SolutionsPage() {
   return (
