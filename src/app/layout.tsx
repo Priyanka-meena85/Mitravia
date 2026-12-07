@@ -22,7 +22,7 @@ const themeScript = `try{var t=localStorage.getItem("mv-theme");document.documen
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#05050a" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f5fb" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f3f6" },
   ],
   colorScheme: "dark light",
   width: "device-width",

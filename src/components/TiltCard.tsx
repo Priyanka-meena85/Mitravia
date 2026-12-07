@@ -22,7 +22,7 @@ export default function TiltCard({
   const rotateY = useTransform(sx, [0, 1], [-intensity, intensity]);
   const gx = useTransform(sx, (v) => `${v * 100}%`);
   const gy = useTransform(sy, (v) => `${v * 100}%`);
-  const glare = useMotionTemplate`radial-gradient(500px circle at ${gx} ${gy}, rgba(255,255,255,0.13), transparent 45%)`;
+  const glare = useMotionTemplate`radial-gradient(500px circle at ${gx} ${gy}, var(--tilt-glare, rgba(255,255,255,0.13)), transparent 45%)`;
 
   function onMove(e: React.PointerEvent) {
     if (e.pointerType !== "mouse" || !ref.current) return;
