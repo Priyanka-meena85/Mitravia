@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink, FilePlus2, Loader2, Pencil, Search, Trash2 } from "lucide-react";
+import { ExternalLink, FilePlus2, Loader2, Pencil, Search, Trash2 } from "@/components/Icons";
 import { api, btn, formatDate, toast } from "@/components/admin/ui";
 
 type Row = { id: string; slug: string; title: string; category: string; type: string; status: string; date: string; updated: string; author: string };

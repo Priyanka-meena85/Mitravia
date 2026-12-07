@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Briefcase, HelpCircle, LifeBuoy, PenLine } from "lucide-react";
+import { ArrowUpRight, BookOpen, Briefcase, HelpCircle, LifeBuoy, PenLine } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";

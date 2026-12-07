@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight, Clock } from "@/components/Icons";
 import type { PostMeta } from "@/lib/blog";
 
 export const formatDate = (d: string) =>

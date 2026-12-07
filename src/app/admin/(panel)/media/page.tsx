@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Copy, Loader2, Trash2, UploadCloud } from "lucide-react";
+import { Copy, Loader2, Trash2, UploadCloud } from "@/components/Icons";
 import { api, btn, formatBytes, formatDate, toast } from "@/components/admin/ui";
 import { uploadImage } from "@/components/admin/ImageField";
 

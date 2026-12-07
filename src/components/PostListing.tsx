@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import { FileText } from "@/components/Icons";
 import Reveal from "./Reveal";
 import PostCard from "./PostCard";
 import type { PostMeta } from "@/lib/blog";

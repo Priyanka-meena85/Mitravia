@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck } from "lucide-react";
+import { ArrowUpRight, CalendarCheck } from "@/components/Icons";
 import Reveal from "./Reveal";
 
 export default function CTA({

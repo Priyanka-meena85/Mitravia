@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, Loader2, Lock } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock } from "@/components/Icons";
 import Logo from "@/components/Logo";
 
 export default function LoginForm({ configured }: { configured: boolean }) {

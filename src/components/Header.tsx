@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BookOpen, Briefcase, ChevronDown, HelpCircle, Library, LifeBuoy, Menu, PenLine, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Briefcase, ChevronDown, HelpCircle, Library, LifeBuoy, Menu, PenLine, Sparkles, X } from "@/components/Icons";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { IconTile, IntegrationIcon, SolutionIcon } from "./MenuIcons";

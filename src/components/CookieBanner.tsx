@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Cookie, X } from "lucide-react";
+import { Cookie, X } from "@/components/Icons";
 
 const STORAGE_KEY = "mv-cookie-consent";
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight, Clock } from "@/components/Icons";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PostCard, { formatDate } from "@/components/PostCard";
 import CTA from "@/components/CTA";

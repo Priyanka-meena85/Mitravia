@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, Mail } from "lucide-react";
+import { CalendarCheck, Mail } from "@/components/Icons";
 import { site } from "@/lib/site";
 
 export default function MobileActionBar() {

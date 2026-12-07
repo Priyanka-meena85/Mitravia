@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarCheck, ExternalLink, FileText, Mail, Video } from "lucide-react";
+import { CalendarCheck, ExternalLink, FileText, Mail, Video } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";

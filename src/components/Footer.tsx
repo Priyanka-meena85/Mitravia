@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, Mail, MapPin } from "lucide-react";
+import { ExternalLink, Mail, MapPin } from "@/components/Icons";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";

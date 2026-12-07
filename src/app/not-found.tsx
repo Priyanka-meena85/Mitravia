@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "@/components/Icons";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, FilePlus2, FileText, FolderTree, ImageIcon, PenLine, Tags } from "lucide-react";
+import { ArrowUpRight, FilePlus2, FileText, FolderTree, ImageIcon, PenLine, Tags } from "@/components/Icons";
 import { getStore } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -23,7 +23,7 @@ export default async function Dashboard() {
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm text-fog">Welcome back 👋</p>
+          <p className="text-sm text-fog">Welcome back</p>
           <h1 className="mt-1 text-3xl font-semibold text-white">Dashboard</h1>
         </div>
         <Link href="/admin/posts/new" className="btn-primary self-start"><FilePlus2 className="h-4 w-4" /> Write a new post</Link>

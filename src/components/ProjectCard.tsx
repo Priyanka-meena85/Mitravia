@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink } from "@/components/Icons";
 import TiltCard from "./TiltCard";
 import ProjectPreview from "./ProjectPreview";
 import { ProjectArt } from "./ProjectArt";

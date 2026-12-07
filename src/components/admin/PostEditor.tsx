@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Braces, ExternalLink, Loader2, Rocket, Save, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, Braces, Check, ExternalLink, Loader2, Rocket, Save, Sparkles, Trash2 } from "@/components/Icons";
 import RichEditor from "./RichEditor";
 import TagInput from "./TagInput";
 import ImageField from "./ImageField";
@@ -333,7 +333,14 @@ export default function PostEditor({ id }: { id?: string }) {
                 [words >= 600, "600+ words of content"],
                 [form.keywords.length >= 3, "3+ keywords"],
               ].map(([ok, label]) => (
-                <li key={label as string} className={ok ? "text-emerald-400" : "text-fog"}>{ok ? "✓" : "○"} {label}</li>
+                <li key={label as string} className={`flex items-center gap-2 ${ok ? "text-emerald-400" : "text-fog"}`}>
+                  {ok ? (
+                    <Check className="h-3.5 w-3.5 shrink-0" />
+                  ) : (
+                    <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-current opacity-60" />
+                  )}
+                  <span>{label}</span>
+                </li>
               ))}
             </ul>
           </div>

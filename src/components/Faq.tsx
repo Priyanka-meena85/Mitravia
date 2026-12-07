@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/Icons";
 import JsonLd from "./JsonLd";
 
 export default function Faq({ items }: { items: { q: string; a: string }[] }) {

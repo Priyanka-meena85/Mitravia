@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Globe, RotateCw } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Globe, RotateCw } from "@/components/Icons";
 import { ProjectArt } from "./ProjectArt";
 import { ProjectIcon } from "./MenuIcons";
 import WorkflowTreeAnimation from "./WorkflowTreeAnimation";

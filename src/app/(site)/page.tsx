@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ExternalLink, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ExternalLink, Quote, Sparkles } from "@/components/Icons";
 import HeroCanvas from "@/components/HeroCanvas";
 import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
 import { IconTile, IntegrationIcon, ProjectIcon, SolutionIcon } from "@/components/MenuIcons";
@@ -62,7 +62,7 @@ export default async function Home() {
             <div className="rise"><Greeting /></div>
 
             <p className="hand rise mt-5 text-2xl text-gold sm:mt-7 sm:text-4xl" style={{ animationDelay: "80ms" }}>
-              Namaste 🙏 I’m Priyanka — founder of Mitravya
+              Namaste — I’m Priyanka, founder of Mitravya
             </p>
 
             <h1 className="rise mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
@@ -127,7 +127,7 @@ export default async function Home() {
               <br />
               just honest
               <br />
-              engineering ✌️
+              engineering
               <span className="mt-1 block text-right text-xl opacity-70">— P.</span>
             </div>
           </div>

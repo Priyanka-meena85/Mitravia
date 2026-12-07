@@ -3,13 +3,22 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Send } from "lucide-react";
+import { CloudSun, Moon, Send, Sun, Sunset } from "@/components/Icons";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const timeIcons = {
+  moon: Moon,
+  sun: Sun,
+  "cloud-sun": CloudSun,
+  sunset: Sunset,
+} as const;
+
+type TimeIcon = keyof typeof timeIcons;
+
 /** "Good evening from Jaipur · 9:41 PM" — rendered after mount so it never mismatches the server HTML. */
 export function Greeting() {
-  const [now, setNow] = useState<{ text: string; time: string; emoji: string } | null>(null);
+  const [now, setNow] = useState<{ text: string; time: string; icon: TimeIcon } | null>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(min-width: 1024px)").matches) return;
@@ -18,13 +27,24 @@ export function Greeting() {
       const parts = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }).formatToParts(d);
       const hour24 = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }).format(d)) % 24;
       const time = parts.filter((p) => p.type !== "literal" || p.value.trim()).map((p) => p.value).join("").replace(/\s+/g, " ");
-      const [text, emoji] = hour24 < 5 ? ["Burning the midnight oil", "🌙"] : hour24 < 12 ? ["Good morning", "☀️"] : hour24 < 17 ? ["Good afternoon", "🌤️"] : hour24 < 21 ? ["Good evening", "🌆"] : ["Good night", "🌙"];
-      setNow({ text, time, emoji });
+      const [text, icon]: [string, TimeIcon] =
+        hour24 < 5
+          ? ["Burning the midnight oil", "moon"]
+          : hour24 < 12
+          ? ["Good morning", "sun"]
+          : hour24 < 17
+          ? ["Good afternoon", "cloud-sun"]
+          : hour24 < 21
+          ? ["Good evening", "sunset"]
+          : ["Good night", "moon"];
+      setNow({ text, time, icon });
     };
     tick();
     const id = setInterval(tick, 30_000);
     return () => clearInterval(id);
   }, []);
+
+  const TimeSvg = now ? timeIcons[now.icon] : null;
 
   return (
     <span className="eyebrow !normal-case !tracking-[0.04em]">
@@ -32,13 +52,16 @@ export function Greeting() {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-70" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-violet" />
       </span>
-      {now ? (
+      {now && TimeSvg ? (
         <>
-          <span className="text-[12px] text-white/90">{now.text} from Jaipur {now.emoji}</span>
+          <span className="inline-flex items-center gap-1.5 text-[12px] text-white/90">
+            <span>{now.text} from Jaipur</span>
+            <TimeSvg className="h-3.5 w-3.5 text-fog" />
+          </span>
           <span className="text-[12px] text-fog">· {now.time} IST</span>
         </>
       ) : (
-        <span className="text-[12px] text-white/90">Hello from Jaipur 👋</span>
+        <span className="text-[12px] text-white/90">Hello from Jaipur</span>
       )}
     </span>
   );
@@ -46,10 +69,10 @@ export function Greeting() {
 
 type Msg = { from: "me" | "you"; text: string };
 const script: Msg[] = [
-  { from: "you", text: "Hi! I have an idea for our clinic, but we need our own booking flow 🏥" },
-  { from: "me", text: "Namaste! 🙏 We can customize AroClin or build a new portal from scratch. The first step is understanding your workflow." },
+  { from: "you", text: "Hi! I have an idea for our clinic, but we need our own booking flow" },
+  { from: "me", text: "Namaste! We can customize AroClin or build a new portal from scratch. The first step is understanding your workflow." },
   { from: "you", text: "Sounds perfect. What happens next?" },
-  { from: "me", text: "A free 30-minute chat. No jargon, promise ✌️" },
+  { from: "me", text: "A free 30-minute chat. No jargon, promise" },
 ];
 
 function Typing() {

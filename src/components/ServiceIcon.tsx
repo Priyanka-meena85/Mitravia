@@ -1,4 +1,4 @@
-import { Bot, Gauge, Layers, Search, Server, ShieldCheck, Sparkles } from "lucide-react";
+import { Bot, Gauge, Layers, Search, Server, ShieldCheck, Sparkles } from "@/components/Icons";
 import type { Service } from "@/lib/services";
 
 const map = { layers: Layers, server: Server, gauge: Gauge, search: Search, bot: Bot, shield: ShieldCheck, sparkles: Sparkles };

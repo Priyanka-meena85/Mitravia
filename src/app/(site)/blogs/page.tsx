@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import PostListing from "@/components/PostListing";
 import CTA from "@/components/CTA";

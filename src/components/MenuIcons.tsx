@@ -1,7 +1,7 @@
 import {
   Bot, Building2, Cloud, Cpu, CreditCard, Database, Factory, Glasses, Handshake, LineChart, MapPin,
   MessageCircle, Plug, Rocket, Search, ShieldCheck, Stethoscope, UtensilsCrossed,
-} from "lucide-react";
+} from "@/components/Icons";
 import type { SolutionIcon as SI } from "@/lib/solutions";
 import type { IntegrationIcon as II } from "@/lib/integrations";
 import type { ProjectIconName as PI } from "@/lib/projects";

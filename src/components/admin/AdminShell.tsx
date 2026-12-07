@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, ExternalLink, FilePlus2, FileText, FolderTree, ImageIcon, LogOut, Menu, Tags, X } from "lucide-react";
+import { BarChart3, ExternalLink, FilePlus2, FileText, FolderTree, ImageIcon, LogOut, Menu, Tags, X } from "@/components/Icons";
 import Logo from "../Logo";
 import { Toaster } from "./ui";
 

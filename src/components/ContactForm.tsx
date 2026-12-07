@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, ExternalLink, Loader2, Mail, RotateCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Loader2, Mail, RotateCw, ShieldCheck } from "@/components/Icons";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 

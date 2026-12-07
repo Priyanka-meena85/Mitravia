@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/Icons";
 import JsonLd from "./JsonLd";
 import { site } from "@/lib/site";
 

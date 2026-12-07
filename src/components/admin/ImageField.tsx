@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ImagePlus, Images, Loader2, Trash2, Upload } from "lucide-react";
+import { ImagePlus, Images, Loader2, Trash2, Upload } from "@/components/Icons";
 import { api, btn, Modal, toast } from "./ui";
 
 type MediaItem = { id: string; url: string; filename: string };

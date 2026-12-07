@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ExternalLink, Loader2, Pencil, Plus, Save, Trash2, X } from "lucide-react";
+import { ExternalLink, Loader2, Pencil, Plus, Save, Trash2, X } from "@/components/Icons";
 import { api, btn, toast } from "@/components/admin/ui";
 
 type Cat = { id: string; slug: string; name: string; description: string; count: number };
