@@ -4,14 +4,14 @@ import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import CTA from "@/components/CTA";
 import { faqs } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQ — Pricing, Timelines, Process & SEO",
   description:
     "Answers to common questions about working with Mitravya: what we build, the tech stack, SEO and Google rankings, timelines, pricing and how to get started.",
-  alternates: { canonical: "/faq" },
-  openGraph: { url: "/faq" },
-};
+  path: "/faq",
+});
 
 const more = [
   { q: "Do you work with clients outside India?", a: "Yes. We're based in Jaipur and work remotely with clients worldwide. Calls are scheduled to suit your time zone and all collaboration happens over video, chat and a live preview link." },

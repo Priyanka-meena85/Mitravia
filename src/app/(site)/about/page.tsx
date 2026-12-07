@@ -7,15 +7,17 @@ import SectionHeading from "@/components/SectionHeading";
 import TiltCard from "@/components/TiltCard";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import CTA from "@/components/CTA";
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { experience, site, skills, testimonials } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About — Priyanka Meena, Founder & Full-Stack Engineer",
+export const metadata: Metadata = pageMetadata({
+  title: "About Priyanka Meena – Founder & Full-Stack Engineer at Mitravya",
   description:
     "Meet Priyanka Meena, founder of Mitravya: full-stack software engineer building production SaaS at JRS Innovation, with R&D experience at DRDO and GAIL. Next.js, Node.js, TypeScript.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about", type: "profile" },
-};
+  path: "/about",
+  type: "profile",
+});
 
 const values = [
   { t: "Ownership", d: "Features owned end-to-end — schema, API, UI, deployment and monitoring." },
@@ -68,8 +70,9 @@ export default function AboutPage() {
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/book-demo" className="btn-primary">Work with me <ArrowUpRight className="h-4 w-4" /></Link>
-              <a href={site.founder.linkedin} target="_blank" rel="noopener" className="btn-ghost"><LinkedinIcon className="h-4 w-4" /> LinkedIn</a>
-              <a href={site.founder.github} target="_blank" rel="noopener" className="btn-ghost"><GithubIcon className="h-4 w-4" /> GitHub</a>
+              <Link href="/about-mitravya" className="btn-ghost">About Mitravya</Link>
+              <a href={site.founder.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost"><LinkedinIcon className="h-4 w-4" /> LinkedIn</a>
+              <a href={site.founder.github} target="_blank" rel="noopener noreferrer" className="btn-ghost"><GithubIcon className="h-4 w-4" /> GitHub</a>
             </div>
           </Reveal>
         </div>
@@ -145,6 +148,16 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "@id": `${site.url}/about#profile`,
+          url: `${site.url}/about`,
+          name: "Priyanka Meena — Founder of Mitravya",
+          mainEntity: { "@id": `${site.url}/#founder` },
+        }}
+      />
       <CTA title="Let's build something together" />
     </>
   );

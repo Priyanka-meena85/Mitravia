@@ -4,15 +4,15 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/Icons";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact — Start Your Project",
   description:
     "Contact Mitravya by email or Gmail to start a web app, SaaS, technical SEO or performance project — we reply within one business day.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const channels = [

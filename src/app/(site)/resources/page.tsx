@@ -7,18 +7,20 @@ import TiltCard from "@/components/TiltCard";
 import PostCard from "@/components/PostCard";
 import SectionHeading from "@/components/SectionHeading";
 import CTA from "@/components/CTA";
+import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getCategories } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
 import { projects } from "@/lib/projects";
+import { site } from "@/lib/site";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Resource Center — Guides, Case Studies & Insights",
   description:
     "The Mitravya Resource Center: in-depth articles, engineering blogs, case studies of live products and answers to common questions — all in one place.",
-  alternates: { canonical: "/resources" },
-  openGraph: { url: "/resources" },
-};
+  path: "/resources",
+});
 
 export default async function ResourcesPage() {
   const [posts, articles, blogs, categories] = await Promise.all([
@@ -29,7 +31,7 @@ export default async function ResourcesPage() {
   ]);
   const hubs = [
     { href: "/articles", title: "Articles", text: "In-depth guides on SEO, speed and security.", count: `${articles.length} guides`, Icon: BookOpen },
-    { href: "/blog", title: "Blogs", text: "Build stories and engineering notes.", count: `${blogs.length} posts`, Icon: PenLine },
+    { href: "/blogs", title: "All Blogs & Guides", text: "Complete Mitravya publication index.", count: `${posts.length} posts`, Icon: PenLine },
     { href: "/work", title: "Case Studies", text: "How our live products were designed and built.", count: `${projects.length} projects`, Icon: Briefcase },
     { href: "/faq", title: "FAQ's", text: "Pricing, timelines and process answered.", count: "10 answers", Icon: HelpCircle },
     { href: "/contact", title: "Support", text: "Questions about a project? Talk to us.", count: "Reply in 1 day", Icon: LifeBuoy },
@@ -89,6 +91,15 @@ export default async function ResourcesPage() {
           </div>
         </section>
       )}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Mitravya Resource Center",
+          url: `${site.url}/resources`,
+          publisher: { "@id": `${site.url}/#organization` },
+        }}
+      />
       <CTA />
     </>
   );

@@ -4,17 +4,17 @@ import PostListing from "@/components/PostListing";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getCategories } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Articles — In-Depth Guides on SEO, Performance & Security",
   description:
     "In-depth guides from Mitravya: Answer Engine Optimization, Core Web Vitals for Next.js, technical SEO checklists and secure web architecture.",
-  alternates: { canonical: "/articles" },
-  openGraph: { url: "/articles" },
-};
+  path: "/articles",
+});
 
 export default async function ArticlesPage() {
   const [posts, categories] = await Promise.all([getAllPosts({ type: "article" }), getCategories()]);

@@ -4,17 +4,17 @@ import PostListing from "@/components/PostListing";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getCategories } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blogs — Build Stories & Engineering Notes",
   description:
     "The Mitravya blog: behind-the-scenes build stories, case studies and engineering notes on Next.js, Node.js, security and SEO from real client projects.",
-  alternates: { canonical: "/blog" },
-  openGraph: { url: "/blog" },
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const [posts, categories] = await Promise.all([getAllPosts({ type: "blog" }), getCategories()]);
