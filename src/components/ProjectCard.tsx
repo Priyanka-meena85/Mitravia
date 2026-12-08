@@ -10,7 +10,7 @@ export { ProjectArt };
 export default function ProjectCard({ p, index, large = false }: { p: Project; index: number; large?: boolean }) {
   return (
     <TiltCard className="rounded-[2rem]" intensity={7}>
-      <article className="ring-gradient group flex h-full flex-col overflow-hidden rounded-[2rem] bg-ink-2 transition-colors hover:bg-ink-3">
+      <article className="ring-gradient group flex h-full flex-col overflow-hidden rounded-[2rem] card-surface">
         <Link
           href={`/work/${p.slug}`}
           aria-label={`Open ${p.name} case study`}

@@ -79,14 +79,18 @@
   --nav-bg: rgba(10, 10, 20, 0.92);
   --nav-border: rgba(255, 255, 255, 0.14);
   --nav-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.78);
-  --ring: linear-gradient(140deg, rgba(196, 181, 253, 0.55), rgba(255, 255, 255, 0.04) 40%, rgba(103, 232, 249, 0.45));
+  --ring: linear-gradient(140deg, rgba(196, 181, 253, 0.6), rgba(255, 255, 255, 0.16) 45%, rgba(103, 232, 249, 0.5));
+  --card-bg: linear-gradient(180deg, #161628 0%, #0e0e1b 100%);
+  --card-bg-hover: linear-gradient(180deg, #1b1b32 0%, #121224 100%);
+  --wordmark: linear-gradient(180deg, rgba(196, 181, 253, 0.55) 0%, rgba(139, 92, 246, 0.22) 55%, rgba(139, 92, 246, 0) 100%);
+  --wordmark-line: rgba(196, 181, 253, 0.35);
   --text-grad: linear-gradient(100deg, #fff 10%, #c4b5fd 40%, #67e8f9 70%, #fff 95%);
   --gold-grad: linear-gradient(100deg, #f8e2a8, #e9c46a 45%, #b98b2f);
   --btn-bg: linear-gradient(120deg, #ffffff, #e0e7ff 45%, #cffafe);
   --btn-fg: #05050a;
   --btn-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 10px 40px -10px rgba(139, 92, 246, 0.7);
   --bar-shadow: 0 -18px 50px -18px rgba(0, 0, 0, 0.8);
-  --card-shadow: none;
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 48px -26px rgba(139, 92, 246, 0.5), 0 10px 24px -14px rgba(0, 0, 0, 0.8);
   --scroll-thumb: #22222f;
   --noise-opacity: 0.035;
 
@@ -132,6 +136,10 @@
   --btn-shadow: 0 2px 12px -4px rgba(27, 28, 42, 0.28);
   --bar-shadow: 0 -8px 24px -16px rgba(27, 28, 42, 0.25);
   --card-shadow: 0 1px 2px rgba(27, 28, 42, 0.04), 0 10px 24px -18px rgba(27, 28, 42, 0.12);
+  --card-bg: #edebe6;
+  --card-bg-hover: #f1efea;
+  --wordmark: linear-gradient(180deg, rgba(76, 59, 196, 0.38) 0%, rgba(76, 59, 196, 0.14) 55%, rgba(76, 59, 196, 0) 100%);
+  --wordmark-line: rgba(76, 59, 196, 0.3);
   --scroll-thumb: #bfbcb4;
   --noise-opacity: 0.012;
   --tilt-glare: rgba(76, 59, 196, 0.03);
@@ -243,6 +251,17 @@
     pointer-events: none;
   }
 
+  .card-surface { background: var(--card-bg); transition: background 0.3s ease; }
+  .card-surface:hover { background: var(--card-bg-hover); }
+
+  .wordmark {
+    background: var(--wordmark);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--wordmark-line);
+  }
+
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-fog;
   }
@@ -343,3 +362,7 @@
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes sway { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-6px); } }
+
+/* Cards: lifted surface + visible edge in both themes (unlayered so it wins over bg-ink-2 utilities) */
+.ring-gradient.bg-ink-2 { background: var(--card-bg); }
+.ring-gradient.bg-ink-2:hover { background: var(--card-bg-hover); }

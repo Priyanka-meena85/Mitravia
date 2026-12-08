@@ -73,7 +73,7 @@ export default function Footer() {
       </div>
 
       <div className="container-x relative overflow-hidden">
-        <p aria-hidden className="select-none bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text text-center font-display text-[22vw] leading-[0.8] text-transparent md:text-[16rem]">
+        <p aria-hidden className="wordmark select-none text-center font-display text-[22vw] leading-[0.8] md:text-[16rem]">
           Mitravya
         </p>
       </div>
