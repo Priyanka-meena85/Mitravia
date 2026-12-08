@@ -171,6 +171,10 @@
   }
   ::selection { background: color-mix(in srgb, var(--brand-primary) 40%, transparent); color: var(--color-white); }
   img, video, svg, canvas { max-width: 100%; }
+  /* Grid tracks must never grow to a child's min-content (wide previews, long words). */
+  .grid:not([class*="grid-cols"]):not([class*="grid-flow-col"]):not([class*="grid-rows"]) { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { min-width: 0; }
+  table { max-width: 100%; }
   h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
   p, li { overflow-wrap: break-word; }
   :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }

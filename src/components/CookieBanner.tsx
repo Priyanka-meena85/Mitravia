@@ -39,7 +39,7 @@ export default function CookieBanner() {
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-24 left-3 right-3 z-50 mx-auto max-w-xl rounded-[1.5rem] border border-white/15 bg-ink-2/95 p-4 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:bottom-5 sm:left-auto sm:right-5 sm:p-5"
+      className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-3 z-50 mx-auto max-w-xl rounded-2xl border border-white/15 bg-ink-2/95 p-3 shadow-[var(--bar-shadow)] sm:rounded-[1.5rem] backdrop-blur-xl sm:bottom-5 sm:left-auto sm:right-5 sm:p-5"
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet/20 text-violet">
