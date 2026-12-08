@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, GraduationCap, MapPin } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
@@ -41,11 +42,8 @@ export default function AboutPage() {
         <Reveal className="lg:col-span-5">
           <TiltCard className="rounded-[2.5rem]" intensity={8}>
             <div className="ring-gradient relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-ink-2">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_70%_10%,rgba(233,196,106,0.35),transparent),radial-gradient(70%_60%_at_10%_90%,rgba(139,92,246,0.45),transparent)]" />
-              <div aria-hidden className="absolute inset-0 grid-bg" />
-              <div className="absolute inset-0 grid place-items-center" style={{ transform: "translateZ(60px)" }}>
-                <span className="font-display text-[10rem] italic leading-none text-white drop-shadow-[0_20px_60px_rgba(139,92,246,0.8)]">PM</span>
-              </div>
+              <Image src={site.founder.image} alt={`${site.founder.name}, founder of Mitravya`} fill priority sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover object-[50%_20%]" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="glass absolute bottom-6 left-6 right-6 rounded-2xl p-5" style={{ transform: "translateZ(50px)" }}>
                 <p className="text-lg font-semibold text-white">{site.founder.name}</p>
                 <p className="text-sm text-fog">{site.founder.role}</p>

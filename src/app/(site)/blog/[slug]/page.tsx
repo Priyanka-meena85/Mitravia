@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Clock } from "@/components/Icons";
@@ -75,7 +76,7 @@ export default async function PostPage({ params }: Props) {
               <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-6xl">{post.title}</h1>
               <p className="mt-6 text-lg leading-relaxed text-fog">{post.description}</p>
               <div className="mt-8 flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan font-display text-lg italic text-white">PM</span>
+                <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-white/15"><Image src={site.founder.image} alt={post.author} fill sizes="44px" className="object-cover object-[50%_20%]" /></span>
                 <div>
                   <Link href="/about" rel="author" className="font-medium text-white hover:underline">{post.author}</Link>
                   <p className="text-xs text-fog">{site.founder.role}</p>

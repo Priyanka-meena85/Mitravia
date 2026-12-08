@@ -62,6 +62,7 @@ const graph = {
       "@id": personId,
       name: site.founder.name,
       jobTitle: site.founder.role,
+      image: `${site.url}${site.founder.image}`,
       url: `${site.url}/about`,
       worksFor: { "@id": orgId },
       sameAs: [site.founder.linkedin, site.founder.github, site.founder.portfolio],

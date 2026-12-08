@@ -15,6 +15,7 @@ export const site = {
   location: { city: "Jaipur", region: "Rajasthan", country: "IN", countryName: "India" },
   founder: {
     name: "Priyanka Meena",
+    image: "/images/priyanka-meena.png",
     role: "Founder & Full-Stack Software Engineer",
     portfolio: "https://priyanka-meena-portfolio-xgl3.vercel.app/",
     linkedin: "https://www.linkedin.com/in/priyanka-meena-012939255/",
