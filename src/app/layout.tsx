@@ -19,6 +19,14 @@ const gscToken = (() => {
 // Runs before first paint so there is no flash of the wrong theme. Dark is the brand default.
 const themeScript = `try{var t=localStorage.getItem("mv-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}`;
 
+// Google tag (GTM container). Consent Mode v2 defaults to denied and only grants analytics
+// once the visitor picks "Accept all" in CookieBanner, matching what the banner promises.
+const GTM_ID = "GTM-WZR8KR22";
+const googleTagInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var c="";try{c=localStorage.getItem("mv-cookie-consent")||""}catch(e){}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:c==="all"?"granted":"denied",wait_for_update:500});
+gtag("js",new Date());`;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#05050a" },
@@ -81,6 +89,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${serif.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: googleTagInit }} />
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="noise">{children}</body>

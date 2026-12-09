@@ -12,6 +12,9 @@ function persistConsent(choice: "all" | "essential") {
   } catch {}
   const secure = typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `mv_consent=${choice}; path=/; max-age=15552000; SameSite=Lax${secure}`;
+  // Tell the Google tag (set up in app/layout.tsx) about the choice.
+  const w = window as Window & { gtag?: (...args: unknown[]) => void };
+  w.gtag?.("consent", "update", { analytics_storage: choice === "all" ? "granted" : "denied" });
 }
 
 export default function CookieBanner() {
