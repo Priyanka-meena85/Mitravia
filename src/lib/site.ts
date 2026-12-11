@@ -1,3 +1,4 @@
+import { projects } from "@/lib/projects";
 export const site = {
   name: "Mitravya",
   legalName: "Mitravya",
@@ -61,7 +62,7 @@ export const learnNav = [
 
 export const stats = [
   { value: 3, suffix: "", label: "Enterprise SaaS products shipped", note: "OxMaint AI, iFactory AI & FleetRabbit" },
-  { value: 7, suffix: "+", label: "Live platforms deployed", note: "Healthcare, marketplace, retail, PropTech" },
+  { value: projects.length, suffix: "+", label: "Live platforms deployed", note: "Healthcare, marketplace, export, CRM, retail, PropTech" },
   { value: 50, suffix: "+", label: "Pages / day automated", note: "JSON-to-web SEO pipeline" },
   { value: 40, suffix: "%", label: "Organic visibility lift", note: "From automated technical SEO" },
 ];

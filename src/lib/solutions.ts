@@ -17,6 +17,8 @@ export type Solution = {
   integrations: string[];
   /** existing project that proves it */
   project?: string;
+  /** extra live projects shown under "More live work" on the solution page */
+  moreProjects?: string[];
   faqs: { q: string; a: string }[];
   keywords: string[];
 };
@@ -103,19 +105,19 @@ export const solutions: Solution[] = [
   {
     slug: "restaurants-hospitality",
     name: "Restaurants & Hospitality",
-    short: "QR ordering, kitchen display, loyalty and multi-branch reports.",
+    short: "QR ordering, kitchen display, loyalty, and online cake or menu ordering.",
     icon: "utensils",
     metaTitle: "Restaurant Ordering System & QR Menu Software",
     metaDescription:
-      "Zero-commission restaurant software: geofenced QR table ordering, kitchen display system, auto stock-outs, loyalty and multi-branch reports. See RestoNexa, our live restaurant OS.",
+      "Zero-commission restaurant software: geofenced QR table ordering, kitchen display system, auto stock-outs, loyalty and multi-branch reports. See RestoNexa, our live restaurant OS, and Chanda Bakery, an online cake ordering site for a local bakery.",
     headline: "Run the whole restaurant from",
     accent: "one screen.",
     intro:
-      "Stop paying aggregator commissions and juggling separate tools. We build ordering, kitchen, stock and loyalty into one fast web app guests use without installing anything.",
+      "Stop paying aggregator commissions and juggling separate tools. Whether you run a restaurant, café or neighbourhood bakery, we build ordering, kitchen, stock and loyalty into one fast web app guests use without installing anything.",
     problems: [
       "Aggregators take a large commission on every order.",
       "Orders, kitchen and stock live in different tools.",
-      "Regulars have no reason to come back.",
+      "Regulars have no reason to come back, and custom cake orders get lost in calls and chats.",
     ],
     builds: [
       "QR table ordering with a geofence lock",
@@ -124,9 +126,12 @@ export const solutions: Solution[] = [
       "Loyalty stamp club and WhatsApp offers",
       "Table reservations and 1-tap waiter calls",
       "Multi-branch Z-reports and payment reconciliation",
+      "Online cake and menu ordering with sizes, eggless options and custom messages",
+      "Order tracking with confirmation calls or WhatsApp updates",
     ],
     integrations: ["payments", "whatsapp-ai", "realtime", "cloud"],
     project: "restonexa",
+    moreProjects: ["chanda-bakery"],
     faqs: [
       {
         q: "Do guests need to download an app?",
@@ -136,17 +141,21 @@ export const solutions: Solution[] = [
         q: "How do you prevent fake or remote orders?",
         a: "Each table order is checked against a 100 m geofence around the restaurant, so only people actually in the venue can place it.",
       },
+      {
+        q: "Can you build a website for a small bakery or café?",
+        a: "Yes. Chanda Bakery is a live example: a cake menu with half-kilo and one-kilo sizes, eggless and message options, a simple order flow, order tracking and a bakery team view, with cash or UPI at the bakery and a confirmation call.",
+      },
     ],
-    keywords: ["restaurant ordering system", "QR code menu software", "kitchen display system", "restaurant management app India"],
+    keywords: ["restaurant ordering system", "QR code menu software", "kitchen display system", "restaurant management app India", "bakery website", "cake ordering website"],
   },
   {
     slug: "retail-ecommerce",
     name: "Retail & E-commerce",
-    short: "Storefronts with smart tools: try-on, calculators and customer vaults.",
+    short: "Storefronts, boutique CRMs and salon booking with smart customer tools.",
     icon: "glasses",
     metaTitle: "E-commerce Website & Retail Store Development",
     metaDescription:
-      "Custom e-commerce and retail web apps: product catalogs, virtual try-on, price calculators, customer vaults, booking and an AI shopping assistant. See The Optical Hub, our live eyewear store.",
+      "Custom e-commerce and retail web apps: product catalogs, virtual try-on, price calculators, customer vaults, booking and an AI shopping assistant. See The Optical Hub, our live eyewear store, plus boutique and mattress-brand CRMs and a bridal salon booking site.",
     headline: "Stores that sell,",
     accent: "and serve.",
     intro:
@@ -154,7 +163,7 @@ export const solutions: Solution[] = [
     problems: [
       "Shoppers can't judge products online and leave.",
       "Complex pricing needs a human to explain it.",
-      "After-sales requests (repairs, records) are handled on paper.",
+      "After-sales records, client sizes and follow-ups are handled on paper or in chats.",
     ],
     builds: [
       "Fast product catalog with filters",
@@ -163,9 +172,12 @@ export const solutions: Solution[] = [
       "Customer record vault and repair desk",
       "Appointment and test booking",
       "24/7 AI shopping assistant",
+      "Store POS billing, client records and sales pipeline (CRM)",
+      "Date and appointment booking with live availability",
     ],
     integrations: ["payments", "whatsapp-ai", "seo", "data"],
     project: "the-optical-hub",
+    moreProjects: ["priya-boutique-crm", "flo-india-crm", "zovi-atelier"],
     faqs: [
       {
         q: "Can you build for products other than eyewear?",
@@ -224,7 +236,7 @@ export const solutions: Solution[] = [
     icon: "factory",
     metaTitle: "Industrial & Manufacturing Software Development",
     metaDescription:
-      "Software for manufacturing and heavy industry: operations dashboards, sensor anomaly detection, maintenance-style workflows and AI-indexable machinery catalogs. Built by an engineer shipping production industrial SaaS.",
+      "Software for manufacturing, export houses and heavy industry: operations dashboards, sensor anomaly detection, export milestone tracking, buyer quote sites and AI-indexable machinery catalogs. Built by an engineer shipping production industrial SaaS.",
     headline: "Software that keeps",
     accent: "plants running.",
     intro:
@@ -232,7 +244,7 @@ export const solutions: Solution[] = [
     problems: [
       "Data from sensors and logs never becomes a decision.",
       "Machinery specs are locked in PDFs no one can search.",
-      "Operations teams track maintenance on spreadsheets.",
+      "Operations teams track maintenance on spreadsheets, and exporters chase buyers for payments.",
     ],
     builds: [
       "Operations and monitoring dashboards",
@@ -241,9 +253,12 @@ export const solutions: Solution[] = [
       "Machinery catalogs with structured data (AEO)",
       "Role-based portals for plant teams",
       "Reports and exports your auditors expect",
+      "Export milestone tracking with buyer sign-off (see Padavo)",
+      "Export-buyer sites with quote bags, sample kits and multi-currency browsing",
     ],
     integrations: ["sensors", "seo", "data", "apis"],
     project: "forgeflow",
+    moreProjects: ["padavo", "nutragen-agro-tech"],
     faqs: [
       {
         q: "Do you have industrial experience?",
@@ -322,6 +337,7 @@ export const solutions: Solution[] = [
     ],
     integrations: ["auth-security", "payments", "cloud", "apis"],
     project: "aroclin",
+    moreProjects: ["padavo", "eca-meena-alumni"],
     faqs: [
       {
         q: "How long does an MVP take?",

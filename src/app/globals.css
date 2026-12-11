@@ -366,3 +366,9 @@
 /* Cards: lifted surface + visible edge in both themes (unlayered so it wins over bg-ink-2 utilities) */
 .ring-gradient.bg-ink-2 { background: var(--card-bg); }
 .ring-gradient.bg-ink-2:hover { background: var(--card-bg-hover); }
+
+/* Logo wordmark: white art on dark surfaces, ink art on light surfaces */
+.logo-word-light { display: none; }
+[data-theme="light"] .logo-word-dark { display: none; }
+[data-theme="light"] .logo-word-light { display: block; }
+[data-theme="dark"] [data-theme="light"] .logo-word-light { display: block; }

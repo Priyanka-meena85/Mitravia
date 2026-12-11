@@ -7,20 +7,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, BookOpen, Briefcase, ChevronDown, HelpCircle, Library, LifeBuoy, Menu, PenLine, Sparkles, X } from "@/components/Icons";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import { IconTile, IntegrationIcon, SolutionIcon } from "./MenuIcons";
+import { IconTile, IntegrationIcon, ProjectIcon, SolutionIcon } from "./MenuIcons";
 import { learnNav, nav } from "@/lib/site";
 import { solutions } from "@/lib/solutions";
 import { integrationGroups } from "@/lib/integrations";
 import { services } from "@/lib/services";
+import { groupedProjects } from "@/lib/projects";
+
+/** Menu order: flagships first, then everything else in category-priority order. */
+const orderedProjects = groupedProjects.flatMap((g) => g.projects);
+const flagshipProjects = orderedProjects.filter((p) => p.flagship);
+const otherProjects = orderedProjects.filter((p) => !p.flagship);
 
 const learnIcons = { library: Library, pen: PenLine, book: BookOpen, briefcase: Briefcase, help: HelpCircle, life: LifeBuoy };
 
 export type LatestPost = { slug: string; title: string; category: string; cover: [string, string]; coverImage?: string };
-type MenuId = "solutions" | "integrations" | "learn";
+type MenuId = "solutions" | "integrations" | "projects" | "learn";
 
 const PATHS: Record<MenuId, string[]> = {
   solutions: ["/solutions", "/services", "/custom-web-development"],
   integrations: ["/integrations"],
+  projects: ["/work"],
   learn: ["/resources", "/blog", "/articles", "/faq"],
 };
 
@@ -129,22 +136,21 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
         ref={bar}
         onMouseLeave={scheduleClose}
         className={`relative mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 ${
-          scrolled || open || menu
+          menu || open
+            ? "nav-glass !bg-ink-2"
+            : scrolled
             ? "nav-glass"
             : "border border-white/[0.06] bg-ink/80 backdrop-blur-md"
         }`}
       >
         <Link href="/" aria-label="Mitravya home">
-          <Logo />
+          <Logo size="md" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
           {trigger("solutions", "Solutions")}
           {trigger("integrations", "Integrations")}
-          <Link href="/work" onMouseEnter={() => setMenu(null)} className={linkCls(active("/work"))}>
-            {active("/work") && pill}
-            Work
-          </Link>
+          {trigger("projects", "Projects")}
           {trigger("learn", "Learn")}
           {nav.filter((n) => ["/about", "/contact"].includes(n.href)).map((n) => (
             <Link key={n.href} href={n.href} onMouseEnter={() => setMenu(null)} className={linkCls(active(n.href))}>
@@ -184,7 +190,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                           <IconTile><SolutionIcon name={s.icon} /></IconTile>
                           <span className="min-w-0">
                             <span className="block text-sm font-medium text-white">{s.name}</span>
-                            <span className="line-clamp-2 block text-xs leading-snug text-fog">{s.short}</span>
+                            <span className="line-clamp-2 text-xs leading-snug text-fog">{s.short}</span>
                           </span>
                         </Link>
                       </li>
@@ -225,7 +231,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                           <IconTile><IntegrationIcon name={g.icon} /></IconTile>
                           <span className="min-w-0">
                             <span className="block text-sm font-medium text-white">{g.name}</span>
-                            <span className="line-clamp-2 block text-xs leading-snug text-fog">{g.short}</span>
+                            <span className="line-clamp-2 text-xs leading-snug text-fog">{g.short}</span>
                           </span>
                         </Link>
                       </li>
@@ -238,6 +244,63 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                     <p className="mt-1.5 text-xs leading-relaxed text-fog">CRM, ERP, accounting, payments, messaging — if it has an API, we can wire it in.</p>
                     <Link href="/integrations" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cyan hover:text-white">
                       Integrations overview <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                  <div className="flex-1"><CustomPromo compact /></div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {menu === "projects" && (
+            <motion.div key="projects" id="menu-projects" {...panelMotion} className="absolute inset-x-0 top-full hidden pt-3 lg:block">
+              <div className={`${panelCls} grid max-h-[calc(100vh-6rem)] grid-cols-12 gap-3 overflow-y-auto overscroll-contain`}>
+                <div className="col-span-9 p-2">
+                  <p className={eyebrow}>Flagship products</p>
+                  <ul className="grid grid-cols-4 gap-2 px-1">
+                    {flagshipProjects.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`/work/${p.slug}`}
+                          className="group relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-violet/15 via-transparent to-gold/10 p-3.5 transition hover:border-gold/60 hover:from-violet/25"
+                        >
+                          <span className="relative block h-16 overflow-hidden rounded-xl border border-white/10" style={{ background: `linear-gradient(135deg, ${p.hue[0]}55, ${p.hue[1]}33), var(--color-ink-3)` }}>
+                            {p.screenshot ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={p.screenshot} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                            ) : (
+                              <span className="grid h-full w-full place-items-center text-white/90"><ProjectIcon name={p.icon} className="h-8 w-8" /></span>
+                            )}
+                            <span className="absolute right-2 top-2 rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] backdrop-blur" style={{ background: "rgba(10,10,20,0.72)", color: "#e9c46a" }}>Flagship</span>
+                          </span>
+                          <span className="block text-sm font-semibold leading-tight text-white">{p.name}</span>
+                          <span className="-mt-1 block text-[10px] font-medium uppercase tracking-[0.16em] text-cyan">{p.category}</span>
+                          <span className="line-clamp-2 text-[11px] leading-snug text-fog">{p.summary}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={`${eyebrow} mt-2`}>More live projects</p>
+                  <ul className="grid grid-cols-3 xl:grid-cols-4">
+                    {otherProjects.map((p) => (
+                      <li key={p.slug}>
+                        <Link href={`/work/${p.slug}`} className="group flex items-start gap-2.5 rounded-2xl px-2 py-1.5 transition-colors hover:bg-white/[0.05]">
+                          <IconTile size="h-8 w-8"><ProjectIcon name={p.icon} className="h-4 w-4" /></IconTile>
+                          <span className="min-w-0">
+                            <span className="block text-sm font-medium text-white">{p.name}</span>
+                            <span className="line-clamp-1 text-xs leading-snug text-fog">{p.summary}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="col-span-3 flex flex-col gap-3 p-1">
+                  <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
+                    <p className="text-sm font-semibold text-white">Every project is live</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-fog">Open the demo, read the case study, or have one adapted for your business.</p>
+                    <Link href="/work" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cyan hover:text-white">
+                      All projects <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                   <div className="flex-1"><CustomPromo compact /></div>
@@ -346,7 +409,37 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                 </AnimatePresence>
               </div>
             ))}
-            <Link href="/work" className={mobileLink}>Work <ArrowUpRight className="h-4 w-4 text-fog" /></Link>
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileGroup((g) => (g === "projects" ? null : "projects"))}
+                aria-expanded={mobileGroup === "projects"}
+                className="flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-lg text-white hover:bg-white/5"
+              >
+                Projects <ChevronDown className={`h-4 w-4 text-fog transition-transform ${mobileGroup === "projects" ? "rotate-180" : ""}`} />
+              </button>
+              <AnimatePresence initial={false}>
+                {mobileGroup === "projects" && (
+                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pl-3">
+                    {groupedProjects.map((g) => (
+                      <div key={g.id} className="py-1">
+                        <Link href={`/work#${g.id}`} className="flex items-center gap-3 rounded-2xl px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-violet hover:bg-white/5">
+                          <ProjectIcon name={g.icon} className="h-4 w-4" /> {g.label}
+                        </Link>
+                        <ul className="pl-11">
+                          {g.projects.map((p) => (
+                            <li key={p.slug}>
+                              <Link href={`/work/${p.slug}`} className="block rounded-xl px-3 py-2 text-base text-white/90 hover:bg-white/5">{p.name}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <Link href="/work" className="flex items-center gap-3 rounded-2xl px-4 py-2.5 font-medium text-cyan hover:bg-white/5">All projects <ArrowUpRight className="h-4 w-4" /></Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             <div>
               <button
                 type="button"

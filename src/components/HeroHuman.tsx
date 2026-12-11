@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -122,8 +123,8 @@ export function HeroChat() {
     <div className="relative w-full max-w-[360px]">
       <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-2/[0.94] shadow-[0_40px_90px_-30px_rgba(91,61,214,0.55)] backdrop-blur-xl">
         <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4">
-          <span className="relative grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan font-display text-lg italic" style={{ color: "#fff" }}>
-            PM
+          <span className="relative h-11 w-11 shrink-0 rounded-full">
+            <Image src="/images/priyanka-meena.png" alt="Priyanka Meena" width={88} height={88} sizes="44px" className="h-11 w-11 rounded-full object-cover object-[50%_20%] ring-1 ring-white/15" />
             <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-ink-2 bg-cyan" />
           </span>
           <div className="leading-tight">

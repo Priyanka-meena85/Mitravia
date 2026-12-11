@@ -1,14 +1,13 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ExternalLink, Quote, Sparkles } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "@/components/Icons";
 import HeroCanvas from "@/components/HeroCanvas";
 import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
-import { IconTile, IntegrationIcon, ProjectIcon, SolutionIcon } from "@/components/MenuIcons";
+import { IconTile, IntegrationIcon, SolutionIcon } from "@/components/MenuIcons";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import Counter from "@/components/Counter";
-import ProjectCard from "@/components/ProjectCard";
 import PostCard from "@/components/PostCard";
 import ServiceIcon from "@/components/ServiceIcon";
 import TiltCard from "@/components/TiltCard";
@@ -16,7 +15,6 @@ import Faq from "@/components/Faq";
 import CTA from "@/components/CTA";
 import { faqs, pedigree, site, stats, testimonials } from "@/lib/site";
 import { services, process } from "@/lib/services";
-import { projects } from "@/lib/projects";
 import { solutions } from "@/lib/solutions";
 import { integrationGroups } from "@/lib/integrations";
 import { getAllPosts } from "@/lib/blog";
@@ -47,8 +45,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const flagships = projects.filter((p) => p.flagship);
-  const moreLive = projects.filter((p) => !p.flagship);
   const posts = (await getAllPosts()).slice(0, 3);
 
   return (
@@ -84,22 +80,7 @@ export default async function Home() {
             </div>
 
             <div className="rise mt-10 flex flex-col gap-5 sm:flex-row sm:items-center" style={{ animationDelay: "420ms" }}>
-              <div className="flex -space-x-2.5" aria-hidden>
-                {projects.slice(0, 5).map((p) => (
-                  <span
-                    key={p.slug}
-                    title={p.name}
-                    className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink text-white shadow-sm"
-                    style={{ background: `linear-gradient(135deg, ${p.hue[0]}, ${p.hue[1]})` }}
-                  >
-                    <ProjectIcon name={p.icon} className="h-4 w-4" />
-                  </span>
-                ))}
-                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-ink-3 text-xs font-medium text-white">+{projects.length - 5}</span>
-              </div>
               <p className="text-sm leading-snug text-fog">
-                <strong className="font-semibold text-white">{projects.length} products live</strong> in production
-                <br />
                 <span className="inline-flex flex-wrap gap-x-4">
                   <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-violet" /> Free 30-min call</span>
                   <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-cyan" /> You own the code</span>
@@ -291,86 +272,6 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
-
-      {/* WORK */}
-      <section className="container-x mt-36">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Selected work"
-            title="Live products, real"
-            accent="outcomes."
-            text="Healthcare portals, marketplaces, AEO engines and automation pipelines — each one deployed, in production and open to demo."
-          />
-          <Reveal>
-            <Link href="/work" className="btn-ghost shrink-0">View all {projects.length} projects <ArrowRight className="h-4 w-4" /></Link>
-          </Reveal>
-        </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {flagships.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.1} className={i % 2 === 1 ? "md:mt-16" : ""}>
-              <ProjectCard p={p} index={i} large />
-            </Reveal>
-          ))}
-        </div>
-
-        {moreLive.length > 0 && (
-          <div className="mt-14">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fog">
-                More live platforms you can customize today
-              </p>
-              <Link href="/book-demo" className="inline-flex items-center gap-1 text-xs font-medium text-cyan hover:underline">
-                Book a live walkthrough <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-            <div className="mt-5 grid gap-5 md:grid-cols-3">
-              {moreLive.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 0.06}>
-                  <article className="ring-gradient group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-ink-2 transition-colors hover:bg-ink-3">
-                    <Link href={`/work/${p.slug}`} className="relative block h-44 overflow-hidden bg-[#0a0a14]">
-                      {p.screenshot ? (
-                        <Image
-                          src={p.screenshot}
-                          alt={`${p.name} live web application screenshot`}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 400px"
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                        />
-                      ) : null}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink-2 to-transparent" />
-                      <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                        <ProjectIcon name={p.icon} className="h-3 w-3 text-cyan" />
-                        {p.category}
-                      </span>
-                    </Link>
-                    <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-semibold text-white">
-                        <Link href={`/work/${p.slug}`} className="hover:text-cyan transition-colors">{p.name}</Link>
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-fog">{p.outcome}</p>
-                      <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs">
-                        <Link href={`/work/${p.slug}`} className="font-medium text-white hover:text-cyan">
-                          Case study →
-                        </Link>
-                        {p.live && (
-                          <a
-                            href={p.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-fog hover:text-white"
-                          >
-                            Live app <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
       {/* INTEGRATIONS */}

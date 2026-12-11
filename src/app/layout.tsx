@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   creator: site.founder.name,
   publisher: site.name,
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/icon.png",
     apple: "/apple-icon",
   },
   alternates: {

@@ -46,6 +46,7 @@ export default async function SolutionPage({ params }: Props) {
   const s = getSolution((await params).slug);
   if (!s) notFound();
   const project = s.project ? getProject(s.project) : undefined;
+  const extraProjects = (s.moreProjects ?? []).map((slug) => getProject(slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const pIndex = project ? projects.findIndex((p) => p.slug === project.slug) : 0;
   const groups = s.integrations.map(getIntegration).filter((g): g is NonNullable<typeof g> => Boolean(g));
   const others = solutions.filter((x) => x.slug !== s.slug).slice(0, 3);
@@ -110,6 +111,19 @@ export default async function SolutionPage({ params }: Props) {
             </ul>
           </div>
           <Reveal><ProjectCard p={project} index={pIndex} /></Reveal>
+        </section>
+      )}
+
+      {extraProjects.length > 0 && (
+        <section className="container-x mt-28">
+          <SectionHeading eyebrow="More live work" title="Related projects" accent="we have shipped." />
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {extraProjects.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 3) * 0.08}>
+                <ProjectCard p={p} index={projects.indexOf(p)} />
+              </Reveal>
+            ))}
+          </div>
         </section>
       )}
 
