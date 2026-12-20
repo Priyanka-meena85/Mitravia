@@ -1,55 +1,127 @@
 # Mitravya — Product Engineering Studio Website
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Three.js (React Three Fiber) · Framer Motion
+Marketing site and blog for Mitravya, built to win client enquiries, demo bookings and organic search traffic.
 
-## Run locally
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Three.js (React Three Fiber) · MongoDB (optional locally)
+
+> This Next.js version has breaking changes from older releases. Before changing framework-level code, read the matching guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
+
+## Contents
+- [Quick start](#quick-start)
+- [Scripts](#scripts)
+- [Configuration](#configuration)
+- [Project structure](#project-structure)
+- [Admin panel](#admin-panel)
+- [Editing content](#editing-content)
+- [How it behaves in production](#how-it-behaves-in-production)
+- [Deploy](#deploy)
+- [Release checklist](#release-checklist)
+
+## Quick start
+Requires Node 20+ (developed on Node 24) and npm.
 ```bash
 npm install
-npm run dev        # http://localhost:4317
-npm run build && npm start   # production (also port 4317)
+cp .env.example .env.local   # then fill in the values (see Configuration)
+npm run dev                  # http://localhost:4317
 ```
+With no database configured, posts and uploads are stored in `./data` (git-ignored). Admin sign-in needs `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_SECRET`.
 
-## Configure
-Copy `.env.example` to `.env.local` and set:
-- `NEXT_PUBLIC_SITE_URL` — your real domain (used for canonical URLs, sitemap, Open Graph, and `frame-ancestors`). **Set this before going live.**
-- `RESEND_API_KEY` + `CONTACT_TO_EMAIL` — makes the demo/contact forms email you directly (free at resend.com). Without it the form says it could not send and offers an email draft the visitor must send themselves; it never claims success.
-- `CAPTCHA_SECRET` — **required in production** (16+ chars; falls back to `ADMIN_SECRET`). No built-in default exists.
-- `TRUSTED_IP_HEADER` / `TRUSTED_PROXY_HOPS` — which header your proxy sets for the visitor IP (not needed on Vercel). See `.env.example`.
-- `ALLOW_LOCAL_SECURITY_STATE=1` — only for a single-process host without MongoDB; otherwise production uses MongoDB for shared limits.
-- `NEXT_PUBLIC_GSC_VERIFICATION` — Google Search Console verification token.
+## Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on port 4317 |
+| `npm run build` | Production build (pages are prerendered, so scheduled-post visibility is evaluated here too) |
+| `npm start` | Serve the production build on port 4317 |
+| `npm test` | Unit tests (`node --test`): post visibility, rate-limit and one-time-token logic |
+| `npx tsc --noEmit` | Type-check |
 
-## Admin panel — http://localhost:4317/admin
-Sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env.local`.
+## Configuration
+Every variable is documented in [`.env.example`](.env.example). Summary:
+
+| Variable | Need | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Required | Public origin; canonical URLs, sitemap, RSS, Open Graph, `frame-ancestors`. Set before going live. |
+| `CAPTCHA_SECRET` | Required in production | 16+ char HMAC secret for the CAPTCHA (falls back to `ADMIN_SECRET`). No built-in default. |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_SECRET` | Required for `/admin` | Admin sign-in; `ADMIN_SECRET` (32+ chars) signs the session cookie. |
+| `MONGODB_URI`, `MONGODB_DB` | Required on Vercel | Storage and shared rate-limit state. Locally optional (falls back to `./data`). |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Recommended | Emails form submissions. Without them the form offers a manual email draft and never reports success. |
+| `TRUSTED_IP_HEADER`, `TRUSTED_PROXY_HOPS` | Advanced | Which proxy header carries the visitor IP. Not needed on Vercel. |
+| `ALLOW_LOCAL_SECURITY_STATE` | Advanced | `1` allows in-memory limits on a single-process host with no MongoDB. |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Optional | Google Search Console token. |
+| `EMBED_ALLOWED_ORIGINS` | Optional | Origins allowed to iframe public pages. |
+| `ALLOW_TEST_CLOCK`, `STAGING_TEST_NOW` | Staging only | Fake "now" to test scheduled posts. Keep empty in production. |
+
+Generate secrets with `node -e "console.log(require('crypto').randomBytes(36).toString('base64url'))"`. Never commit `.env*` files other than `.env.example`.
+
+## Project structure
+```
+src/app/(site)/      public pages: home, services, solutions, work, blog, contact, ...
+src/app/admin/       admin panel
+src/app/api/         contact, captcha, admin login, health, catalog
+src/components/      UI (Header with Projects/Solutions menus, ContactForm, Logo, ...)
+src/lib/             site/project/solution content, blog + storage, security, readiness
+content/blog/        starter articles used to seed a new database
+public/              images, brand logo files, project screenshots
+tests/               unit tests
+```
+Request-protection code lives in `src/lib/`: `captcha.ts`, `rate-limit.ts`, `security-state.ts` (MongoDB) and `security-state-memory.ts` (single-process fallback).
+
+## Admin panel
+Open `/admin` and sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
 
 - **Dashboard** — post, draft, category and image counts
-- **All Posts** — search & filter, view, edit, delete
-- **Add Post** — URL, title, meta description, category, blog/article type, cover image + alt text, author, reading time, meta keywords, rich-text content, publish date (future = scheduled), related case study, Google preview + SEO checklist, publish / save draft / unpublish
-- **Fill JSON Data** — paste one post as JSON to fill the form, or an array of posts to import & publish them all. Accepts `url, title, metaDescription, category, type, author, readingTime, keywords, image, imageAlt, content` (HTML) or `markdown`, plus `faqs`. Unknown categories are created automatically.
+- **All Posts** — search, filter, view, edit, delete
+- **Add Post** — URL, title, meta description, category, blog/article type, cover image and alt text, author, reading time, keywords, rich-text content, publish date (a future date schedules the post), related case study, Google preview and SEO checklist; publish, save draft or unpublish
+- **Fill JSON Data** — paste one post as JSON to fill the form, or an array to import and publish many. Accepts `url, title, metaDescription, category, type, author, readingTime, keywords, image, imageAlt, content` (HTML) or `markdown`, plus `faqs`. Unknown categories are created automatically.
 - **Categories** — add, rename, delete (blocked while posts use it); each gets an SEO page at `/blog/category/<slug>`
 - **Media Library** — drag-and-drop uploads (JPG/PNG/GIF/WebP/AVIF, 4 MB), copy URL, delete
 
-Publishing refreshes the blog, home page, sitemap and RSS automatically.
+Publishing refreshes the blog, home page, sitemap and RSS.
 
-**Storage:** with `MONGODB_URI` set, everything is stored in MongoDB (required on Vercel). Without it, posts and images are saved to `./data` — fine for local use. A new database is seeded with the starter articles in `content/blog/`.
+**Storage:** with `MONGODB_URI` set, everything lives in MongoDB. Otherwise posts and images go to `./data`, which is fine locally but read-only on Vercel. A new database is seeded from `content/blog/`.
 
-**Security:** signed httpOnly session cookie (7 days, bound to `ADMIN_PASSWORD`), login and contact rate-limiting, cross-site request blocking, server-signed one-time CAPTCHA, HSTS/CSP headers, HTML sanitising, and image type detection from file contents.
+**Security:** signed httpOnly session cookie (7 days, bound to `ADMIN_PASSWORD`), rate-limited login and contact, cross-site request blocking, server-signed one-time CAPTCHA, HSTS/CSP headers, HTML sanitising, and image type detection from file contents.
 
-## Edit content
-- `src/lib/site.ts` — contact details, stats, experience, skills, testimonials, FAQs
-- `src/lib/projects.ts` — case studies
+## Editing content
+- `src/lib/site.ts` — contact details, founder, stats, experience, skills, testimonials, FAQs
+- `src/lib/projects.ts` — projects (order and grouping drive the navbar Projects menu and `/work`)
+- `src/lib/solutions.ts` — industry solution pages, including the "More live work" project links
 - `src/lib/services.ts` — services and process
 
-## SEO & Agentic Search built in
-Server-rendered static pages · per-page titles/descriptions/canonicals · JSON-LD (ProfessionalService, Person, WebSite, Service, BreadcrumbList, FAQPage, Article, CollectionPage) · `sitemap.xml` · `robots.txt` (with AI crawler rules) · `llms.txt` & `llms-full.txt` · `/api/catalog` · `/api/health` · RSS · dynamic OG/Twitter images · web manifest · semantic HTML & accessible markup · 3D scene lazy-loaded so it never blocks content.
+Brand artwork is in `public/brand/` and the favicon is `src/app/icon.png`. Project screenshots are in `public/projects/`.
 
-## Operations notes
-**Form responses.** `POST /api/contact` returns `accepted` (provider took the message), `delivery_failed` (502, retryable, draft offered), `unavailable` (503; provider not configured, draft offered) or a retryable 503 when the request controls are down. "Accepted" is not proof of inbox delivery; confirm with a test submission.
+## How it behaves in production
+**Contact and demo forms.** `POST /api/contact` returns one of:
+| Status | HTTP | Meaning |
+| --- | --- | --- |
+| `accepted` | 200 | The email provider accepted the message. This is not proof of inbox delivery; confirm with a test submission. |
+| `invalid` / `captcha` | 422 | Fix the form or fetch a new challenge. |
+| `rate_limited` | 429 | 5 per IP per 10 minutes, plus a global hourly cap. |
+| `delivery_failed` | 502 | Provider error; retryable, draft offered. |
+| `unavailable` | 503 | Provider not configured (draft offered), or request controls are down (retryable). |
 
-**Scheduled posts.** A post is public only if it is published and its date is at or before now (absolute instants; a date-only value means 00:00 UTC = 05:30 IST). Public pages regenerate every 15 minutes, so a scheduled post appears within about 15 minutes after its time.
+The UI keeps what the visitor typed and shows an email draft only as an explicit action; a draft is not a sent message. CAPTCHA tokens are one-time and consumed atomically, and the form shows loading, ready and error states with a retry button.
 
-**Health.** `GET /api/health` is readiness (200 ready / 503 not ready; checks the real database with a 3 s limit and the request-control configuration). `GET /api/health/live` is liveness only. Point deployment gates at `/api/health`; keep process-up checks on `/api/health/live`. `emailReady` only means the mail keys are present, not that mail is delivering. After an outage the database client waits up to 30 s before retrying.
+**Scheduled posts.** A post is public only if it is published and its date is at or before now. Dates are absolute instants; a date-only value means 00:00 UTC (05:30 IST). Pages regenerate every 15 minutes, so a scheduled post appears within about 15 minutes after its time. The same rule covers pages, lists, metadata, OG images, the sitemap, RSS and `llms*.txt`; the admin can still see drafts and scheduled posts.
 
-**Tests.** `npm test` runs the unit tests (post visibility, limiter and one-time-token logic).
+**Health endpoints.**
+- `GET /api/health` is readiness: 200 when ready, 503 when not. It checks the configured database with a 3 s limit and the request-control configuration, and exposes no credentials or raw errors. `emailReady` only means the mail keys are present.
+- `GET /api/health/live` is liveness only (is the process up).
+
+Point deployment gates at `/api/health` and process-up probes at `/api/health/live`. After a database outage the client waits up to 30 s before retrying.
+
+**SEO and agent search.** Server-rendered pages, per-page metadata and canonicals, JSON-LD (ProfessionalService, Person, WebSite, Service, BreadcrumbList, FAQPage, Article, CollectionPage), `sitemap.xml`, `robots.txt` with AI crawler rules, `llms.txt` and `llms-full.txt`, `/api/catalog`, RSS, dynamic OG/Twitter images and a web manifest. Analytics load through Google Tag Manager with consent mode, gated by the cookie banner.
 
 ## Deploy
-Push to GitHub and import into Vercel; add the env vars above (and allow `0.0.0.0/0` in MongoDB Atlas Network Access). When you attach your custom domain, update `NEXT_PUBLIC_SITE_URL`, redeploy, verify `/api/health`, and submit `https://<your-domain>/sitemap.xml` in Google Search Console.
+1. Push to GitHub and import the repo into Vercel (or any Node host).
+2. Add the environment variables above. For MongoDB Atlas, allow your host in Network Access (Vercel needs `0.0.0.0/0`).
+3. On a non-Vercel host behind a proxy, also set `TRUSTED_IP_HEADER`.
+4. After attaching your domain: update `NEXT_PUBLIC_SITE_URL`, redeploy, check `/api/health`, and submit `https://<your-domain>/sitemap.xml` in Google Search Console.
+
+## Release checklist
+- [ ] `npx tsc --noEmit`, `npm test` and `npm run build` pass
+- [ ] `CAPTCHA_SECRET`, admin variables, `MONGODB_URI` and `NEXT_PUBLIC_SITE_URL` are set in the target environment
+- [ ] `ALLOW_TEST_CLOCK` / `STAGING_TEST_NOW` are empty in production
+- [ ] `/api/health` returns 200; stop the database in staging and confirm it returns 503
+- [ ] A test contact submission and a demo booking reach the test inbox
+- [ ] Admin login and logout work; a scheduled post stays hidden until its time
