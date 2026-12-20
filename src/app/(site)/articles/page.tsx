@@ -7,7 +7,7 @@ import { getAllPosts, getCategories } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export const metadata: Metadata = pageMetadata({
   title: "Articles — In-Depth Guides on SEO, Performance & Security",

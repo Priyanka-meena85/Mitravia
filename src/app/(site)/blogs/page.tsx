@@ -8,7 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getCategories } from "@/lib/blog";
 import { site } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: {

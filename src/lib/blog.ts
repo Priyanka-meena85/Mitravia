@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { getStore, type Post, type PostType } from "./db";
 import { processHtml, readingTimeOf } from "./content";
+import { isPublicPost, publicNow } from "./post-visibility";
 
 export type PostMeta = {
   slug: string;
@@ -32,7 +33,9 @@ const paletteFor = (s: string) => palettes[[...s].reduce((h, c) => (h * 31 + c.c
 export const getCategories = cache(async () => {
   const store = await getStore();
   const [cats, posts] = await Promise.all([store.listCategories(), store.listPosts({ status: "published" })]);
-  return cats.map((c) => ({ ...c, count: posts.filter((p) => p.category === c.slug).length }));
+  const now = publicNow();
+  const visible = posts.filter((p) => isPublicPost(p, now));
+  return cats.map((c) => ({ ...c, count: visible.filter((p) => p.category === c.slug).length }));
 });
 
 async function toMeta(p: Post): Promise<PostMeta> {
@@ -58,12 +61,14 @@ async function toMeta(p: Post): Promise<PostMeta> {
 
 export const getAllPosts = cache(async (opts: { type?: PostType; category?: string } = {}): Promise<PostMeta[]> => {
   const posts = await (await getStore()).listPosts({ status: "published", ...opts });
-  return Promise.all(posts.filter((p) => new Date(p.date) <= new Date()).map(toMeta));
+  const now = publicNow();
+  return Promise.all(posts.filter((p) => isPublicPost(p, now)).map(toMeta));
 });
 
 export const getPost = cache(async (slug: string): Promise<FullPost | null> => {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const p = await (await getStore()).getPostBySlug(slug);
-  if (!p || p.status !== "published") return null;
+  // Same rule as the public lists: drafts and not-yet-due scheduled posts are not public.
+  if (!p || !isPublicPost(p, publicNow())) return null;
   return { ...(await toMeta(p)), ...processHtml(p.content) };
 });

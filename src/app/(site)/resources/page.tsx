@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export const metadata: Metadata = pageMetadata({
   title: "Resource Center — Guides, Case Studies & Insights",

@@ -5,7 +5,7 @@ import PostListing from "@/components/PostListing";
 import CTA from "@/components/CTA";
 import { getAllPosts, getCategories } from "@/lib/blog";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 type Props = { params: Promise<{ slug: string }> };
 
