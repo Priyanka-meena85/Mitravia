@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyCaptchaChallenge } from "@/lib/captcha";
+import { securityFailure } from "@/lib/security-errors";
 import { readJsonObject } from "@/lib/admin-api";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 
@@ -8,42 +9,70 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
+// Backstop that does not depend on trusting a client address header.
+const GLOBAL_WINDOW_MS = 60 * 60 * 1000;
+const MAX_GLOBAL_PER_WINDOW = 120;
 
+/**
+ * Response contract (enquiry and demo share it):
+ *   200 { ok:true,  status:"accepted" }                         mail provider accepted the message
+ *   422 { ok:false, status:"invalid" | "captcha", error }       fix the form / fetch a new challenge
+ *   429 { ok:false, status:"rate_limited", error }              Retry-After header set
+ *   502 { ok:false, status:"delivery_failed", retryable:true,  draft:true, error }   provider rejected or timed out
+ *   503 { ok:false, status:"unavailable",     retryable:false, draft:true, error }   email provider not configured
+ *   503 { ok:false, status:"unavailable", code, retryable:true, error }              request controls unavailable
+ * "accepted" means the provider took the message. Inbox delivery is verified separately in staging.
+ */
 const json = (data: unknown, status = 200, extra?: Record<string, string>) =>
   NextResponse.json(data, { status, headers: { "Cache-Control": "no-store", ...extra } });
+
+const DRAFT_HINT = "You can retry, or open an email draft and send it from your email app.";
+
+async function providerErrorSummary(res: Response): Promise<string> {
+  // Only the provider's own error name/message, never the submitted message or our credentials.
+  try {
+    const body = (await res.json()) as { name?: string; message?: string };
+    return [body.name, body.message].filter(Boolean).join(": ").slice(0, 200);
+  } catch {
+    return "";
+  }
+}
 
 export async function POST(req: Request) {
   const fetchSite = req.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
-    return json({ ok: false, error: "Cross-site submission blocked." }, 403);
+    return json({ ok: false, status: "invalid", error: "Cross-site submission blocked." }, 403);
   }
 
-  const ip = clientIp(req);
-  const limit = checkRateLimit({ key: `contact:${ip}`, max: MAX_PER_WINDOW, windowMs: WINDOW_MS });
-  if (!limit.allowed) {
-    return json(
-      { ok: false, error: "Too many requests. Please wait a few minutes and try again." },
-      429,
-      { "Retry-After": String(limit.retryAfterSec) }
-    );
+  try {
+    const ip = clientIp(req);
+    const [perIp, global] = await Promise.all([
+      checkRateLimit({ key: `contact:${ip}`, max: MAX_PER_WINDOW, windowMs: WINDOW_MS }),
+      checkRateLimit({ key: "contact:global", max: MAX_GLOBAL_PER_WINDOW, windowMs: GLOBAL_WINDOW_MS }),
+    ]);
+    const limit = !perIp.allowed ? perIp : global;
+    if (!limit.allowed) {
+      return json(
+        { ok: false, status: "rate_limited", error: "Too many requests. Please wait a few minutes and try again." },
+        429,
+        { "Retry-After": String(limit.retryAfterSec) }
+      );
+    }
+  } catch (e) {
+    const res = securityFailure(e);
+    if (res) return res;
+    throw e;
   }
 
   let body: Record<string, unknown>;
   try {
     body = await readJsonObject(req, 32_768);
   } catch {
-    return json({ ok: false, error: "Invalid request." }, 400);
+    return json({ ok: false, status: "invalid", error: "Invalid request." }, 400);
   }
 
   // Honeypot: bots fill hidden fields. Pretend success.
-  if (typeof body.website === "string" && body.website.length > 0) return json({ ok: true });
-
-  const captchaToken = typeof body.captchaToken === "string" ? body.captchaToken : "";
-  const captchaAnswer = typeof body.captchaAnswer === "string" ? body.captchaAnswer : "";
-  const captcha = verifyCaptchaChallenge(captchaToken, captchaAnswer);
-  if (!captcha.ok) {
-    return json({ ok: false, error: captcha.reason }, 422);
-  }
+  if (typeof body.website === "string" && body.website.length > 0) return json({ ok: true, status: "accepted" });
 
   const data: Record<string, string> = {};
   for (const f of FIELDS) {
@@ -51,35 +80,58 @@ export async function POST(req: Request) {
     if (typeof v === "string" && v.trim()) data[f] = v.trim().slice(0, 3000);
   }
 
+  // Validate the form before the one-time challenge is consumed, so a typo does not burn it.
   if (!data.name || data.name.length < 2) {
-    return json({ ok: false, error: "Please enter your full name." }, 422);
+    return json({ ok: false, status: "invalid", error: "Please enter your full name." }, 422);
   }
   if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return json({ ok: false, error: "Please enter a valid work email." }, 422);
+    return json({ ok: false, status: "invalid", error: "Please enter a valid work email." }, 422);
   }
   if (data.phone && !/^[+\d\s()-]{7,20}$/.test(data.phone)) {
-    return json({ ok: false, error: "Please enter a valid phone number." }, 422);
+    return json({ ok: false, status: "invalid", error: "Please enter a valid phone number." }, 422);
   }
 
   const isDemo = data.type === "demo";
   if (isDemo && (!data.date || !data.slot)) {
-    return json({ ok: false, error: "Please select a preferred date and time slot." }, 422);
+    return json({ ok: false, status: "invalid", error: "Please select a preferred date and time slot." }, 422);
   }
   if (!isDemo && (!data.message || data.message.length < 10)) {
-    return json({ ok: false, error: "Please share a brief note about your project (at least 10 characters)." }, 422);
+    return json({ ok: false, status: "invalid", error: "Please share a brief note about your project (at least 10 characters)." }, 422);
+  }
+
+  const captchaToken = typeof body.captchaToken === "string" ? body.captchaToken : "";
+  const captchaAnswer = typeof body.captchaAnswer === "string" ? body.captchaAnswer : "";
+  try {
+    const captcha = await verifyCaptchaChallenge(captchaToken, captchaAnswer);
+    if (!captcha.ok) return json({ ok: false, status: "captcha", error: captcha.reason }, 422);
+  } catch (e) {
+    const res = securityFailure(e);
+    if (res) return res;
+    throw e;
   }
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!key || !to) {
-    // No email provider configured — tell the client to fall back to the visitor's mail app.
-    return json({ ok: false, fallback: true }, 200);
+    console.error("[contact] Email provider not configured (RESEND_API_KEY / CONTACT_TO_EMAIL).");
+    return json(
+      { ok: false, status: "unavailable", retryable: false, draft: true, error: `We can't send messages from the website right now. ${DRAFT_HINT}` },
+      503
+    );
   }
 
   const rows = Object.entries(data)
     .filter(([k]) => k !== "type")
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666;text-transform:capitalize">${esc(k)}</td><td style="padding:6px 12px">${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");
+
+  const failed = (detail: string) => {
+    console.error(`[contact] Email provider did not accept the message. ${detail}`.trim());
+    return json(
+      { ok: false, status: "delivery_failed", retryable: true, draft: true, error: `We couldn't send your message just now. ${DRAFT_HINT}` },
+      502
+    );
+  };
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -94,10 +146,11 @@ export async function POST(req: Request) {
         html: `<h2>${isDemo ? "Demo booking request" : "Website enquiry"}</h2><table>${rows}</table>`,
       }),
     });
-    if (!res.ok) return json({ ok: false, fallback: true }, 200);
-  } catch {
-    return json({ ok: false, fallback: true }, 200);
+    if (!res.ok) return failed(`HTTP ${res.status} ${await providerErrorSummary(res)}`);
+  } catch (e) {
+    const err = e as { name?: string };
+    return failed(err?.name === "TimeoutError" || err?.name === "AbortError" ? "Request timed out." : `Network error (${err?.name ?? "Error"}).`);
   }
 
-  return json({ ok: true });
+  return json({ ok: true, status: "accepted" });
 }

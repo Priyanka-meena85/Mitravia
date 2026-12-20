@@ -56,6 +56,9 @@ function db() {
   return g._mvMongo;
 }
 
+/** Shared connection for other server modules (security state, readiness probe). */
+export const getMongoDb = db;
+
 const noId = { projection: { _id: 0 } } as const;
 const dup = (e: unknown, msg: string) => {
   if ((e as { code?: number }).code === 11000) throw new StoreError(msg, 409);

@@ -15,7 +15,14 @@ export default function LoginForm({ configured }: { configured: boolean }) {
     setBusy(true);
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    const res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    let res: Response;
+    try {
+      res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    } catch {
+      setError("Couldn't reach the server. Check your connection and try again.");
+      setBusy(false);
+      return;
+    }
     if (res.ok) {
       const next = new URLSearchParams(window.location.search).get("next");
       window.location.href = next && next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin";

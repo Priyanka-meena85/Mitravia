@@ -4,7 +4,7 @@ import { projects } from "@/lib/projects";
 import { solutions } from "@/lib/solutions";
 import { getAllPosts, getCategories } from "@/lib/blog";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

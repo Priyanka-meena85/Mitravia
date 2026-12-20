@@ -1,36 +1,72 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ExternalLink, Loader2, Mail, RotateCw, ShieldCheck } from "@/components/Icons";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 type Mode = "demo" | "contact";
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "draft";
+type CaptchaState = "loading" | "ready" | "error";
+type Challenge = { question: string; token: string };
 
 const budgets = ["Under ₹50k", "₹50k – ₹1.5L", "₹1.5L – ₹5L", "₹5L+", "Not sure yet"];
 const slots = ["Morning (10am – 1pm IST)", "Afternoon (1pm – 5pm IST)", "Evening (5pm – 8pm IST)"];
 
+const isChallenge = (v: unknown): v is Challenge =>
+  !!v && typeof v === "object" && typeof (v as Challenge).question === "string" && typeof (v as Challenge).token === "string" && (v as Challenge).token.length > 0;
+
+/** Builds the manual-email fallback. The visitor opens it themselves and must press Send in their mail app. */
+function buildDraft(mode: Mode, data: Record<string, string>) {
+  const subject = mode === "demo" ? `Demo request from ${data.name || "website visitor"}` : `Enquiry from ${data.name || "website visitor"}`;
+  const body = Object.entries(data)
+    .filter(([k, v]) => v && !["website", "captchaAnswer", "captchaToken", "type"].includes(k))
+    .map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`)
+    .join("\n");
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const [captcha, setCaptcha] = useState<{ question: string; token: string } | null>(null);
+  const [draftHref, setDraftHref] = useState("");
+  const [captcha, setCaptcha] = useState<Challenge | null>(null);
+  const [captchaState, setCaptchaState] = useState<CaptchaState>("loading");
+  const [captchaError, setCaptchaError] = useState("");
   const [captchaAnswer, setCaptchaAnswer] = useState("");
-  const [loadingCaptcha, setLoadingCaptcha] = useState(false);
+  const latestRequest = useRef(0);
   const today = new Date().toISOString().slice(0, 10);
 
   const loadCaptcha = useCallback(async () => {
-    setLoadingCaptcha(true);
+    // Only the most recent request may update the UI; slower, older responses are ignored.
+    const id = ++latestRequest.current;
+    setCaptchaState("loading");
+    setCaptchaError("");
+    setCaptcha(null);
+    setCaptchaAnswer("");
     try {
       const res = await fetch("/api/captcha", { cache: "no-store" });
-      if (res.ok) {
-        const json = await res.json();
-        setCaptcha(json);
-        setCaptchaAnswer("");
+      let body: unknown = null;
+      try {
+        body = await res.json();
+      } catch {
+        /* handled below as an invalid body */
       }
-    } finally {
-      setLoadingCaptcha(false);
+      if (id !== latestRequest.current) return;
+      if (res.ok && isChallenge(body)) {
+        setCaptcha(body);
+        setCaptchaState("ready");
+        return;
+      }
+      const msg = body && typeof body === "object" && typeof (body as { error?: unknown }).error === "string" ? (body as { error: string }).error : "";
+      throw new Error(msg || "Verification could not be loaded.");
+    } catch (err) {
+      if (id !== latestRequest.current) return;
+      setCaptcha(null);
+      setCaptchaAnswer("");
+      setCaptchaState("error");
+      setCaptchaError(err instanceof TypeError ? "Couldn't reach the server. Check your connection and retry." : err instanceof Error ? err.message : "Verification could not be loaded.");
     }
   }, []);
 
@@ -42,14 +78,15 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    if (!captcha?.token) {
+    if (captchaState !== "ready" || !captcha?.token) {
       setStatus("error");
-      setError("Human verification is still loading. Please try again.");
+      setError(captchaState === "loading" ? "Human verification is still loading. Please wait a moment." : "Human verification isn't available. Use the retry button in the anti-spam box.");
       return;
     }
 
     setStatus("sending");
     setError("");
+    setDraftHref("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -61,31 +98,34 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
           captchaAnswer: captchaAnswer.trim(),
         }),
       });
-      const json = await res.json();
-      if (res.ok && json.ok) {
+      let json: { ok?: boolean; status?: string; draft?: boolean; error?: string } = {};
+      try {
+        json = await res.json();
+      } catch {
+        /* non-JSON reply: treated as a generic failure below */
+      }
+
+      if (res.ok && json.ok && json.status === "accepted") {
         setStatus("sent");
         form.reset();
         loadCaptcha();
         return;
       }
-      if (json.fallback) {
-        // Email delivery isn't configured on the server: redirect to Gmail / default mail app with prefilled message.
-        const subject = mode === "demo" ? `Demo request from ${data.name}` : `Enquiry from ${data.name}`;
-        const body = Object.entries(data)
-          .filter(([k, v]) => v && k !== "website" && k !== "captchaAnswer")
-          .map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`)
-          .join("\n");
-        const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.href = mailto;
-        setStatus("sent");
-        loadCaptcha();
+
+      // The challenge is single-use whatever happened, so always fetch a new one. Form values are kept.
+      loadCaptcha();
+      if (json.draft) {
+        setDraftHref(buildDraft(mode, data));
+        setError(json.error || "We couldn't send your message automatically.");
+        setStatus("draft");
         return;
       }
-      loadCaptcha();
-      throw new Error(json.error || "Something went wrong.");
-    } catch (err) {
+      setError(json.error || "Something went wrong. Please try again.");
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } catch {
+      loadCaptcha();
+      setError("Couldn't reach the server. Your details are still here. Check your connection and try again.");
+      setStatus("error");
     }
   }
 
@@ -102,10 +142,10 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
           >
             <CheckCircle2 className="h-14 w-14 text-cyan" />
             <h3 className="mt-6 text-3xl font-semibold text-white">
-              {mode === "demo" ? "Your demo is requested" : "Message received"}
+              {mode === "demo" ? "Demo request submitted" : "Message submitted"}
             </h3>
             <p className="mt-3 max-w-sm text-fog">
-              Thank you! We reply within one business day. For anything urgent, email us directly via Gmail or your mail app.
+              Thank you! Your request was accepted for delivery and we reply within one business day. For anything urgent, email us directly via Gmail or your mail app.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href={site.gmailHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
@@ -188,7 +228,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
                       Anti-spam check *
                     </label>
                     <p className="text-sm font-medium text-white">
-                      {captcha ? captcha.question : "Loading verification..."}
+                      {captchaState === "ready" && captcha ? captcha.question : captchaState === "loading" ? "Loading verification..." : "Verification unavailable"}
                     </p>
                   </div>
                 </div>
@@ -201,6 +241,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
                     pattern="[0-9]*"
                     required
                     maxLength={3}
+                    disabled={captchaState !== "ready"}
                     value={captchaAnswer}
                     onChange={(e) => setCaptchaAnswer(e.target.value)}
                     placeholder="Answer"
@@ -209,13 +250,24 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
                   <button
                     type="button"
                     onClick={loadCaptcha}
-                    disabled={loadingCaptcha}
-                    aria-label="Refresh verification question"
+                    disabled={captchaState === "loading"}
+                    aria-label={captchaState === "error" ? "Retry loading the verification question" : "Refresh verification question"}
                     className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 text-fog transition hover:border-white/25 hover:text-white disabled:opacity-50"
                   >
-                    <RotateCw className={`h-4 w-4 ${loadingCaptcha ? "animate-spin" : ""}`} />
+                    <RotateCw className={`h-4 w-4 ${captchaState === "loading" ? "animate-spin" : ""}`} />
                   </button>
                 </div>
+              </div>
+              <div role="status" aria-live="polite" className="mt-2 min-h-[1.25rem] text-sm">
+                {captchaState === "error" && (
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-red-400">
+                    {captchaError}
+                    <button type="button" onClick={loadCaptcha} className="font-semibold text-white underline underline-offset-4 hover:text-cyan">
+                      Retry verification
+                    </button>
+                  </span>
+                )}
+                {captchaState === "loading" && <span className="text-fog">Loading verification…</span>}
               </div>
             </div>
 
@@ -223,13 +275,30 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             <div className="flex flex-col items-start gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-fog">We reply within one business day. Protected against automated spam.</p>
-              <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+              <button type="submit" disabled={status === "sending" || captchaState !== "ready"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
                 {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {mode === "demo" ? "Request my demo" : "Send message"}
                 {status !== "sending" && <ArrowUpRight className="h-4 w-4" />}
               </button>
             </div>
             {status === "error" && <p role="alert" className="text-sm text-red-400 sm:col-span-2">{error}</p>}
+            {status === "draft" && (
+              <div role="alert" className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-4 text-sm sm:col-span-2">
+                <p className="font-semibold text-white">Your message has not been sent yet.</p>
+                <p className="mt-1 text-fog">
+                  {error} Your details are still in the form. An email draft only reaches us after you press Send in your email app.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <a href={draftHref} className="btn-primary !px-4 !py-2 !text-xs">
+                    <Mail className="h-3.5 w-3.5" /> Open email draft
+                  </a>
+                  <a href={site.gmailHref} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-4 !py-2 !text-xs">
+                    Open Gmail <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <span className="self-center text-xs text-fog">Or fix your connection and press the send button again.</span>
+                </div>
+              </div>
+            )}
           </motion.form>
         )}
       </AnimatePresence>

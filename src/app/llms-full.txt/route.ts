@@ -6,7 +6,7 @@ import { projects } from "@/lib/projects";
 import { integrationGroups } from "@/lib/integrations";
 import { getAllPosts } from "@/lib/blog";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export async function GET() {
   const posts = await getAllPosts();
@@ -82,7 +82,7 @@ export async function GET() {
   return new NextResponse(lines.filter((l) => l !== undefined).join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, s-maxage=900, stale-while-revalidate=86400",
     },
   });
 }

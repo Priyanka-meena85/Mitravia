@@ -5,7 +5,7 @@ import { solutions } from "@/lib/solutions";
 import { projects } from "@/lib/projects";
 import { integrationGroups } from "@/lib/integrations";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export function GET() {
   const lines = [
@@ -56,7 +56,7 @@ export function GET() {
   return new NextResponse(lines.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, s-maxage=900, stale-while-revalidate=86400",
     },
   });
 }

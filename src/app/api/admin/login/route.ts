@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { adminConfigured, createSession, SESSION_COOKIE, SESSION_TTL } from "@/lib/auth";
 import { readJsonObject } from "@/lib/admin-api";
+import { securityFailure } from "@/lib/security-errors";
 import { checkRateLimit, clearRateLimit, clientIp } from "@/lib/rate-limit";
 
 const WINDOW = 15 * 60 * 1000;
@@ -19,7 +20,14 @@ export async function POST(req: Request) {
   }
 
   const ip = clientIp(req);
-  const ipLimit = checkRateLimit({ key: `login:${ip}`, max: MAX_ATTEMPTS, windowMs: WINDOW });
+  let ipLimit;
+  try {
+    ipLimit = await checkRateLimit({ key: `login:${ip}`, max: MAX_ATTEMPTS, windowMs: WINDOW });
+  } catch (e) {
+    const res = securityFailure(e);
+    if (res) return res;
+    throw e;
+  }
   if (!ipLimit.allowed) {
     return NextResponse.json(
       { error: "Too many attempts. Try again in 15 minutes." },
@@ -48,7 +56,11 @@ export async function POST(req: Request) {
     );
   }
 
-  clearRateLimit(`login:${ip}`);
+  try {
+    await clearRateLimit(`login:${ip}`);
+  } catch {
+    /* a failed reset only means the counter expires on its own; the login itself succeeded */
+  }
   const res = NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   res.cookies.set(SESSION_COOKIE, await createSession(username), {
     httpOnly: true,

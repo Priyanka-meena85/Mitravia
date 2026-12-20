@@ -106,6 +106,9 @@ const graph = {
   ],
 };
 
+/** Public pages (including the "latest posts" in the header) are regenerated at least this often, so a scheduled post appears within about 15 minutes of its publish time. Must be a literal for Next.js. */
+export const revalidate = 900;
+
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const latest = (await getAllPosts()).slice(0, 2).map((p) => ({ slug: p.slug, title: p.title, category: p.category, cover: p.cover, coverImage: p.coverImage }));
   return (

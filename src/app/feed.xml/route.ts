@@ -1,7 +1,7 @@
 import { getAllPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 const esc = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]!);
 
