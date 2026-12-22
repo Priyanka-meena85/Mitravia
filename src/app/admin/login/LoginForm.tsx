@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff, Loader2, Lock } from "@/components/Icons";
 import Logo from "@/components/Logo";
 

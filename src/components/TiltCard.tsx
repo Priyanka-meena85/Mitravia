@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from "framer-motion";
+import { m as motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from "framer-motion";
 
 /** A card that tilts in 3D toward the pointer with a moving glare highlight. */
 export default function TiltCard({

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { ServiceWorkerRegister } from "@/components/PwaClient";
+import MotionProvider from "@/components/MotionProvider";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
@@ -27,6 +29,12 @@ var c="";try{c=localStorage.getItem("mv-cookie-consent")||""}catch(e){}
 gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:c==="all"?"granted":"denied",wait_for_update:500});
 gtag("js",new Date());`;
 
+// Load Google Tag Manager only after the page is interactive: on the first touch/scroll/key press,
+// or 5 seconds after load, so analytics never competes with the first paint.
+const gtmLoader = `(function(){var d=0;function go(){if(d)return;d=1;dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}";document.head.appendChild(s);}
+["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
+addEventListener("load",function(){setTimeout(go,5000)});})();`;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#05050a" },
@@ -49,8 +57,10 @@ export const metadata: Metadata = {
   authors: [{ name: site.founder.name, url: site.founder.portfolio }],
   creator: site.founder.name,
   publisher: site.name,
+  appleWebApp: { capable: true, title: site.name, statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "192x192" }],
     shortcut: "/icon.png",
     apple: "/apple-icon",
   },
@@ -90,10 +100,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: googleTagInit }} />
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: gtmLoader }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="noise">{children}</body>
+      <body className="noise">
+        <MotionProvider>{children}</MotionProvider>
+        <ServiceWorkerRegister />
+      </body>
     </html>
   );
 }

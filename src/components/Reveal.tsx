@@ -1,30 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
+import { useEffect, useRef, type HTMLAttributes } from "react";
 
-type Props = HTMLMotionProps<"div"> & { delay?: number; y?: number };
+type Props = HTMLAttributes<HTMLDivElement> & { delay?: number; y?: number };
 
-export default function Reveal({ delay = 0, y = 24, children, ...rest }: Props) {
-  const [mobile, setMobile] = useState(false);
-  const reduced = useReducedMotion();
+/**
+ * Scroll-reveal without a JS animation library. Content is visible in the server HTML; on desktop,
+ * elements that start below the fold are hidden just before they scroll into view and faded in with
+ * a CSS transition. Mobile and reduced-motion visitors never get the effect (nothing to hydrate).
+ */
+export default function Reveal({ delay = 0, y = 24, children, className = "", style, ...rest }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMobile(window.matchMedia("(max-width: 767px)").matches);
-  }, []);
-
-  const skipMotion = Boolean(mobile || reduced);
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
+    el.style.setProperty("--rv-y", `${y}px`);
+    el.style.setProperty("--rv-delay", `${delay}s`);
+    el.classList.add("rv-hide");
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.add("rv-in");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -40px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [delay, y]);
 
   return (
-    <motion.div
-      initial={skipMotion ? false : { opacity: 0, y }}
-      animate={skipMotion ? { opacity: 1, y: 0 } : undefined}
-      whileInView={skipMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={skipMotion ? { duration: 0 } : { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...rest}
-    >
+    <div ref={ref} className={className} style={style} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }

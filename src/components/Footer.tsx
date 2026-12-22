@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalLink, Mail, MapPin } from "@/components/Icons";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
+import { InstallAppButton } from "./PwaClient";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
 import { site, nav } from "@/lib/site";
 import { services } from "@/lib/services";
@@ -85,6 +86,7 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white">Terms of Use</Link>
             <CookieSettingsButton />
+            <InstallAppButton />
             <Link href="/llms.txt" className="hover:text-white">llms.txt</Link>
           </div>
           <p>Designed & engineered in {site.location.city}, India.</p>

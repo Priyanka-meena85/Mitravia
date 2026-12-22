@@ -44,6 +44,7 @@ Every variable is documented in [`.env.example`](.env.example). Summary:
 | `CAPTCHA_SECRET` | Required in production | 16+ char HMAC secret for the CAPTCHA (falls back to `ADMIN_SECRET`). No built-in default. |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_SECRET` | Required for `/admin` | Admin sign-in; `ADMIN_SECRET` (32+ chars) signs the session cookie. |
 | `MONGODB_URI`, `MONGODB_DB` | Required on Vercel | Storage and shared rate-limit state. Locally optional (falls back to `./data`). |
+| `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_WHATSAPP` | Recommended | Numbers for the mobile bar's **Call Now** (`tel:`) and **WhatsApp** (`wa.me`, pre-filled "Hi, I want to enquire") buttons, e.g. `+919876543210`. Baked in at build time; until set, the bar shows Email / Book demo. |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Recommended | Emails form submissions. Without them the form offers a manual email draft and never reports success. |
 | `TRUSTED_IP_HEADER`, `TRUSTED_PROXY_HOPS` | Advanced | Which proxy header carries the visitor IP. Not needed on Vercel. |
 | `ALLOW_LOCAL_SECURITY_STATE` | Advanced | `1` allows in-memory limits on a single-process host with no MongoDB. |
@@ -110,7 +111,15 @@ The UI keeps what the visitor typed and shows an email draft only as an explicit
 
 Point deployment gates at `/api/health` and process-up probes at `/api/health/live`. After a database outage the client waits up to 30 s before retrying.
 
+**Installable web app (PWA).** The site can be installed from the browser ("Install app" in the footer, or the browser's install button) and opens in its own window with shortcuts for Book demo, Projects, Blog and Contact. `public/sw.js` registers in production only and is conservative: pages are network-first (fresh content always wins) with the last visited copy or `/offline.html` as the fallback; `/_next/static`, `/brand` and `/icons` are cache-first; `/api`, `/admin`, non-GET requests and other origins are never touched, so forms, login and health checks always hit the server. After changing the worker's behaviour, bump `VERSION` in `public/sw.js` so old caches are removed. Manifest: `src/app/manifest.ts`; icons: `public/icons/` (including a maskable icon).
+
 **SEO and agent search.** Server-rendered pages, per-page metadata and canonicals, JSON-LD (ProfessionalService, Person, WebSite, Service, BreadcrumbList, FAQPage, Article, CollectionPage), `sitemap.xml`, `robots.txt` with AI crawler rules, `llms.txt` and `llms-full.txt`, `/api/catalog`, RSS, dynamic OG/Twitter images and a web manifest. Analytics load through Google Tag Manager with consent mode, gated by the cookie banner.
+
+## Performance notes
+- Images are WebP and under 200 KB (screenshots 28–64 KB). Add new ones as `.webp`.
+- No popup in the first 30 seconds (the cookie banner waits 30 s, or exit intent on desktop). Google Tag Manager loads after the first touch/scroll/key press or 5 s after load.
+- framer-motion's engine loads lazily (`MotionProvider`); scroll reveals and counters are CSS/IntersectionObserver. Decorative noise and the grid mask are off below 1024 px; below-fold sections use `content-visibility: auto`.
+- Don't put an opacity entrance animation (`.rise`) on the main heading or lead text: it delays the largest contentful paint.
 
 ## Deploy
 1. Push to GitHub and import the repo into Vercel (or any Node host).

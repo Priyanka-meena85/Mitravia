@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, X } from "@/components/Icons";
 
 /** fetch wrapper: JSON in/out, throws the server's error message. */

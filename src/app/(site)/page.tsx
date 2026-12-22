@@ -61,7 +61,7 @@ export default async function Home() {
               Namaste — I’m Priyanka, founder of Mitravya
             </p>
 
-            <h1 className="rise mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
+            <h1 className="mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]">
               Mitravya builds web apps &amp; SaaS around{" "}
               <span className="relative inline-block">
                 <span className="font-display font-normal italic tracking-normal text-gradient">how you work.</span>
@@ -69,7 +69,7 @@ export default async function Home() {
               </span>
             </h1>
 
-            <p className="rise mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg" style={{ animationDelay: "240ms" }}>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg">
               Custom web development, SaaS platforms, and technical SEO — engineered directly with founder Priyanka Meena from discovery call to launch.
             </p>
 

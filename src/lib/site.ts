@@ -16,7 +16,7 @@ export const site = {
   location: { city: "Jaipur", region: "Rajasthan", country: "IN", countryName: "India" },
   founder: {
     name: "Priyanka Meena",
-    image: "/images/priyanka-meena.png",
+    image: "/images/priyanka-meena.webp",
     role: "Founder & Full-Stack Software Engineer",
     portfolio: "https://priyanka-meena-portfolio-xgl3.vercel.app/",
     linkedin: "https://www.linkedin.com/in/priyanka-meena-012939255/",
@@ -162,3 +162,16 @@ export const faqs = [
     a: "Book a free 30-minute demo call. We'll walk through your goals, show relevant live projects, and send a scoped proposal within 48 hours.",
   },
 ];
+
+/**
+ * One-tap contact. Set NEXT_PUBLIC_PHONE (e.g. +919876543210) and optionally NEXT_PUBLIC_WHATSAPP
+ * (defaults to the phone). Until a number is configured the mobile bar falls back to Email / Book demo.
+ */
+const digits = (v?: string) => (v ?? "").replace(/\D/g, "");
+const phoneDigits = digits(process.env.NEXT_PUBLIC_PHONE);
+const waDigits = digits(process.env.NEXT_PUBLIC_WHATSAPP) || phoneDigits;
+export const contactLinks = {
+  phoneDisplay: process.env.NEXT_PUBLIC_PHONE?.trim() || "",
+  telHref: phoneDigits ? `tel:+${phoneDigits}` : "",
+  whatsappHref: waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi, I want to enquire")}` : "",
+};
