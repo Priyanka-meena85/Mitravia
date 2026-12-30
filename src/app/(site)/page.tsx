@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "@/components/Icons";
 import HeroCanvas from "@/components/HeroCanvas";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
 import { IconTile, IntegrationIcon, SolutionIcon } from "@/components/MenuIcons";
 import Reveal from "@/components/Reveal";
@@ -96,7 +97,7 @@ export default async function Home() {
             </div>
             <div className="relative z-10 flex justify-center lg:absolute lg:bottom-0 lg:right-0 lg:justify-end">
               <div className="rise w-full max-w-[360px] lg:[transform:perspective(1200px)_rotateY(-7deg)_rotateX(2deg)]" style={{ animationDelay: "300ms" }}>
-                <HeroChat />
+                <ErrorBoundary label="The chat preview"><HeroChat /></ErrorBoundary>
               </div>
             </div>
             <div

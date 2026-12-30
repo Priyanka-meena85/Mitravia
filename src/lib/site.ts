@@ -5,7 +5,7 @@ export const site = {
   tagline: "Engineering fast, secure, search-ready web platforms.",
   description:
     "Mitravya is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia-mu.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.mitravya.com").replace(/\/$/, ""),
   locale: "en_IN",
   email: "Priyankameena4656@gmail.com",
   emailHref: "mailto:Priyankameena4656@gmail.com",

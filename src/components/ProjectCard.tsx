@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ExternalLink } from "@/components/Icons";
 import TiltCard from "./TiltCard";
 import ProjectPreview from "./ProjectPreview";
+import ErrorBoundary from "./ErrorBoundary";
 import { ProjectArt } from "./ProjectArt";
 import type { Project } from "@/lib/projects";
 
@@ -17,7 +18,7 @@ export default function ProjectCard({ p, index, large = false }: { p: Project; i
           className={`relative block overflow-hidden ${large ? "h-72 sm:h-80" : "h-56"}`}
           style={{ transform: "translateZ(30px)" }}
         >
-          <ProjectPreview project={p} index={index} />
+          <ErrorBoundary label="The preview"><ProjectPreview project={p} index={index} /></ErrorBoundary>
         </Link>
 
         <div className="flex flex-1 flex-col p-7" style={{ transform: "translateZ(20px)" }}>

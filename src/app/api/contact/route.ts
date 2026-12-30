@@ -38,6 +38,23 @@ async function providerErrorSummary(res: Response): Promise<string> {
   }
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** POST to the provider, retrying transient failures (network error, 429, 5xx) with exponential backoff: 0.4s, 0.8s. */
+async function sendWithBackoff(url: string, init: Omit<RequestInit, "signal">, attempts = 3): Promise<Response> {
+  let last: Response | undefined;
+  for (let i = 0; i < attempts; i++) {
+    if (i > 0) await sleep(400 * 2 ** (i - 1));
+    try {
+      last = await fetch(url, { ...init, signal: AbortSignal.timeout(2500) });
+      if (last.ok || (last.status < 500 && last.status !== 429)) return last;
+    } catch (e) {
+      if (i === attempts - 1) throw e;
+    }
+  }
+  return last as Response;
+}
+
 export async function POST(req: Request) {
   const fetchSite = req.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
@@ -134,10 +151,9 @@ export async function POST(req: Request) {
   };
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await sendWithBackoff("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         from: process.env.CONTACT_FROM_EMAIL || "Mitravya <onboarding@resend.dev>",
         to: [to],

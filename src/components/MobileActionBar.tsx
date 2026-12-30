@@ -20,7 +20,7 @@ export default function MobileActionBar() {
     >
       {telHref && whatsappHref ? (
         <>
-          <a href={telHref} aria-label="Call Mitravya now" className={`${base} bg-violet text-white`}>
+          <a href={telHref} className={`${base} bg-[#5b3fd6] text-[#ffffff]`}>
             <Phone className="h-5 w-5 shrink-0" />
             Call Now
           </a>
@@ -28,8 +28,7 @@ export default function MobileActionBar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with Mitravya on WhatsApp"
-            className={`${base} bg-[#1fa855] text-white`}
+            className={`${base} bg-[#157a3c] text-[#ffffff]`}
           >
             <MessageCircle className="h-5 w-5 shrink-0" />
             WhatsApp

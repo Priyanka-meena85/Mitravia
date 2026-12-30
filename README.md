@@ -121,6 +121,28 @@ Point deployment gates at `/api/health` and process-up probes at `/api/health/li
 - framer-motion's engine loads lazily (`MotionProvider`); scroll reveals and counters are CSS/IntersectionObserver. Decorative noise and the grid mask are off below 1024 px; below-fold sections use `content-visibility: auto`.
 - Don't put an opacity entrance animation (`.rise`) on the main heading or lead text: it delays the largest contentful paint.
 
+## Security and reliability
+- **CSP** (`next.config.ts`): scripts may only come from this site and Google Tag Manager/Analytics; objects, foreign `<base>` and foreign form targets are blocked. Inline scripts are allowed (Next.js, JSON-LD, theme bootstrap). If you add a new third-party script, add its origin to `script-src`/`connect-src`.
+- **CSRF**: admin writes require a same-origin request plus the signed session cookie; the public contact API rejects cross-site submissions and needs a one-time CAPTCHA token.
+- **HTTPS**: HSTS (2 years, preload) on every response, and plain-HTTP requests behind a TLS proxy are redirected (301).
+- **Backoff and limits**: email sending retries transient provider failures (network, 429, 5xx) with 0.4 s / 0.8 s backoff; CAPTCHA, contact and login are rate limited and answer 429 with `Retry-After`.
+- **Failure containment**: a page that throws shows a "Try again" screen inside the normal layout (`src/app/(site)/error.tsx`, `src/app/global-error.tsx`); the chat preview and project previews sit in error boundaries, so one widget failing doesn't take the page down.
+- **Caching**: `/_next/static` is immutable for a year; `/images`, `/projects`, `/brand`, `/icons` are cached for 7 days with background refresh (rename a file when you replace it and need it instantly).
+- **Accessibility**: skip-to-content link, visible focus ring, 44 px minimum touch targets on the new controls, reduced-motion support, text contrast at least 4.5:1 in both themes.
+
+### Uptime alerts
+The app exposes the endpoints; the alert itself must come from an outside monitor (a server can't page you when it is down). Create two monitors, for example in UptimeRobot, Better Stack or Vercel's monitoring:
+1. `GET https://<your-domain>/api/health/live`, every 1–5 minutes: "is the site up". Alert by SMS/phone call or push.
+2. `GET https://<your-domain>/api/health`, every 5 minutes: "is it ready" (database and security config). It returns 503 when not ready, so any monitor that alerts on non-200 works.
+
+### Load testing
+Run against a staging build, never production:
+```bash
+npm run build && npm start           # terminal 1
+BASE_URL=http://localhost:4317 npm run loadtest   # terminal 2
+```
+It ramps 20 → 100 → 400 simultaneous users over `/`, `/work`, `/blog`, `/contact` and the liveness endpoint and prints requests/second, latency and errors. Override with `STEPS=20,100,400,1000`, `SECONDS=10`, `PATHS=/,/blog`.
+
 ## Deploy
 1. Push to GitHub and import the repo into Vercel (or any Node host).
 2. Add the environment variables above. For MongoDB Atlas, allow your host in Network Access (Vercel needs `0.0.0.0/0`).

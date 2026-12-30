@@ -277,7 +277,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               <p className="text-xs text-fog">We reply within one business day. Protected against automated spam.</p>
               <button type="submit" disabled={status === "sending" || captchaState !== "ready"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
                 {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                {mode === "demo" ? "Request my demo" : "Send message"}
+                {status === "sending" ? "Sending…" : mode === "demo" ? "Request my demo" : "Send message"}
                 {status !== "sending" && <ArrowUpRight className="h-4 w-4" />}
               </button>
             </div>

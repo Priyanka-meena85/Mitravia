@@ -117,8 +117,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <CursorGlow />
+      <a href="#main" className="skip-link">Skip to main content</a>
       <Header latest={latest} />
-      <main id="main" className="relative z-10">{children}</main>
+      <main id="main" tabIndex={-1} className="relative z-10 outline-none">{children}</main>
       <CookieBanner />
       <MobileActionBar />
       <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0"><Footer /></div>

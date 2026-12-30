@@ -112,7 +112,7 @@
   --color-ink: #e6e4df;
   --color-ink-2: #edebe6;
   --color-ink-3: #d9d6cf;
-  --color-fog: #5d5e6e;
+  --color-fog: #52536a;
   --color-snow: #1b1c2a;
   --color-line: rgba(27, 28, 42, 0.10);
 
@@ -395,3 +395,12 @@ footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
 }
+
+/* Keyboard users: first Tab stop jumps past the navbar to the content. */
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  padding: 12px 18px; min-height: 44px; border-radius: 999px;
+  background: var(--color-snow); color: var(--color-ink); font-weight: 600; font-size: 14px;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 12px; }
