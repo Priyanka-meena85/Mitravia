@@ -5,7 +5,7 @@ export const site = {
   tagline: "Engineering fast, secure, search-ready web platforms.",
   description:
     "Mitravya is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia-mu.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.mitravya.com").replace(/\/$/, ""),
   locale: "en_IN",
   email: "Priyankameena4656@gmail.com",
   emailHref: "mailto:Priyankameena4656@gmail.com",
@@ -16,7 +16,7 @@ export const site = {
   location: { city: "Jaipur", region: "Rajasthan", country: "IN", countryName: "India" },
   founder: {
     name: "Priyanka Meena",
-    image: "/images/priyanka-meena.png",
+    image: "/images/priyanka-meena.webp",
     role: "Founder & Full-Stack Software Engineer",
     portfolio: "https://priyanka-meena-portfolio-xgl3.vercel.app/",
     linkedin: "https://www.linkedin.com/in/priyanka-meena-012939255/",
@@ -61,20 +61,18 @@ export const learnNav = [
 ] as const;
 
 export const stats = [
-  { value: 3, suffix: "", label: "Enterprise SaaS products shipped", note: "OxMaint AI, iFactory AI & FleetRabbit" },
-  { value: projects.length, suffix: "+", label: "Live platforms deployed", note: "Healthcare, marketplace, export, CRM, retail, PropTech" },
+  { value: 3, suffix: "", label: "Enterprise SaaS platforms shipped", note: "At JRS Innovation" },
+  { value: projects.length, suffix: "+", label: "Client products & demos built", note: "Healthcare, marketplace, export, CRM, retail, PropTech" },
   { value: 50, suffix: "+", label: "Pages / day automated", note: "JSON-to-web SEO pipeline" },
   { value: 40, suffix: "%", label: "Organic visibility lift", note: "From automated technical SEO" },
 ];
 
 export const pedigree = [
-  "JRS Innovation · Enterprise SaaS",
+  "Mitravya · Product Engineering Studio",
+  "House of D’Seehra · Client Product",
   "DRDO · Applied Cryptography R&D",
   "GAIL (India) Ltd. · Anomaly Detection",
-  "OxMaint AI",
-  "iFactory AI",
-  "FleetRabbit",
-  "GEC Ajmer · B.Tech CSE",
+  "JRS Innovation · Enterprise SaaS",
 ];
 
 export const testimonials = [
@@ -87,14 +85,14 @@ export const testimonials = [
   {
     quote:
       "During her research internship at DRDO, Priyanka demonstrated exceptional technical acumen.",
-    name: "Internship Supervisor Evaluation",
-    role: "DRDO · Verified Project Review",
+    name: "Internship supervisor",
+    role: "DRDO · Internship project review",
   },
   {
     quote:
       "Priyanka developed a robust water-consumption monitoring and anomaly detection system using Python and SQL.",
-    name: "Engineering Mentor Evaluation",
-    role: "GAIL (India) Limited · Verified Trainee Review",
+    name: "Engineering mentor",
+    role: "GAIL (India) Limited · Trainee review",
   },
 ];
 
@@ -105,7 +103,7 @@ export const experience = [
     period: "Feb 2026 – Present",
     place: "Jaipur, Rajasthan",
     points: [
-      "Built REST APIs on Node.js/Express and Next.js (SSR/ISR) frontends across 3 live SaaS platforms — OxMaint AI, iFactory AI and FleetRabbit.",
+      "Built REST APIs on Node.js/Express and Next.js (SSR/ISR) frontends across 3 live enterprise SaaS platforms.",
       "Raised Lighthouse Performance to 85+ with LCP under 2.5s and CLS under 0.1.",
       "Built a Node.js content automation pipeline (XML sitemaps, JSON-LD, automated QA) publishing 50+ pages/day and driving a 40% organic traffic surge.",
       "Shipped internal analytics dashboards on the Google Search Console and Ahrefs APIs.",
@@ -162,3 +160,16 @@ export const faqs = [
     a: "Book a free 30-minute demo call. We'll walk through your goals, show relevant live projects, and send a scoped proposal within 48 hours.",
   },
 ];
+
+/**
+ * One-tap contact. Set NEXT_PUBLIC_PHONE (e.g. +919876543210) and optionally NEXT_PUBLIC_WHATSAPP
+ * (defaults to the phone). Until a number is configured the mobile bar falls back to Email / Book demo.
+ */
+const digits = (v?: string) => (v ?? "").replace(/\D/g, "");
+const phoneDigits = digits(process.env.NEXT_PUBLIC_PHONE);
+const waDigits = digits(process.env.NEXT_PUBLIC_WHATSAPP) || phoneDigits;
+export const contactLinks = {
+  phoneDisplay: process.env.NEXT_PUBLIC_PHONE?.trim() || "",
+  telHref: phoneDigits ? `tel:+${phoneDigits}` : "",
+  whatsappHref: waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi, I want to enquire")}` : "",
+};

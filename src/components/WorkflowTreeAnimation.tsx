@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { Braces, CheckCircle2, Cpu, Database, FileCode2, Globe, Pause, Play, RotateCw, ShieldCheck, Sparkles } from "@/components/Icons";
 
 type NodeId = "json" | "worker" | "pages" | "schema" | "sitemap" | "qa" | "publish";

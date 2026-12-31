@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "@/components/Icons";
 import HeroCanvas from "@/components/HeroCanvas";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
 import { IconTile, IntegrationIcon, SolutionIcon } from "@/components/MenuIcons";
 import Reveal from "@/components/Reveal";
@@ -61,7 +62,7 @@ export default async function Home() {
               Namaste — I’m Priyanka, founder of Mitravya
             </p>
 
-            <h1 className="rise mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]" style={{ animationDelay: "160ms" }}>
+            <h1 className="mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]">
               Mitravya builds web apps &amp; SaaS around{" "}
               <span className="relative inline-block">
                 <span className="font-display font-normal italic tracking-normal text-gradient">how you work.</span>
@@ -69,7 +70,7 @@ export default async function Home() {
               </span>
             </h1>
 
-            <p className="rise mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg" style={{ animationDelay: "240ms" }}>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg">
               Custom web development, SaaS platforms, and technical SEO — engineered directly with founder Priyanka Meena from discovery call to launch.
             </p>
 
@@ -96,7 +97,7 @@ export default async function Home() {
             </div>
             <div className="relative z-10 flex justify-center lg:absolute lg:bottom-0 lg:right-0 lg:justify-end">
               <div className="rise w-full max-w-[360px] lg:[transform:perspective(1200px)_rotateY(-7deg)_rotateX(2deg)]" style={{ animationDelay: "300ms" }}>
-                <HeroChat />
+                <ErrorBoundary label="The chat preview"><HeroChat /></ErrorBoundary>
               </div>
             </div>
             <div
@@ -379,7 +380,7 @@ export default async function Home() {
               eyebrow="Meet the founder"
               title="Built by an engineer who"
               accent="ships."
-              text="Mitravya is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation (OxMaint AI, iFactory AI, FleetRabbit), researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
+              text="Mitravya is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation, researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-2xl leading-relaxed text-fog">
@@ -396,7 +397,7 @@ export default async function Home() {
 
       {/* TESTIMONIALS */}
       <section className="container-x mt-36">
-        <SectionHeading eyebrow="Recommendations" title="Trusted by teams who" accent="build." align="center" />
+        <SectionHeading eyebrow="Colleague & mentor feedback" title="What people I’ve worked" accent="with say." align="center" />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>

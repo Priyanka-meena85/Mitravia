@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalLink, Mail, MapPin } from "@/components/Icons";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
+import { InstallAppButton } from "./PwaClient";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
 import { site, nav } from "@/lib/site";
 import { services } from "@/lib/services";
@@ -36,7 +37,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Company</h3>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Company</h2>
           <ul className="mt-5 space-y-3 text-sm text-fog">
             {[{ href: "/about-mitravya", label: "About Mitravya" }, { href: "/solutions", label: "Solutions" }, { href: "/integrations", label: "Integrations" }, { href: "/custom-web-development", label: "Custom web development" }, ...nav.filter((n) => n.href !== "/services"), { href: "/blogs", label: "All Blogs & Guides" }, { href: "/blog", label: "Build Stories" }, { href: "/articles", label: "Articles" }, { href: "/resources", label: "Resource Center" }, { href: "/faq", label: "FAQ's" }].map((n) => (
               <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>
@@ -46,7 +47,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-3">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Services</h3>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Services</h2>
           <ul className="mt-5 space-y-3 text-sm text-fog">
             {services.map((s) => (
               <li key={s.id}><Link className="hover:text-white" href={`/services#${s.id}`}>{s.title}</Link></li>
@@ -55,7 +56,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-3">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Get in touch</h3>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Get in touch</h2>
           <ul className="mt-5 space-y-3 text-sm text-fog">
             <li><a className="flex items-center gap-2 hover:text-white" href={site.emailHref}><Mail className="h-4 w-4 shrink-0" />{site.email}</a></li>
             <li><a className="flex items-center gap-2 hover:text-white" href={site.gmailHref} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4 shrink-0" />Compose in Gmail</a></li>
@@ -85,6 +86,7 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white">Terms of Use</Link>
             <CookieSettingsButton />
+            <InstallAppButton />
             <Link href="/llms.txt" className="hover:text-white">llms.txt</Link>
           </div>
           <p>Designed & engineered in {site.location.city}, India.</p>

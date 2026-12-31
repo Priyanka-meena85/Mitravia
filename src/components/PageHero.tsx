@@ -21,7 +21,7 @@ export default function PageHero({
       <div aria-hidden className="absolute left-1/2 top-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-violet/15 blur-[120px]" />
       <div className="container-x relative">
         <Breadcrumbs items={crumbs} />
-        <div className="rise mt-8 max-w-4xl">
+        <div className="mt-8 max-w-4xl">
           <span className="eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-cyan" />
             {eyebrow}

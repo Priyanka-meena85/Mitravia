@@ -11,7 +11,7 @@ import { api, btn, Modal, toast } from "./ui";
 import { emptyForm, JSON_TEMPLATE, jsonToForm, type FormState } from "./json-import";
 import { projects } from "@/lib/projects";
 
-const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL || "https://mitravia-mu.vercel.app").replace(/^https?:\/\//, "");
+const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.mitravya.com").replace(/^https?:\/\//, "");
 
 type Category = { id: string; slug: string; name: string };
 
@@ -45,6 +45,7 @@ export default function PostEditor({ id }: { id?: string }) {
   const [jsonOpen, setJsonOpen] = useState(false);
   const [jsonText, setJsonText] = useState("");
   const [jsonBusy, setJsonBusy] = useState(false);
+  const [flash, setFlash] = useState<null | "draft" | "published">(null);
   const [savedSlug, setSavedSlug] = useState<string | null>(null);
   const [savedStatus, setSavedStatus] = useState<string | null>(null);
 
@@ -94,6 +95,8 @@ export default function PostEditor({ id }: { id?: string }) {
       setSavedSlug(post.slug);
       setSavedStatus(post.status);
       setForm((x) => ({ ...x, slug: post.slug, status }));
+      setFlash(status);
+      window.setTimeout(() => setFlash(null), 2200);
       toast(status === "published" ? "Published — it's live on the website." : "Draft saved.");
       if (!id) router.replace(`/admin/posts/${post.id}`);
       return post;
@@ -303,11 +306,11 @@ export default function PostEditor({ id }: { id?: string }) {
             <div className="mt-5 grid gap-2">
               <button type="submit" className={btn.primary} disabled={!!saving}>
                 {saving === "published" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />}
-                {savedStatus === "published" ? "Update & publish" : "Publish now"}
+                {flash === "published" ? "Published ✓" : savedStatus === "published" ? "Update & publish" : "Publish now"}
               </button>
               <button type="button" onClick={() => save("draft")} className={btn.ghost} disabled={!!saving}>
                 {saving === "draft" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                {savedStatus === "published" ? "Unpublish (save as draft)" : "Save draft"}
+                {flash === "draft" ? "Saved ✓" : savedStatus === "published" ? "Unpublish (save as draft)" : "Save draft"}
               </button>
               {id && (
                 <button type="button" onClick={del} className={btn.danger + " mt-2"}>

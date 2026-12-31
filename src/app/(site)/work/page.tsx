@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
-import { groupedProjects, projects } from "@/lib/projects";
+import { clientProjects, demoProjects, groupedProjects, projects } from "@/lib/projects";
 import { ProjectIcon } from "@/components/MenuIcons";
 import { site } from "@/lib/site";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     absolute: "Mitravya Work – Live Web Apps, SaaS Platforms & Case Studies",
   },
   description:
-    "Explore live products and case studies engineered by Mitravya, grouped by category: AroClin clinic portal, KaamMitra marketplace, Padavo export milestones, ForgeFlow AEO engine, alumni and welfare platform, CRMs, RestoNexa, The Optical Hub, RentMitraa and more.",
+    "Client products and demo projects with case studies engineered by Mitravya, grouped by category: AroClin clinic portal, KaamMitra marketplace, Padavo export milestones, ForgeFlow AEO engine, alumni and welfare platform, CRMs, RestoNexa, The Optical Hub, RentMitraa and more.",
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",
@@ -40,10 +40,10 @@ export default function WorkPage() {
     <>
       <PageHero
         crumbs={[{ name: "Work", href: "/work" }]}
-        eyebrow={`${projects.length} live Mitravya projects`}
-        title="Work built by Mitravya — live, not"
-        accent="mock-ups."
-        text="Every Mitravya product below is deployed and running in production. Inspect the live demo, read the architecture case study, or customize one for your business."
+        eyebrow={`${clientProjects.length} client products · ${demoProjects.length} demo projects`}
+        title="Real client products, plus"
+        accent="working demos."
+        text="Client products are built for real businesses and run in production. Demo projects are working reference builds that show what Mitravya can adapt for your business."
       >
         <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "120ms" }}>
           <Link href="/book-demo" className="btn-primary">Book a live walkthrough <ArrowUpRight className="h-4 w-4" /></Link>
@@ -51,7 +51,26 @@ export default function WorkPage() {
           <Link href="/custom-web-development" className="btn-ghost">Build something custom</Link>
         </div>
       </PageHero>
-      <nav aria-label="Project categories" className="container-x mt-8 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+      <section id="client-products" className="container-x mt-10 scroll-mt-28">
+        <div className="rounded-[2rem] border border-gold/40 bg-gradient-to-br from-gold/10 via-transparent to-violet/10 p-5 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Client products · in production</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Built for real clients</h2>
+          <p className="mt-2 max-w-2xl text-sm text-fog">Delivered and running for real organisations, not demos.</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {clientProjects.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.08}>
+                <ProjectCard p={p} index={projects.indexOf(p)} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+        <div className="mt-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan">Demo projects</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Working demos you can try</h2>
+          <p className="mt-2 max-w-2xl text-sm text-fog">Reference builds by category. Each one can be adapted for your business.</p>
+        </div>
+      </section>
+      <nav aria-label="Project categories" className="container-x mt-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {groupedProjects.map((g) => (
           <a key={g.id} href={`#${g.id}`} className="btn-ghost shrink-0 !px-4 !py-2 !text-xs">
             {g.label} <span className="text-fog">{g.projects.length}</span>
@@ -86,7 +105,7 @@ export default function WorkPage() {
           url: `${site.url}/work`,
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: groupedProjects.flatMap((g) => g.projects).map((p, i) => ({
+            itemListElement: [...clientProjects, ...demoProjects].map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
               url: `${site.url}/work/${p.slug}`,

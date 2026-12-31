@@ -262,7 +262,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: "Do you have industrial experience?",
-        a: "Yes. Our founder builds features on live enterprise SaaS platforms (OxMaint AI, iFactory AI, FleetRabbit) and built a water-consumption anomaly-detection pipeline at GAIL (India) Ltd.",
+        a: "Yes. Our founder builds features on live enterprise SaaS platforms and built a water-consumption anomaly-detection pipeline at GAIL (India) Ltd.",
       },
       {
         q: "Can you connect to our existing systems?",

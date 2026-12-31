@@ -67,7 +67,7 @@ export default async function PostPage({ params }: Props) {
           <div aria-hidden className="absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-25 blur-[120px]" style={{ background: `linear-gradient(90deg, ${a}, ${b})` }} />
           <div className="container-x relative max-w-4xl">
             <Breadcrumbs items={[post.type === "article" ? { name: "Articles", href: "/articles" } : { name: "Blogs", href: "/blog" }, { name: post.title, href: `/blog/${post.slug}` }]} />
-            <div className="rise mt-8">
+            <div className="mt-8">
               <div className="flex flex-wrap items-center gap-3 text-xs text-fog">
                 <Link href={`/blog/category/${post.categorySlug}`} className="rounded-full border border-white/10 px-3 py-1 text-white/80 hover:border-white/30">{post.category}</Link>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>

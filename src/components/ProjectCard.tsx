@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ExternalLink } from "@/components/Icons";
 import TiltCard from "./TiltCard";
 import ProjectPreview from "./ProjectPreview";
+import ErrorBoundary from "./ErrorBoundary";
 import { ProjectArt } from "./ProjectArt";
 import type { Project } from "@/lib/projects";
 
@@ -10,19 +11,24 @@ export { ProjectArt };
 export default function ProjectCard({ p, index, large = false }: { p: Project; index: number; large?: boolean }) {
   return (
     <TiltCard className="rounded-[2rem]" intensity={7}>
-      <article className="ring-gradient group flex h-full flex-col overflow-hidden rounded-[2rem] card-surface">
+      <article className={`ring-gradient group flex h-full flex-col overflow-hidden rounded-[2rem] card-surface ${p.kind === "client" ? "ring-1 ring-gold/40 shadow-[0_0_0_1px_rgba(233,196,106,0.25),0_24px_60px_-30px_rgba(233,196,106,0.35)]" : ""}`}>
         <Link
           href={`/work/${p.slug}`}
           aria-label={`Open ${p.name} case study`}
           className={`relative block overflow-hidden ${large ? "h-72 sm:h-80" : "h-56"}`}
           style={{ transform: "translateZ(30px)" }}
         >
-          <ProjectPreview project={p} index={index} />
+          <ErrorBoundary label="The preview"><ProjectPreview project={p} index={index} /></ErrorBoundary>
         </Link>
 
         <div className="flex flex-1 flex-col p-7" style={{ transform: "translateZ(20px)" }}>
           <div className="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-fog">
             <span>{p.category}</span>
+            {p.kind === "client" ? (
+              <span className="rounded-full border border-gold/60 bg-gold/15 px-2.5 py-0.5 font-semibold text-gold">Client product</span>
+            ) : (
+              <span className="rounded-full border border-cyan/40 px-2 py-0.5 text-cyan">Demo</span>
+            )}
             {p.flagship && <span className="rounded-full border border-gold/40 px-2 py-0.5 text-gold">Flagship</span>}
           </div>
 

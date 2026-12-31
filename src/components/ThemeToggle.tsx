@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { Moon, Sun } from "@/components/Icons";
 
 type Theme = "dark" | "light";
@@ -18,7 +18,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     const next: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("mv-theme", next);
+      localStorage.setItem("mv-theme-v2", next);
     } catch {
       /* private mode — theme still applies for this visit */
     }

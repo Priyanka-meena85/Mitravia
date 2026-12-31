@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
 import ProjectPreview from "@/components/ProjectPreview";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { GithubIcon } from "@/components/Icons";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
@@ -73,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
         <Reveal>
           <TiltCard className="rounded-[2.5rem]" intensity={4}>
             <div className="ring-gradient relative h-[420px] overflow-hidden rounded-[2.5rem] sm:h-[560px]">
-              <ProjectPreview project={p} index={idx} interactive />
+              <ErrorBoundary label="The live preview"><ProjectPreview project={p} index={idx} interactive /></ErrorBoundary>
             </div>
           </TiltCard>
         </Reveal>
@@ -87,6 +88,15 @@ export default async function ProjectPage({ params }: Props) {
           </Reveal>
         ))}
       </section>
+
+      {p.clientQuote && (
+        <section className="container-x mt-12">
+          <figure className="rounded-[1.75rem] border border-gold/40 bg-gold/5 p-8">
+            <blockquote className="font-display text-2xl leading-snug text-white">“{p.clientQuote.text}”</blockquote>
+            <figcaption className="mt-4 text-sm text-fog">— {p.clientQuote.by}, {p.clientQuote.role}</figcaption>
+          </figure>
+        </section>
+      )}
 
       <section className="container-x mt-24 grid gap-14 lg:grid-cols-12">
         <div className="space-y-14 lg:col-span-8">

@@ -6,7 +6,8 @@
     "dev": "next dev -p 4317",
     "build": "next build",
     "start": "next start -p 4317",
-    "test": "node --test"
+    "test": "node --test",
+    "loadtest": "node scripts/loadtest.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

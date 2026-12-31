@@ -17,11 +17,11 @@ export default function Logo({ className = "", size = "sm", showTagline = false 
   const s = sizes[size];
   return (
     <span className={`inline-flex items-center gap-2 select-none ${className}`}>
-      <img src="/brand/mark.png" alt="" width={739} height={365} decoding="async" className={`${s.mark} w-auto shrink-0 object-contain`} />
+      <img src="/brand/mark.webp" alt="" width={739} height={365} decoding="async" className={`${s.mark} w-auto shrink-0 object-contain`} />
       <span className="flex flex-col leading-none">
         <span role="img" aria-label="Mitravya" className="block">
-          <img src="/brand/wordmark.png" alt="" width={1026} height={181} decoding="async" className={`logo-word-dark ${s.word} w-auto object-contain`} />
-          <img src="/brand/wordmark-ink.png" alt="" width={1026} height={181} decoding="async" className={`logo-word-light ${s.word} w-auto object-contain`} />
+          <img src="/brand/wordmark.webp" alt="" width={1026} height={181} decoding="async" className={`logo-word-dark ${s.word} w-auto object-contain`} />
+          <img src="/brand/wordmark-ink.webp" alt="" width={1026} height={181} decoding="async" className={`logo-word-light ${s.word} w-auto object-contain`} />
         </span>
         {showTagline && (
           <span className="mt-1.5 flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.26em] text-fog">

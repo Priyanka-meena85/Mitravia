@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, GraduationCap, MapPin } from "@/components/Icons";
+import { ArrowUpRight, MapPin } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -60,7 +60,7 @@ export default function AboutPage() {
                 I&apos;m a full-stack software engineer focused on building scalable, production-grade <strong className="text-white">Next.js and Node.js</strong> systems. I own features end-to-end — from performant REST APIs, MongoDB schemas and JWT/OAuth authentication to responsive, accessible SSR/ISR frontends built for sub-2.5s loads.
               </p>
               <p>
-                At <strong className="text-white">JRS Innovation</strong> I ship features across three live enterprise SaaS platforms — OxMaint AI, iFactory AI and FleetRabbit — and built the content automation pipeline that publishes 50+ pages a day. Before that, I researched applied cryptography at <strong className="text-white">DRDO</strong> and built anomaly-detection systems at <strong className="text-white">GAIL</strong>.
+                At <strong className="text-white">JRS Innovation</strong> I ship features across three live enterprise SaaS platforms — and built the content automation pipeline that publishes 50+ pages a day. Before that, I researched applied cryptography at <strong className="text-white">DRDO</strong> and built anomaly-detection systems at <strong className="text-white">GAIL</strong>.
               </p>
               <p>
                 I started Mitravya to bring that same production standard to startups and growing businesses: products that are fast, secure, beautiful and found on Google.
@@ -128,13 +128,7 @@ export default function AboutPage() {
           </div>
         </div>
         <div>
-          <SectionHeading eyebrow="Education" title="Grounded in" accent="fundamentals." />
-          <Reveal className="ring-gradient mt-10 rounded-[1.75rem] bg-ink-2 p-8">
-            <GraduationCap className="h-8 w-8 text-violet" />
-            <h3 className="mt-5 text-xl font-semibold text-white">B.Tech, Computer Science & Engineering</h3>
-            <p className="mt-1 text-fog">Government Engineering College, Ajmer (BTU) · 2022 – 2026</p>
-            <p className="mt-4 text-sm leading-relaxed text-fog">Data Structures, Algorithms & Complexity Analysis · DBMS Indexing · Operating Systems · Computer Networks · Cryptography</p>
-          </Reveal>
+          <SectionHeading eyebrow="Kind words" title="What colleagues" accent="say." />
           <div className="mt-5 space-y-5">
             {testimonials.slice(0, 1).map((t) => (
               <Reveal key={t.name} className="rounded-[1.75rem] border border-white/[0.07] p-8">

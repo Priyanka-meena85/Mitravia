@@ -66,7 +66,6 @@ const graph = {
       url: `${site.url}/about`,
       worksFor: { "@id": orgId },
       sameAs: [site.founder.linkedin, site.founder.github, site.founder.portfolio],
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Government Engineering College, Ajmer" },
       knowsAbout: ["Next.js", "React", "Node.js", "TypeScript", "MongoDB", "Technical SEO", "Web Security", "Answer Engine Optimization"],
       address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.country },
     },
@@ -117,8 +116,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <CursorGlow />
+      <a href="#main" className="skip-link">Skip to main content</a>
       <Header latest={latest} />
-      <main id="main" className="relative z-10">{children}</main>
+      <main id="main" tabIndex={-1} className="relative z-10 outline-none">{children}</main>
       <CookieBanner />
       <MobileActionBar />
       <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0"><Footer /></div>

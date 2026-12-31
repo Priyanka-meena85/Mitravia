@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, BookOpen, Briefcase, ChevronDown, HelpCircle, Library, LifeBuoy, Menu, PenLine, Sparkles, X } from "@/components/Icons";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
@@ -12,7 +12,7 @@ import { learnNav, nav } from "@/lib/site";
 import { solutions } from "@/lib/solutions";
 import { integrationGroups } from "@/lib/integrations";
 import { services } from "@/lib/services";
-import { groupedProjects } from "@/lib/projects";
+import { clientProjects, groupedProjects } from "@/lib/projects";
 
 /** Menu order: flagships first, then everything else in category-priority order. */
 const orderedProjects = groupedProjects.flatMap((g) => g.projects);
@@ -256,7 +256,26 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
             <motion.div key="projects" id="menu-projects" {...panelMotion} className="absolute inset-x-0 top-full hidden pt-3 lg:block">
               <div className={`${panelCls} grid max-h-[calc(100vh-6rem)] grid-cols-12 gap-3 overflow-y-auto overscroll-contain`}>
                 <div className="col-span-9 p-2">
-                  <p className={eyebrow}>Flagship products</p>
+                  <p className={eyebrow}>Client products · in production</p>
+                  <ul className="grid grid-cols-3 gap-2 px-1">
+                    {clientProjects.map((p) => (
+                      <li key={p.slug}>
+                        <Link href={`/work/${p.slug}`} className="group flex items-center gap-3 rounded-2xl border border-gold/50 bg-gradient-to-br from-gold/15 via-transparent to-violet/10 p-2.5 transition hover:border-gold">
+                          <span className="relative block h-12 w-20 shrink-0 overflow-hidden rounded-lg border border-white/10">
+                            {p.screenshot && (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={p.screenshot} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+                            )}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-semibold text-white">{p.name}</span>
+                            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Client product</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={`${eyebrow} mt-2`}>Flagship demos</p>
                   <ul className="grid grid-cols-4 gap-2 px-1">
                     {flagshipProjects.map((p) => (
                       <li key={p.slug}>
@@ -280,7 +299,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                       </li>
                     ))}
                   </ul>
-                  <p className={`${eyebrow} mt-2`}>More live projects</p>
+                  <p className={`${eyebrow} mt-2`}>More demo projects</p>
                   <ul className="grid grid-cols-3 xl:grid-cols-4">
                     {otherProjects.map((p) => (
                       <li key={p.slug}>
@@ -297,8 +316,8 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                 </div>
                 <div className="col-span-3 flex flex-col gap-3 p-1">
                   <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
-                    <p className="text-sm font-semibold text-white">Every project is live</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-fog">Open the demo, read the case study, or have one adapted for your business.</p>
+                    <p className="text-sm font-semibold text-white">Real clients, live demos</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-fog">Client products run in production. Demos show what we can build for you.</p>
                     <Link href="/work" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cyan hover:text-white">
                       All projects <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
@@ -421,6 +440,18 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
               <AnimatePresence initial={false}>
                 {mobileGroup === "projects" && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pl-3">
+                    <div className="py-1">
+                      <Link href="/work#client-products" className="flex items-center gap-3 rounded-2xl px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold hover:bg-white/5">
+                        <Sparkles className="h-4 w-4" /> Client products
+                      </Link>
+                      <ul className="pl-11">
+                        {clientProjects.map((p) => (
+                          <li key={p.slug}>
+                            <Link href={`/work/${p.slug}`} className="block rounded-xl px-3 py-2 text-base font-medium text-white hover:bg-white/5">{p.name}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                     {groupedProjects.map((g) => (
                       <div key={g.id} className="py-1">
                         <Link href={`/work#${g.id}`} className="flex items-center gap-3 rounded-2xl px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-violet hover:bg-white/5">
