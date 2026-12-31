@@ -278,7 +278,7 @@ export const solutions: Solution[] = [
     icon: "search",
     metaTitle: "Programmatic SEO & Content Automation",
     metaDescription:
-      "Programmatic SEO and content automation: JSON-to-page pipelines, JSON-LD schema, XML sitemaps and QA gates that publish 50+ verified pages a day. Proven with a 40% lift in organic visibility.",
+      "Programmatic SEO and content automation: automated page publishing, rich search results, sitemaps and quality checks that publish 50+ verified pages a day.",
     headline: "Publish at scale, rank with",
     accent: "confidence.",
     intro:
@@ -290,7 +290,7 @@ export const solutions: Solution[] = [
     ],
     builds: [
       "JSON-to-static page pipelines",
-      "Schema.org JSON-LD generation",
+      "Product and FAQ details Google can show",
       "Atomic XML sitemap updates",
       "Pre-deploy link and quality gates",
       "Search Console and Ahrefs dashboards",
@@ -308,7 +308,7 @@ export const solutions: Solution[] = [
         a: "We connect Google Search Console and Ahrefs data into a dashboard so you can see impressions, indexed pages and rankings per page group.",
       },
     ],
-    keywords: ["programmatic SEO", "content automation pipeline", "technical SEO services", "JSON-LD schema generation"],
+    keywords: ["programmatic SEO", "content automation pipeline", "technical SEO services", "structured data generation"],
   },
   {
     slug: "startups-saas",
@@ -321,7 +321,7 @@ export const solutions: Solution[] = [
     headline: "Launch your MVP before your",
     accent: "idea goes stale.",
     intro:
-      "You get a senior engineer who has shipped three live SaaS products — not a hand-off chain. We scope ruthlessly, build the core flow first and make sure it can scale when users arrive.",
+      "You work directly with a founder who has built features for three enterprise SaaS platforms — not a hand-off chain. We scope ruthlessly, build the core flow first and make sure it can scale when users arrive.",
     problems: [
       "Too many features, not enough runway.",
       "Agencies disappear after launch.",

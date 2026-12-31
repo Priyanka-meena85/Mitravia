@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 const faqs = [
   {
     q: "What if my idea doesn't match any of your existing projects?",
-    a: "That's exactly what custom development is for. Our live products started as someone's unique problem. We scope your idea from scratch, design it around your workflow and build it with the same Next.js and Node.js stack.",
+    a: "That's exactly what custom development is for. Our client products started as someone's unique problem. We scope your idea from scratch, design it around your workflow and build it with the same Next.js and Node.js stack.",
   },
   {
     q: "Do I have to pick a template or a fixed package?",
@@ -124,7 +124,7 @@ export default function CustomPage() {
       </section>
 
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Built from scratch" title="Every one started as a" accent="blank page." text="These live products began as unique problems, just like yours." />
+        <SectionHeading eyebrow="Built from scratch" title="Every one started as a" accent="blank page." text="Working demos and client products, each designed around one specific problem." />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {examples.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.08}><ProjectCard p={p} index={i} /></Reveal>

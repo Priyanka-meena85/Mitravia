@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Book a Free Demo — 30-Minute Discovery Call",
   description:
-    "Book a free 30-minute demo with Mitravya. See live products, discuss your web app, SaaS or SEO goals, and get a scoped proposal within 48 hours.",
+    "Book a free 30-minute demo with Mitravya. See working demos and client products, discuss your web app, SaaS or SEO goals, and get a scoped proposal within 48 hours.",
   path: "/book-demo",
 });
 
@@ -27,7 +27,7 @@ export default function BookDemoPage() {
         eyebrow="Free · 30 minutes · No obligation"
         title="Book your"
         accent="demo."
-        text="See live products like AroClin, KaamMitra and ForgeFlow, talk through your idea, and leave with a clear plan."
+        text="See working demos like AroClin, KaamMitra and ForgeFlow, talk through your idea, and leave with a clear plan."
       />
       <section className="container-x mt-6 grid gap-10 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-4">

@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function CTA({
   title = "Have a project in mind?",
-  text = "Book a free 30-minute demo. We'll walk through live products, understand your goals and send a scoped proposal within 48 hours.",
+  text = "Book a free 30-minute demo. We'll walk through working demos and client products, understand your goals and send a scoped proposal within 48 hours.",
 }: { title?: string; text?: string }) {
   return (
     <section className="container-x mt-32">

@@ -6,7 +6,8 @@ import { ArrowUpRight, CheckCircle2, ExternalLink, Loader2, Mail, RotateCw, Shie
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
-type Mode = "demo" | "contact";
+/** "quick" is the short home page form: name, email and message only. It is sent as a normal enquiry. */
+type Mode = "demo" | "contact" | "quick";
 type Status = "idle" | "sending" | "sent" | "error" | "draft";
 type CaptchaState = "loading" | "ready" | "error";
 type Challenge = { question: string; token: string };
@@ -57,6 +58,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
   const [captchaError, setCaptchaError] = useState("");
   const [captchaAnswer, setCaptchaAnswer] = useState("");
   const latestRequest = useRef(0);
+  const rootRef = useRef<HTMLDivElement>(null);
   const today = new Date().toISOString().slice(0, 10);
 
   const loadCaptcha = useCallback(async () => {
@@ -92,8 +94,22 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
   }, []);
 
   useEffect(() => {
-    loadCaptcha();
-  }, [loadCaptcha]);
+    if (mode !== "quick" || !rootRef.current) {
+      loadCaptcha();
+      return;
+    }
+    // On the home page the form is far down, so ask for a question only when a visitor gets close to it.
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        obs.disconnect();
+        loadCaptcha();
+      },
+      { rootMargin: "800px" }
+    );
+    obs.observe(rootRef.current);
+    return () => obs.disconnect();
+  }, [loadCaptcha, mode]);
 
   function checkField(form: HTMLFormElement, field: keyof Errors) {
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
@@ -129,7 +145,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
-          type: mode,
+          type: mode === "demo" ? "demo" : "contact",
           captchaToken: captcha.token,
           captchaAnswer: captchaAnswer.trim(),
         }),
@@ -170,7 +186,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
   }
 
   return (
-    <div className="ring-gradient relative overflow-hidden rounded-[2rem] bg-ink-2 p-6 sm:p-10">
+    <div ref={rootRef} className="ring-gradient relative overflow-hidden rounded-[2rem] bg-ink-2 p-6 sm:p-10">
       <div aria-hidden className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-violet/20 blur-[90px]" />
       <AnimatePresence mode="wait">
         {status === "sent" ? (
@@ -207,6 +223,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               <input className="field" id="email" aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? "email-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "email")} name="email" type="email" required maxLength={150} autoComplete="email" placeholder="you@company.com" />
               <FieldError id="email" msg={errors.email} />
             </div>
+            {mode !== "quick" && (<>
             <div>
               <label className="label" htmlFor="company">Company</label>
               <input className="field" id="company" name="company" maxLength={120} autoComplete="organization" placeholder="Company or project" />
@@ -231,6 +248,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
                 {budgets.map((b) => <option key={b} className="bg-ink">{b}</option>)}
               </select>
             </div>
+            </>)}
             {mode === "demo" && (
               <>
                 <div>
@@ -254,9 +272,9 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
                 className="field min-h-[130px] resize-y"
                 id="message" aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? "message-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "message")}
                 name="message"
-                minLength={mode === "contact" ? 10 : undefined}
+                minLength={mode === "demo" ? undefined : 10}
                 maxLength={3000}
-                required={mode === "contact"}
+                required={mode !== "demo"}
                 placeholder="Goals, timeline, links to your current site..."
               />
               <FieldError id="message" msg={errors.message} />
@@ -321,7 +339,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             <div className="flex flex-col items-start gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-fog">We reply within one business day. Protected against automated spam.</p>
-              <button type="submit" disabled={status === "sending" || captchaState !== "ready"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+              <button type="submit" disabled={status === "sending" || captchaState !== "ready"} className="btn-primary w-full shrink-0 whitespace-nowrap disabled:opacity-60 sm:w-auto">
                 {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {status === "sending" ? "Sending…" : mode === "demo" ? "Request my demo" : "Send message"}
                 {status !== "sending" && <ArrowUpRight className="h-4 w-4" />}

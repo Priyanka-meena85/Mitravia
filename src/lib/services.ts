@@ -22,7 +22,7 @@ export const services: Service[] = [
     title: "Full-Stack Web Apps & SaaS",
     short: "Production-grade Next.js and Node.js platforms, built end-to-end.",
     description:
-      "From the database schema to the last pixel: multi-role portals, dashboards and SaaS MVPs built with Next.js, React, Node.js and MongoDB/PostgreSQL — the same stack behind the enterprise SaaS platforms at JRS Innovation.",
+      "From the database schema to the last pixel: multi-role portals, dashboards and SaaS MVPs built with Next.js, React, Node.js and MongoDB/PostgreSQL — the same tools our founder uses on enterprise SaaS platforms at JRS Innovation.",
     deliverables: ["Product architecture", "Next.js SSR/ISR frontend", "REST APIs", "Admin dashboards", "Vercel deployment"],
     icon: "layers",
   },
@@ -31,8 +31,8 @@ export const services: Service[] = [
     title: "Technical SEO & Programmatic Content",
     short: "Websites engineered to be found — on Google and in AI answers.",
     description:
-      "Semantic HTML, JSON-LD structured data, XML sitemaps, canonical URLs and automated content pipelines that publish verified landing pages at scale.",
-    deliverables: ["SEO audit", "JSON-LD schema", "Programmatic landing pages", "Sitemaps & indexing", "Search Console setup"],
+      "We make your pages easy for Google and AI assistants to read, find and recommend, and set up automated publishing when you need many landing pages.",
+    deliverables: ["SEO audit", "Rich search results setup", "Programmatic landing pages", "Sitemaps & indexing", "Search Console setup"],
     icon: "search",
   },
   {
@@ -50,7 +50,7 @@ export const services: Service[] = [
     short: "Reliable APIs, auth and workflows your business can trust.",
     description:
       "RESTful APIs, JWT/OAuth/OTP authentication, role-based access, state-machine workflows, payments and WhatsApp integrations — designed for correctness under real-world load.",
-    deliverables: ["API design", "Auth & RBAC", "Workflow engines", "Third-party integrations", "Documentation"],
+    deliverables: ["API design", "Sign-in & staff permissions", "Workflow engines", "Third-party integrations", "Documentation"],
     icon: "server",
   },
   {
@@ -67,7 +67,7 @@ export const services: Service[] = [
     title: "Security Hardening",
     short: "Defence-grade thinking applied to your product.",
     description:
-      "Informed by cryptography R&D at DRDO: RBAC reviews, IDOR/SQLi/CSRF hardening, audit logging and secure session design for apps that handle sensitive data.",
+      "Informed by cryptography R&D at DRDO: we check that people only see their own data, close the gaps attackers use, and keep a record of who changed what.",
     deliverables: ["Security review", "Access-control fixes", "Audit logging", "Session hardening", "Remediation report"],
     icon: "shield",
   },

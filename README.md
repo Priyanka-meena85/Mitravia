@@ -45,6 +45,7 @@ Every variable is documented in [`.env.example`](.env.example). Summary:
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_SECRET` | Required for `/admin` | Admin sign-in; `ADMIN_SECRET` (32+ chars) signs the session cookie. |
 | `MONGODB_URI`, `MONGODB_DB` | Required on Vercel | Storage and shared rate-limit state. Locally optional (falls back to `./data`). |
 | `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_WHATSAPP` | Recommended | Numbers for the mobile bar's **Call Now** (`tel:`) and **WhatsApp** (`wa.me`, pre-filled "Hi, I want to enquire") buttons, e.g. `+919876543210`. Baked in at build time; until set, the bar shows Email / Book demo. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Public contact address (default: the founder's Gmail). Set it to a `mitravya.com` mailbox once that mailbox can receive mail. |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Recommended | Emails form submissions. Without them the form offers a manual email draft and never reports success. |
 | `TRUSTED_IP_HEADER`, `TRUSTED_PROXY_HOPS` | Advanced | Which proxy header carries the visitor IP. Not needed on Vercel. |
 | `ALLOW_LOCAL_SECURITY_STATE` | Advanced | `1` allows in-memory limits on a single-process host with no MongoDB. |

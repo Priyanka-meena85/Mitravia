@@ -92,18 +92,18 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "A service marketplace connecting verified blue-collar professionals with local customers, with OTP-verified jobs and tamper-proof booking states.",
-    outcome: "3-role RBAC marketplace with a server-enforced job lifecycle and dual-party OTP verification.",
+    outcome: "A marketplace with separate access for three roles, where both sides confirm each job with a one-time code.",
     challenge:
       "Local service marketplaces suffer from fake completions and booking tampering — a customer or worker flipping a job status from the client side.",
     solution:
       "Customer, Worker and Admin portals on a JWT/OTP-secured API. Every job moves through a finite state machine (Requested → Assigned → Verified) with real-time notifications.",
     decision:
-      "Job transitions are enforced server-side with strict resource-ownership checks instead of trusting client status flags — preventing IDOR booking tampering. Start and completion each need an OTP from both parties before settlement.",
+      "Job transitions are enforced server-side with strict resource-ownership checks instead of trusting client status flags — so nobody can change another person's booking. Start and completion each need an OTP from both parties before settlement.",
     features: [
       "Customer, Worker & Admin portals",
       "JWT + OTP authentication",
       "Finite state-machine job lifecycle",
-      "IDOR protection & audit log",
+      "Booking tamper protection & audit log",
       "Real-time notifications",
       "Verified worker profiles",
     ],
@@ -130,16 +130,16 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "An Answer Engine Optimization platform that turns dense machinery specs into AI-indexable structured content.",
-    outcome: "8 automated QA gates and native JSON-LD emission across 7 heavy-industry taxonomies.",
+    outcome: "8 automated quality checks and search-ready product details across 7 heavy-industry categories.",
     challenge:
       "Industrial catalogs are buried in PDFs and spec sheets, so neither Google nor AI answer engines can understand or cite them.",
     solution:
-      "A Next.js engine that normalizes specs into structured pages with Product and FAQ JSON-LD, semantic HTML and an AEO console for editors.",
+      "A Next.js engine that normalizes specs into structured pages with product and FAQ details search engines can read, clean page structure and an AEO console for editors.",
     decision:
       "Schema generation is gated behind 8 deterministic, closed-loop QA assertions, so invalid or incomplete structured data never reaches production.",
     features: [
       "7 heavy-industry taxonomies",
-      "Product & FAQ JSON-LD emission",
+      "Product & FAQ details for search results",
       "8-gate closed-loop QA",
       "AEO editorial console",
       "Zero-CLS semantic layouts",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
       { value: "7", label: "Industry taxonomies" },
       { value: "85+", label: "Lighthouse budget" },
     ],
-    stack: ["Next.js", "TypeScript", "JSON-LD", "AEO / SEO", "Closed-loop QA", "Vercel"],
+    stack: ["Next.js", "TypeScript", "Structured data", "AEO / SEO", "Closed-loop QA", "Vercel"],
     live: "https://forgeflow-three-khaki.vercel.app/",
     embeddable: false,
     screenshot: "/projects/forgeflow.webp",
@@ -172,12 +172,12 @@ export const projects: Project[] = [
     challenge:
       "Publishing hundreds of SEO landing pages by hand is slow, inconsistent and error-prone — broken links and missing schema hurt rankings.",
     solution:
-      "Node workers synthesize JSON datasets into static pages, inject Schema.org JSON-LD, atomically update XML sitemaps and validate every link before deploy.",
+      "Node workers synthesize JSON datasets into static pages, add search-ready page details, atomically update XML sitemaps and validate every link before deploy.",
     decision:
       "Build-time JSON-to-static synthesis with zero runtime query overhead — pages are as fast as plain HTML and can't fail at request time.",
     features: [
       "JSON-to-static page synthesis",
-      "Schema.org JSON-LD injection",
+      "Search-ready page details",
       "Atomic XML sitemap updates",
       "Pre-deploy link validation",
       "Automated QA scripts",
@@ -188,7 +188,7 @@ export const projects: Project[] = [
       { value: "+40%", label: "Organic growth" },
       { value: "0", label: "Runtime queries" },
     ],
-    stack: ["Node.js", "JSON-LD", "XML Sitemaps", "QA Scripts", "SEO"],
+    stack: ["Node.js", "Structured data", "XML Sitemaps", "QA Scripts", "SEO"],
     preview: "workflow",
     github: "https://github.com/Priyanka-meena85/auto-fill-json-data",
     hue: ["#e9c46a", "#8b5cf6"],
@@ -412,7 +412,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: "506", label: "Member profiles" },
-      { value: "11", label: "Admin roles (RBAC)" },
+      { value: "11", label: "Admin access roles" },
       { value: "2", label: "Languages (EN / \u0939\u093f\u0902\u0926\u0940)" },
     ],
     stack: ["Role-based access", "QR verification", "Vercel"],

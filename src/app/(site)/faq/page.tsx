@@ -18,7 +18,7 @@ const more = [
   { q: "How much does a project cost?", a: "It depends on scope. A marketing website starts well under ₹1 lakh, while multi-role web apps and SaaS MVPs are priced per milestone. After the free demo call you get a fixed, itemised proposal — no surprises." },
   { q: "Do I own the code?", a: "Yes. You get full ownership of the source code, repository and deployment accounts once the project is paid for." },
   { q: "Can I update my website content myself?", a: "Yes. We can include an admin panel — like the one powering this blog — so you can publish posts, edit pages and upload images without touching code." },
-  { q: "Do you offer support after launch?", a: "Yes. Every project includes a post-launch support window, and we offer monthly plans for updates, monitoring, SEO content and new features." },
+  { q: "Do you offer support after launch?", a: "Yes. Every project includes a post-launch support window, and we offer monthly plans for updates, monitoring, SEO content and new features. The support length and any monthly cost are written into your proposal before you start." },
 ];
 
 export default function FaqPage() {

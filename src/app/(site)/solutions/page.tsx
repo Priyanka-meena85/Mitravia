@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Solutions by Industry — Clinics, Marketplaces, Restaurants & More",
   description:
-    "Web software for clinics, service marketplaces, restaurants, retail, real estate, industry and startups — each backed by a live project. Don't see your industry? We build custom web products too.",
+    "Web software for clinics, service marketplaces, restaurants, retail, real estate, industry and startups — each backed by a working demo or client product. Don't see your industry? We build custom web products too.",
   path: "/solutions",
 });
 
@@ -27,9 +27,9 @@ export default function SolutionsPage() {
       <PageHero
         crumbs={[{ name: "Solutions", href: "/solutions" }]}
         eyebrow="Solutions by industry"
-        title="Proven in production,"
+        title="Working demos and client products,"
         accent="made for you."
-        text="Pick the industry closest to yours and see a live product that already solves it. Then we tailor it — or build something entirely new."
+        text="Pick the industry closest to yours and see a working demo or client product that already solves it. Then we tailor it — or build something entirely new."
       />
 
       <section className="container-x mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -44,7 +44,7 @@ export default function SolutionsPage() {
                   </span>
                   <h2 className="mt-6 text-xl font-semibold text-white">{s.name}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-fog">{s.short}</p>
-                  {p && <p className="mt-4 text-xs text-gold">Proof: {p.name}</p>}
+                  {p && <p className="mt-4 text-xs text-gold">{p.kind === "client" ? "Client product" : "Demo"}: {p.name}</p>}
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm text-white/80">
                     Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -81,7 +81,7 @@ export default function SolutionsPage() {
       </section>
 
       <section className="container-x mt-32">
-        <SectionHeading eyebrow="Works with your stack" title="Plugs into the tools you" accent="already use." text="From WhatsApp and payments to Search Console and your CRM — these are the integrations behind our live products." />
+        <SectionHeading eyebrow="Works with your stack" title="Plugs into the tools you" accent="already use." text="From WhatsApp and payments to Search Console and your CRM — these are the integrations behind our demos and client products." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {integrationGroups.map((g, i) => (
             <Reveal key={g.id} delay={(i % 3) * 0.05}>

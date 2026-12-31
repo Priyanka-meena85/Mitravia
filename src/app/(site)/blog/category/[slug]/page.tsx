@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Blogs", href: "/blog" }, { name: cat.name, href: `/blog/category/${cat.slug}` }]}
+        crumbs={[{ name: "Blog", href: "/blog" }, { name: cat.name, href: `/blog/category/${cat.slug}` }]}
         eyebrow={`Topic · ${posts.length} post${posts.length === 1 ? "" : "s"}`}
         title={cat.name}
         text={cat.description}

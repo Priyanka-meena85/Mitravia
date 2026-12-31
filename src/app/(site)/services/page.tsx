@@ -7,6 +7,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import SectionHeading from "@/components/SectionHeading";
 import Faq from "@/components/Faq";
 import CTA from "@/components/CTA";
+import Pricing, { AfterLaunch } from "@/components/Pricing";
 import JsonLd from "@/components/JsonLd";
 import { services, process } from "@/lib/services";
 import { faqs, site, skills } from "@/lib/site";
@@ -44,12 +45,12 @@ export default function ServicesPage() {
         eyebrow="Mitravya Services"
         title="Engineering by Mitravya that moves"
         accent="the needle."
-        text="From a custom web build to a proven SaaS platform tailored around your workflow. Pick a focused capability or partner with Mitravya end-to-end."
+        text="From a custom web build to a working SaaS foundation tailored around your workflow. Pick a focused capability or partner with Mitravya end-to-end."
       >
         <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "120ms" }}>
           <Link href="/book-demo" className="btn-primary">Discuss your scope <ArrowUpRight className="h-4 w-4" /></Link>
-          <Link href="/work" className="btn-ghost">See live work</Link>
-          <Link href="/about-mitravya" className="btn-ghost">About Mitravya</Link>
+          <Link href="/work" className="btn-ghost">See our work</Link>
+          <Link href="/about" className="btn-ghost">About Mitravya</Link>
         </div>
       </PageHero>
 
@@ -126,22 +127,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="container-x mt-36">
-        <SectionHeading eyebrow="Pricing" title="Clear pricing," accent="no surprises." />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {[
-            { h: "Marketing websites", t: "Start well under ₹1 lakh, depending on pages and features." },
-            { h: "Web apps & SaaS MVPs", t: "Priced per milestone, so you pay as each part is delivered." },
-            { h: "Fixed proposal", t: "After a free demo call you get an itemised, fixed-price proposal." },
-          ].map((c, i) => (
-            <Reveal key={c.h} delay={i * 0.08} className="rounded-[1.75rem] border border-white/[0.07] p-7">
-              <h3 className="text-lg font-semibold text-white">{c.h}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-fog">{c.t}</p>
-            </Reveal>
-          ))}
-        </div>
-        <Link href="/book-demo" className="btn-primary mt-8 inline-flex">Get a fixed quote <ArrowUpRight className="h-4 w-4" /></Link>
-      </section>
+      <Pricing />
+      <AfterLaunch />
 
       <section className="container-x mt-36 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">

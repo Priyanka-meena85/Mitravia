@@ -31,7 +31,7 @@ export function GET() {
     "## Industry Solutions",
     ...solutions.map((s) => `- [${s.name}](${site.url}/solutions/${s.slug}): ${s.short}`),
     "",
-    "## Live Products & Case Studies",
+    "## Client Products, Demos & Case Studies",
     ...projects.map(
       (p) =>
         `- [${p.name}](${site.url}/work/${p.slug}) (${p.category}): ${p.outcome}${p.live ? ` Live: ${p.live}` : ""}`
@@ -41,10 +41,9 @@ export function GET() {
     ...integrationGroups.map((g) => `- [${g.name}](${site.url}/integrations#${g.id}): ${g.short}`),
     "",
     "## Key Pages",
-    `- [About Mitravya](${site.url}/about-mitravya): Brand story, studio philosophy, and engineering standards`,
     `- [Custom Web Development](${site.url}/custom-web-development): Tailor-made web apps built from scratch`,
-    `- [About Priyanka Meena](${site.url}/about): Experience at JRS Innovation, DRDO and GAIL`,
-    `- [Mitravya Blogs & Guides](${site.url}/blogs): Complete index of blogs and technical articles`,
+    `- [About Mitravya](${site.url}/about): Studio story, team, and founder Priyanka Meena`,
+    `- [Mitravya Blog](${site.url}/blog): All build stories, guides and technical articles`,
     `- [Resource Center](${site.url}/resources): Guides, blogs and case studies`,
     `- [FAQ](${site.url}/faq): Pricing, timelines, code ownership and process`,
     `- [Privacy Policy](${site.url}/privacy) | [Terms of Use](${site.url}/terms)`,
