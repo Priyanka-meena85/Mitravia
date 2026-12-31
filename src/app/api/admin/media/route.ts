@@ -35,6 +35,10 @@ export async function POST(req: Request) {
     const data = Buffer.from(await file.arrayBuffer());
     const mime = sniff(data);
     if (!mime) throw new StoreError("Only JPG, PNG, GIF, WebP or AVIF images are allowed.");
+    // Reject polyglot files: a valid image header with script/HTML/PHP appended or embedded.
+    if (/<\s*script|<\?php|<\s*html|javascript:|onerror\s*=/i.test(data.toString("latin1"))) {
+      throw new StoreError("This file contains embedded code and was rejected.");
+    }
     const filename = file.name.replace(/[^\w.\- ]/g, "").slice(0, 120) || "image";
     const m = await (await getStore()).saveMedia({ filename, mime, size: data.length }, data);
     return noStoreJson({ ...m, url: `/api/media/${m.id}` }, 201);

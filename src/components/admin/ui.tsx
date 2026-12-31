@@ -21,20 +21,42 @@ export async function api<T = unknown>(url: string, init: RequestInit & { json?:
   return data as T;
 }
 
-type Toast = { id: number; msg: string; kind: "ok" | "error" };
+type ToastAction = { label: string; onClick: () => void };
+type Toast = { id: number; msg: string; kind: "ok" | "error"; action?: ToastAction; ms: number };
 
-export function toast(msg: string, kind: Toast["kind"] = "ok") {
-  window.dispatchEvent(new CustomEvent("mv-toast", { detail: { msg, kind } }));
+export function toast(msg: string, kind: Toast["kind"] = "ok", action?: ToastAction, ms?: number) {
+  window.dispatchEvent(new CustomEvent("mv-toast", { detail: { msg, kind, action, ms } }));
+}
+
+/**
+ * Delayed delete with undo. `hide` removes the item from the screen at once; the real delete (`commit`) only runs
+ * after `delayMs` unless Undo is pressed, in which case `restore` puts it back and nothing is deleted.
+ * If the tab is closed inside the window the item is simply not deleted (safe failure).
+ */
+export function deleteWithUndo(o: { message: string; hide: () => void; restore: () => void; commit: () => Promise<void>; delayMs?: number }) {
+  const delay = o.delayMs ?? 8000;
+  let undone = false;
+  o.hide();
+  const timer = setTimeout(async () => {
+    if (undone) return;
+    try {
+      await o.commit();
+    } catch (e) {
+      o.restore();
+      toast(`Couldn't delete: ${(e as Error).message}`, "error");
+    }
+  }, delay);
+  toast(o.message, "ok", { label: "Undo", onClick: () => { undone = true; clearTimeout(timer); o.restore(); toast("Restored."); } }, delay);
 }
 
 export function Toaster() {
   const [items, setItems] = useState<Toast[]>([]);
   useEffect(() => {
     const on = (e: Event) => {
-      const { msg, kind } = (e as CustomEvent).detail;
+      const { msg, kind, action, ms } = (e as CustomEvent).detail;
       const id = Date.now() + Math.random();
-      setItems((t) => [...t, { id, msg, kind }]);
-      setTimeout(() => setItems((t) => t.filter((x) => x.id !== id)), kind === "error" ? 6000 : 3500);
+      setItems((t) => [...t, { id, msg, kind, action, ms }]);
+      setTimeout(() => setItems((t) => t.filter((x) => x.id !== id)), ms ?? (kind === "error" ? 6000 : 3500));
     };
     window.addEventListener("mv-toast", on);
     return () => window.removeEventListener("mv-toast", on);
@@ -54,6 +76,14 @@ export function Toaster() {
           >
             {t.kind === "ok" ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <AlertCircle className="h-5 w-5 shrink-0" />}
             <p className="flex-1">{t.msg}</p>
+            {t.action && (
+              <button
+                onClick={() => { t.action!.onClick(); setItems((x) => x.filter((i) => i.id !== t.id)); }}
+                className="rounded-lg border border-white/30 px-3 py-1 text-xs font-semibold uppercase tracking-wide hover:bg-white/10"
+              >
+                {t.action.label}
+              </button>
+            )}
             <button onClick={() => setItems((x) => x.filter((i) => i.id !== t.id))} aria-label="Dismiss">
               <X className="h-4 w-4 opacity-60" />
             </button>

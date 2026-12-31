@@ -7,7 +7,7 @@ import { ArrowLeft, Braces, Check, ExternalLink, Loader2, Rocket, Save, Sparkles
 import RichEditor from "./RichEditor";
 import TagInput from "./TagInput";
 import ImageField from "./ImageField";
-import { api, btn, Modal, toast } from "./ui";
+import { api, btn, deleteWithUndo, Modal, toast } from "./ui";
 import { emptyForm, JSON_TEMPLATE, jsonToForm, type FormState } from "./json-import";
 import { projects } from "@/lib/projects";
 
@@ -108,15 +108,16 @@ export default function PostEditor({ id }: { id?: string }) {
   }
 
   async function del() {
-    if (!id || !confirm(`Delete "${form.title}"? This cannot be undone.`)) return;
-    try {
-      await api(`/api/admin/posts/${id}`, { method: "DELETE" });
-      setDirty(false);
-      toast("Post deleted.");
-      router.replace("/admin/posts");
-    } catch (e) {
-      toast((e as Error).message, "error");
-    }
+    if (!id || !confirm(`Delete "${form.title}"? You will have a few seconds to undo.`)) return;
+    // Soft path: leave the editor now, delete after the undo window. Undo returns to this post.
+    setDirty(false);
+    const back = `/admin/posts/${id}`;
+    deleteWithUndo({
+      message: `Deleted "${form.title}".`,
+      hide: () => router.replace("/admin/posts"),
+      restore: () => router.replace(back),
+      commit: async () => { await api(`/api/admin/posts/${id}`, { method: "DELETE" }); },
+    });
   }
 
   /** Finds a category by name/slug, creating it if it doesn't exist yet. */

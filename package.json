@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 4317",
     "test": "node --test",
-    "loadtest": "node scripts/loadtest.mjs"
+    "loadtest": "node scripts/loadtest.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

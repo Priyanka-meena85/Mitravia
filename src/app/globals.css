@@ -298,6 +298,7 @@
   .field {
     @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-snow placeholder:text-fog/60 transition-colors outline-none focus:border-violet/70 focus:bg-white/[0.05];
   }
+  .field[aria-invalid="true"] { border-color: rgb(248 113 113 / 0.8); background-color: rgb(248 113 113 / 0.06); }
   .label { @apply mb-2 block text-xs font-medium uppercase tracking-[0.16em] text-fog; }
 
   /* Handwritten accent used for human touches */
