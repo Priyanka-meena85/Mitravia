@@ -89,6 +89,15 @@ export default async function ProjectPage({ params }: Props) {
         ))}
       </section>
 
+      {p.result && (
+        <section className="container-x mt-12">
+          <div className="ring-gradient rounded-[1.75rem] bg-ink-2 p-8">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">What changed</h2>
+            <p className="mt-3 text-xl leading-relaxed text-white">{p.result}</p>
+          </div>
+        </section>
+      )}
+
       {p.clientQuote && (
         <section className="container-x mt-12">
           <figure className="rounded-[1.75rem] border border-gold/40 bg-gold/5 p-8">

@@ -13,6 +13,12 @@ export type Project = {
   kind?: "client";
   /** Public name of the client, shown on client products. */
   clientName?: string;
+  /** One-line description of the client, shown in client stories. */
+  clientType?: string;
+  /** Plain-language "What we built" line. Client projects with this set appear in the homepage client stories. */
+  built?: string;
+  /** "What changed": a real, client-approved result. Leave unset until there is one. */
+  result?: string;
   /** Fill in only with a quote the client has approved in writing. */
   clientQuote?: { text: string; by: string; role: string };
   year: string;
@@ -337,13 +343,16 @@ export const projects: Project[] = [
     category: "Retail",
     kind: "client",
     clientName: "House of D\u2019Seehra",
+    clientType: "Women\u2019s ethnic wear store",
+    built:
+      "A store where you can shop by clothing type or by occasion, with online payment, an AI stylist, virtual try-on, WhatsApp help and a supplier area.",
     icon: "sparkles",
     year: "2026",
     summary:
       "A client product: an Indian women\u2019s ethnic wear store with category and occasion browsing, online payments, an AI stylist, virtual try-on and a supplier portal.",
     outcome: "A branded, mobile-first store where shoppers browse by silhouette or occasion, try styles virtually and pay online.",
     challenge:
-      "A heritage-inspired label needed a store that feels like the brand, not a template, and that lets shoppers choose confidently without trying clothes on.",
+      "The label wanted an online store that felt like its own brand and helped shoppers choose without trying clothes on.",
     solution:
       "Six clothing categories and five occasion edits, a size and fabric guide, an AI fashion stylist, virtual try-on, Razorpay checkout, free-shipping thresholds, customisation requests, a WhatsApp concierge and a separate supplier area.",
     decision:
@@ -376,13 +385,17 @@ export const projects: Project[] = [
     category: "Education & Community",
     kind: "client",
     clientName: "ECA Meena Welfare Association",
+    clientType: "Alumni and welfare association",
+    built:
+      "A Hindi and English platform with a member directory, QR-verified digital ID cards, scholarship applications, a welfare desk, donation receipts and an admin panel.",
+    result: "506 member profiles are now in one directory.",
     icon: "graduation",
     year: "2026",
     summary:
       "A client product: the digital home of an alumni and welfare association, with a member directory, scholarships, welfare aid, mentorship and transparent donations.",
     outcome: "A member portal with QR-verified digital ID cards and an admin ERP with 11-role access control.",
     challenge:
-      "An alumni and student community spread across many batches had no single place for profiles, scholarships, help requests and fund accountability.",
+      "Members from many batches had no single place for profiles, scholarships, help requests and tracking of funds.",
     solution:
       "A directory of members from 1998 to 2025, a scholarship finder with online applications, a welfare desk, mentorship and referrals, and a donation page with audit receipts.",
     decision:
@@ -517,13 +530,16 @@ export const projects: Project[] = [
     category: "Export & Trade",
     kind: "client",
     clientName: "NutraGen Agro Tech",
+    clientType: "Organic botanicals exporter",
+    built:
+      "An export website with eight ingredient categories, quote requests, sample kit ordering, a buyer area, four languages and five currencies.",
     icon: "globe",
     year: "2026",
     summary:
       "A client product: an export-focused site for an Indian organic botanicals company, with category pages, a quote bag, sample kits and multi-language, multi-currency browsing.",
     outcome: "A buyer-facing storefront where international formulators browse ingredients, request quotes and order a sample kit.",
     challenge:
-      "Overseas brands need specs, compliance and quick quotes before they trust a new supplier.",
+      "Overseas buyers need product details, compliance information and a quick quote before they trust a new supplier.",
     solution:
       "Eight ingredient categories with specs and MOQs, a quote bag, export-desk contact, a buyer portal, an installable app, and language and currency switching.",
     decision:
@@ -544,7 +560,8 @@ export const projects: Project[] = [
       { value: "5", label: "Currencies" },
     ],
     stack: ["Web app", "PWA", "Vercel"],
-    live: "https://project-neutro.vercel.app/",
+    live: "https://nutragenagro.com/",
+    embeddable: false,
     screenshot: "/projects/nutragen-agro-tech.webp",
     hue: ["#22d3ee", "#e9c46a"],
   },
