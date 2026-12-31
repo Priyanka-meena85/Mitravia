@@ -14,7 +14,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import TiltCard from "@/components/TiltCard";
 import Faq from "@/components/Faq";
 import CTA from "@/components/CTA";
-import { faqs, pedigree, site, stats, testimonials } from "@/lib/site";
+import { faqs, pedigree, site, stats, team, testimonials } from "@/lib/site";
 import { services, process } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
 import { integrationGroups } from "@/lib/integrations";
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     absolute: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
   },
   description:
-    "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js — direct founder-engineer delivery.",
+    "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js — a founder-led team of backend, security and growth specialists.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} – Custom Web Development, SaaS & Digital Solutions`,
     description:
-      "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js — direct founder-engineer delivery.",
+      "Mitravya builds custom web development, SaaS platforms, multi-role portals, and technical SEO systems with Next.js & Node.js — a founder-led team of backend, security and growth specialists.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} – Custom Web Development, SaaS & Digital Solutions` }],
   },
   twitter: {
@@ -59,7 +59,7 @@ export default async function Home() {
             <div className="rise"><Greeting /></div>
 
             <p className="hand rise mt-5 text-2xl text-gold sm:mt-7 sm:text-4xl" style={{ animationDelay: "80ms" }}>
-              Namaste — I’m Priyanka, founder of Mitravya
+              Namaste — we’re Mitravya, a team led by Priyanka
             </p>
 
             <h1 className="mt-3 max-w-[760px] text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl xl:text-[4.6rem]">
@@ -71,7 +71,7 @@ export default async function Home() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-fog sm:mt-8 sm:text-lg">
-              Custom web development, SaaS platforms, and technical SEO — engineered directly with founder Priyanka Meena from discovery call to launch.
+              Custom web development, SaaS platforms, and technical SEO — built by a dedicated team of engineers, led by founder Priyanka Meena, from discovery call to launch.
             </p>
 
             <div className="rise mt-7 sm:mt-9" style={{ animationDelay: "360ms" }}>
@@ -335,7 +335,7 @@ export default async function Home() {
                 Engineering built like a <span className="font-display font-normal italic text-gradient">trusted friend.</span>
               </h2>
               <p className="mt-5 max-w-2xl leading-relaxed text-fog">
-                <strong className="font-semibold text-white">Mitravya</strong> (rooted in <em>Mitra</em>, meaning friend) is a Jaipur-based web development and SaaS engineering studio led by Priyanka Meena. Whether you adapt one of our production platforms or build a custom web system from scratch, you work directly with the engineer writing your code.
+                <strong className="font-semibold text-white">Mitravya</strong> (rooted in <em>Mitra</em>, meaning friend) is a Jaipur-based web development and SaaS engineering studio led by founder Priyanka Meena with a dedicated team. Whether you adapt one of our production platforms or build a custom web system from scratch, you talk directly to the engineers writing your code.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href="/about-mitravya" className="btn-primary">About Mitravya <ArrowRight className="h-4 w-4" /></Link>
@@ -377,15 +377,23 @@ export default async function Home() {
           </Reveal>
           <div>
             <SectionHeading
-              eyebrow="Meet the founder"
-              title="Built by an engineer who"
+              eyebrow="Meet the team"
+              title="A small team that"
               accent="ships."
-              text="Mitravya is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation, researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
+              text="Mitravya is a team led by founder Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation, researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-2xl leading-relaxed text-fog">
-                You work directly with the person writing your code. That means no lost-in-translation hand-offs, honest timelines, and engineering decisions made with your business goals in mind.
+                You talk directly to the founder, and a dedicated team builds, secures and promotes your product. No lost-in-translation hand-offs, honest timelines, and engineering decisions made with your business goals in mind.
               </p>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {team.map((m) => (
+                  <li key={m.role} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+                    <p className="text-sm font-semibold text-white">{m.role}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-fog">{m.text}</p>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/about" className="btn-primary">About Priyanka <ArrowUpRight className="h-4 w-4" /></Link>
                 <a href={site.founder.portfolio} target="_blank" rel="noopener" className="btn-ghost">Personal portfolio</a>
@@ -397,7 +405,7 @@ export default async function Home() {
 
       {/* TESTIMONIALS */}
       <section className="container-x mt-36">
-        <SectionHeading eyebrow="Colleague & mentor feedback" title="What people I’ve worked" accent="with say." align="center" />
+        <SectionHeading eyebrow="Colleague & mentor feedback" title="What colleagues and mentors" accent="say." align="center" />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>

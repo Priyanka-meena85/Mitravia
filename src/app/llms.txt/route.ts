@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { faqs, site } from "@/lib/site";
+import { faqs, site, team } from "@/lib/site";
 import { services } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
 import { projects } from "@/lib/projects";
@@ -15,6 +15,7 @@ export function GET() {
     "",
     `- Website: ${site.url}`,
     `- Founder: ${site.founder.name} (${site.founder.role})`,
+    `- Team: ${team.map((m) => m.role).join(", ")}`,
     `- Location: ${site.location.city}, ${site.location.region}, ${site.location.countryName} (Remote worldwide)`,
     `- Book a free 30-min demo: ${site.url}/book-demo`,
     `- Contact: ${site.email} (Gmail: ${site.gmailHref})`,

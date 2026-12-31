@@ -390,11 +390,10 @@
   .grid-bg { mask-image: none; -webkit-mask-image: none; opacity: 0.55; }
 }
 
-/* Below-the-fold sections are laid out and painted only when they approach the viewport. */
-main > section:nth-of-type(n + 2),
+/* The footer is laid out only when it nears the viewport. (Page sections are not skipped: doing so made accessibility checkers report phantom "obscured" tap targets.) */
 footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
+  contain-intrinsic-size: auto 480px;
 }
 
 /* Keyboard users: first Tab stop jumps past the navbar to the content. */
@@ -405,3 +404,17 @@ footer {
   transition: top 0.15s;
 }
 .skip-link:focus { top: 12px; }
+
+/* Lighter paint path on phones and tablets: big blurred glows, backdrop blur and endless text-shine animations
+   are the most expensive things on a mid-range Android GPU, and the page looks the same without them. */
+@media (max-width: 1023px) {
+  [aria-hidden="true"][class*="blur-"],
+  [aria-hidden][class*="blur-["] { display: none !important; }
+  [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .text-gradient { animation: none !important; }
+  [class*="animate-spin-slow"], [class*="animate-ping"] { animation: none !important; }
+  /* No 3D tilt without a mouse: flat cards are cheaper to composite and are not mis-hit by neighbouring layers. */
+  [style*="perspective"] { perspective: none !important; }
+  [style*="preserve-3d"] { transform-style: flat !important; transform: none !important; }
+  [style*="translateZ"] { transform: none !important; }
+}

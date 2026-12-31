@@ -67,6 +67,13 @@ export const stats = [
   { value: 40, suffix: "%", label: "Organic visibility lift", note: "From automated technical SEO" },
 ];
 
+export const team = [
+  { role: "Founder & Full-Stack Lead", name: "Priyanka Meena", text: "Scopes every project, owns architecture and delivery." },
+  { role: "Backend Engineer", text: "APIs, databases, integrations and performance." },
+  { role: "Security Engineer", text: "Access control, hardening, audits and incident readiness." },
+  { role: "Social Media Manager", text: "Launch content, brand presence and growth after go-live." },
+] as const;
+
 export const pedigree = [
   "Mitravya · Product Engineering Studio",
   "House of D’Seehra · Client Product",
