@@ -99,21 +99,21 @@ export async function POST(req: Request) {
 
   // Validate the form before the one-time challenge is consumed, so a typo does not burn it.
   if (!data.name || data.name.length < 2) {
-    return json({ ok: false, status: "invalid", error: "Please enter your full name." }, 422);
+    return json({ ok: false, status: "invalid", field: "name", error: "Please enter your full name." }, 422);
   }
   if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return json({ ok: false, status: "invalid", error: "Please enter a valid work email." }, 422);
+    return json({ ok: false, status: "invalid", field: "email", error: "Please enter a valid work email." }, 422);
   }
   if (data.phone && !/^[+\d\s()-]{7,20}$/.test(data.phone)) {
-    return json({ ok: false, status: "invalid", error: "Please enter a valid phone number." }, 422);
+    return json({ ok: false, status: "invalid", field: "phone", error: "Please enter a valid phone number." }, 422);
   }
 
   const isDemo = data.type === "demo";
   if (isDemo && (!data.date || !data.slot)) {
-    return json({ ok: false, status: "invalid", error: "Please select a preferred date and time slot." }, 422);
+    return json({ ok: false, status: "invalid", field: "date", error: "Please select a preferred date and time slot." }, 422);
   }
   if (!isDemo && (!data.message || data.message.length < 10)) {
-    return json({ ok: false, status: "invalid", error: "Please share a brief note about your project (at least 10 characters)." }, 422);
+    return json({ ok: false, status: "invalid", field: "message", error: "Please share a brief note about your project (at least 10 characters)." }, 422);
   }
 
   const captchaToken = typeof body.captchaToken === "string" ? body.captchaToken : "";

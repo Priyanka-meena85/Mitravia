@@ -8,6 +8,7 @@ import Logo from "@/components/Logo";
 export default function LoginForm({ configured }: { configured: boolean }) {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [needsCode, setNeedsCode] = useState(false);
   const [error, setError] = useState(configured ? "" : "Admin isn't configured yet. Add ADMIN_USERNAME, ADMIN_PASSWORD and ADMIN_SECRET to your .env.local file.");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,7 +29,9 @@ export default function LoginForm({ configured }: { configured: boolean }) {
       window.location.href = next && next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin";
       return;
     }
-    setError((await res.json().catch(() => ({}))).error || "Sign-in failed.");
+    const j = await res.json().catch(() => ({}));
+    if (j.needsCode) setNeedsCode(true);
+    setError(j.error || "Sign-in failed.");
     setBusy(false);
   }
 
@@ -63,12 +66,18 @@ export default function LoginForm({ configured }: { configured: boolean }) {
               </button>
             </div>
           </div>
+          {needsCode && (
+            <div>
+              <label className="label" htmlFor="code">Authenticator code</label>
+              <input id="code" name="code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} className="field" autoComplete="one-time-code" required autoFocus />
+            </div>
+          )}
           {error && <p role="alert" className="rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</p>}
           <button type="submit" disabled={busy || !configured} className="btn-primary w-full !py-3.5 disabled:opacity-60">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />} Sign in <ArrowRight className="h-4 w-4" />
           </button>
         </form>
-        <p className="mt-8 text-center text-xs text-fog">Protected area · Sessions expire after 7 days</p>
+        <p className="mt-8 text-center text-xs text-fog">Protected area · Sessions expire after 12 hours</p>
       </motion.div>
     </div>
   );

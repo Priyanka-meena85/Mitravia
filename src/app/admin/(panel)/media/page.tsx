@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Copy, Loader2, Trash2, UploadCloud } from "@/components/Icons";
-import { api, btn, formatBytes, formatDate, toast } from "@/components/admin/ui";
+import { api, btn, deleteWithUndo, formatBytes, formatDate, toast } from "@/components/admin/ui";
 import { uploadImage } from "@/components/admin/ImageField";
 
 type M = { id: string; url: string; filename: string; size: number; createdAt: string };
@@ -38,15 +38,13 @@ export default function MediaPage() {
     load();
   }
 
-  async function remove(m: M) {
-    if (!confirm(`Delete ${m.filename}? Posts using this image will show a broken image.`)) return;
-    try {
-      await api(`/api/admin/media/${m.id}`, { method: "DELETE" });
-      setItems((x) => x?.filter((i) => i.id !== m.id) ?? null);
-      toast("Image deleted.");
-    } catch (e) {
-      toast((e as Error).message, "error");
-    }
+  function remove(m: M) {
+    deleteWithUndo({
+      message: `Deleted ${m.filename}. Posts using it will show a broken image.`,
+      hide: () => setItems((x) => x?.filter((i) => i.id !== m.id) ?? null),
+      restore: () => setItems((x) => (x && !x.some((i) => i.id === m.id) ? [m, ...x] : x)),
+      commit: async () => { await api(`/api/admin/media/${m.id}`, { method: "DELETE" }); },
+    });
   }
 
   return (

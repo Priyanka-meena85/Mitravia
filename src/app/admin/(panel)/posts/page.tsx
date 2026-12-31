@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ExternalLink, FilePlus2, Loader2, Pencil, Search, Trash2 } from "@/components/Icons";
-import { api, btn, formatDate, toast } from "@/components/admin/ui";
+import { api, btn, deleteWithUndo, formatDate, toast } from "@/components/admin/ui";
 
 type Row = { id: string; slug: string; title: string; category: string; type: string; status: string; date: string; updated: string; author: string };
 type Cat = { slug: string; name: string };
@@ -38,15 +38,13 @@ export default function PostsPage() {
     [posts, q, status, type, cat]
   );
 
-  async function remove(p: Row) {
-    if (!confirm(`Delete "${p.title}"? This cannot be undone.`)) return;
-    try {
-      await api(`/api/admin/posts/${p.id}`, { method: "DELETE" });
-      setPosts((list) => list?.filter((x) => x.id !== p.id) ?? null);
-      toast("Post deleted.");
-    } catch (e) {
-      toast((e as Error).message, "error");
-    }
+  function remove(p: Row) {
+    deleteWithUndo({
+      message: `Deleted "${p.title}".`,
+      hide: () => setPosts((list) => list?.filter((x) => x.id !== p.id) ?? null),
+      restore: () => setPosts((list) => (list && !list.some((x) => x.id === p.id) ? [p, ...list] : list)),
+      commit: async () => { await api(`/api/admin/posts/${p.id}`, { method: "DELETE" }); },
+    });
   }
 
   const catName = (slug: string) => cats.find((c) => c.slug === slug)?.name ?? slug;

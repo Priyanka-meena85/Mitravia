@@ -4,6 +4,8 @@ import { adminConfigured, createSession, SESSION_COOKIE, SESSION_TTL } from "@/l
 import { readJsonObject } from "@/lib/admin-api";
 import { securityFailure } from "@/lib/security-errors";
 import { checkRateLimit, clearRateLimit, clientIp } from "@/lib/rate-limit";
+import { securityLog } from "@/lib/security-log";
+import { verifyTotp } from "@/lib/totp";
 
 const WINDOW = 15 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -29,6 +31,7 @@ export async function POST(req: Request) {
     throw e;
   }
   if (!ipLimit.allowed) {
+    securityLog("admin_login_rate_limited", { ip });
     return NextResponse.json(
       { error: "Too many attempts. Try again in 15 minutes." },
       {
@@ -50,12 +53,33 @@ export async function POST(req: Request) {
   const ok = same(username, process.env.ADMIN_USERNAME!) && same(password, process.env.ADMIN_PASSWORD!);
 
   if (!ok) {
+    securityLog("admin_login_fail", { ip });
     return NextResponse.json(
       { error: "Incorrect username or password." },
       { status: 401, headers: { "Cache-Control": "no-store" } }
     );
   }
 
+  // Second factor (optional but recommended): set ADMIN_TOTP_SECRET to a base32 secret from an authenticator app.
+  const totpSecret = process.env.ADMIN_TOTP_SECRET;
+  if (totpSecret) {
+    const code = typeof body.code === "string" ? body.code.replace(/\s/g, "").slice(0, 8) : "";
+    let valid = false;
+    try {
+      valid = verifyTotp(totpSecret, code);
+    } catch {
+      valid = false; // malformed secret: fail closed
+    }
+    if (!valid) {
+      securityLog("admin_login_mfa_fail", { ip });
+      return NextResponse.json(
+        { error: "Enter the 6-digit code from your authenticator app.", needsCode: true },
+        { status: 401, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+  }
+
+  securityLog("admin_login_ok", { ip });
   try {
     await clearRateLimit(`login:${ip}`);
   } catch {

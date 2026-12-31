@@ -1,5 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+import { securityLog } from "@/lib/security-log";
+
+// Paths only scanners and bots request. None exist on this site, so answer 404 and log it.
+const PROBE = /^\/(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|phpmyadmin|pma|cgi-bin|\.env|\.git|\.svn|\.aws|\.ssh|\.DS_Store|vendor\/phpunit|actuator|server-status|boaform|HNAP1)(\/|$|\.)/i;
 
 const PUBLIC = new Set(["/admin/login", "/api/admin/login"]);
 
@@ -40,6 +44,11 @@ export async function proxy(req: NextRequest) {
     }
   }
 
+  if (PROBE.test(pathname)) {
+    securityLog("probe_blocked", { path: pathname.slice(0, 80) });
+    return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  }
+
   if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
     return NextResponse.next();
   }
@@ -50,6 +59,7 @@ export async function proxy(req: NextRequest) {
   if (isApi && !["GET", "HEAD", "OPTIONS"].includes(req.method)) {
     const fetchSite = req.headers.get("sec-fetch-site");
     if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
+      securityLog("csrf_blocked", { path: pathname });
       return NextResponse.json({ error: "Cross-site request blocked." }, { status: 403 });
     }
     if (!isSameOrigin(req.headers.get("origin"), host)) {
@@ -60,8 +70,15 @@ export async function proxy(req: NextRequest) {
   if (PUBLIC.has(pathname)) return NextResponse.next();
 
   const ok = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
-  if (ok) return NextResponse.next();
+  if (ok) {
+    // Audit trail: who changed what. Only method, path and user: never request bodies.
+    if (isApi && !["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+      securityLog("admin_action", { method: req.method, path: pathname, user: String(ok.sub ?? "") });
+    }
+    return NextResponse.next();
+  }
 
+  securityLog("admin_unauthenticated", { path: pathname });
   if (isApi) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   }

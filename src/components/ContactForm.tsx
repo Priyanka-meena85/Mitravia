@@ -27,9 +27,30 @@ function buildDraft(mode: Mode, data: Record<string, string>) {
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+type Errors = Partial<Record<"name" | "email" | "phone" | "date" | "slot" | "message", string>>;
+
+function validate(d: Record<string, string>, mode: Mode): Errors {
+  const e: Errors = {};
+  if (!d.name || d.name.trim().length < 2) e.name = "Please enter your full name (at least 2 letters).";
+  if (!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) e.email = "Enter a valid email, like name@company.com.";
+  if (d.phone && !/^[+\d\s()-]{7,20}$/.test(d.phone.trim())) e.phone = "Phone should have 7 to 20 digits, for example +91 98765 43210.";
+  if (mode === "demo") {
+    if (!d.date) e.date = "Pick a preferred date.";
+    if (!d.slot) e.slot = "Pick a time slot.";
+  } else if (!d.message || d.message.trim().length < 10) {
+    e.message = "Tell us a little more: at least 10 characters.";
+  }
+  return e;
+}
+
+function FieldError({ id, msg }: { id: string; msg?: string }) {
+  return msg ? <p id={`${id}-err`} role="alert" className="mt-1.5 text-xs text-red-400">{msg}</p> : null;
+}
+
 export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
   const [draftHref, setDraftHref] = useState("");
   const [captcha, setCaptcha] = useState<Challenge | null>(null);
   const [captchaState, setCaptchaState] = useState<CaptchaState>("loading");
@@ -74,10 +95,25 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
     loadCaptcha();
   }, [loadCaptcha]);
 
+  function checkField(form: HTMLFormElement, field: keyof Errors) {
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const next = validate(data, mode)[field];
+    setErrors((cur) => ({ ...cur, [field]: next }));
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const found = validate(data, mode);
+    setErrors(found);
+    const first = (Object.keys(found) as (keyof Errors)[])[0];
+    if (first) {
+      setStatus("error");
+      setError("Please fix the highlighted fields.");
+      (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+      return;
+    }
     if (captchaState !== "ready" || !captcha?.token) {
       setStatus("error");
       setError(captchaState === "loading" ? "Human verification is still loading. Please wait a moment." : "Human verification isn't available. Use the retry button in the anti-spam box.");
@@ -98,7 +134,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
           captchaAnswer: captchaAnswer.trim(),
         }),
       });
-      let json: { ok?: boolean; status?: string; draft?: boolean; error?: string } = {};
+      let json: { ok?: boolean; status?: string; draft?: boolean; error?: string; field?: string } = {};
       try {
         json = await res.json();
       } catch {
@@ -119,6 +155,10 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
         setError(json.error || "We couldn't send your message automatically.");
         setStatus("draft");
         return;
+      }
+      if (json.field && ["name", "email", "phone", "date", "slot", "message"].includes(json.field)) {
+        setErrors({ [json.field]: json.error || "Please check this field." });
+        (form.elements.namedItem(json.field) as HTMLElement | null)?.focus();
       }
       setError(json.error || "Something went wrong. Please try again.");
       setStatus("error");
@@ -156,14 +196,16 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
             </div>
           </motion.div>
         ) : (
-          <motion.form key="form" onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative grid gap-5 sm:grid-cols-2">
+          <motion.form key="form" onSubmit={onSubmit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative grid gap-5 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor="name">Full name *</label>
-              <input className="field" id="name" name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Your name" />
+              <input className="field" id="name" aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "name-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "name")} name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Your name" />
+              <FieldError id="name" msg={errors.name} />
             </div>
             <div>
               <label className="label" htmlFor="email">Work email *</label>
-              <input className="field" id="email" name="email" type="email" required maxLength={150} autoComplete="email" placeholder="you@company.com" />
+              <input className="field" id="email" aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? "email-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "email")} name="email" type="email" required maxLength={150} autoComplete="email" placeholder="you@company.com" />
+              <FieldError id="email" msg={errors.email} />
             </div>
             <div>
               <label className="label" htmlFor="company">Company</label>
@@ -171,7 +213,8 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
             </div>
             <div>
               <label className="label" htmlFor="phone">Phone (optional)</label>
-              <input className="field" id="phone" name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="+91 ..." />
+              <input className="field" id="phone" aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? "phone-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "phone")} name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="+91 ..." />
+              <FieldError id="phone" msg={errors.phone} />
             </div>
             <div>
               <label className="label" htmlFor="service">I&apos;m interested in</label>
@@ -192,14 +235,16 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               <>
                 <div>
                   <label className="label" htmlFor="date">Preferred date *</label>
-                  <input className="field" id="date" name="date" type="date" min={today} required />
+                  <input className="field" id="date" aria-invalid={errors.date ? true : undefined} aria-describedby={errors.date ? "date-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "date")} name="date" type="date" min={today} required />
+                  <FieldError id="date" msg={errors.date} />
                 </div>
                 <div>
                   <label className="label" htmlFor="slot">Preferred time *</label>
-                  <select className="field appearance-none" id="slot" name="slot" required defaultValue="">
+                  <select className="field appearance-none" id="slot" aria-invalid={errors.slot ? true : undefined} aria-describedby={errors.slot ? "slot-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "slot")} name="slot" required defaultValue="">
                     <option value="" disabled className="bg-ink">Pick a slot</option>
                     {slots.map((s) => <option key={s} className="bg-ink">{s}</option>)}
                   </select>
+                  <FieldError id="slot" msg={errors.slot} />
                 </div>
               </>
             )}
@@ -207,13 +252,14 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
               <label className="label" htmlFor="message">{mode === "demo" ? "What would you like to see?" : "Tell us about your project *"}</label>
               <textarea
                 className="field min-h-[130px] resize-y"
-                id="message"
+                id="message" aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? "message-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "message")}
                 name="message"
                 minLength={mode === "contact" ? 10 : undefined}
                 maxLength={3000}
                 required={mode === "contact"}
                 placeholder="Goals, timeline, links to your current site..."
               />
+              <FieldError id="message" msg={errors.message} />
             </div>
 
             {/* Anti-spam human verification */}
