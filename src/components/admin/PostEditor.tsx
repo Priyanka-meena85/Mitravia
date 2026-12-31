@@ -11,7 +11,8 @@ import { api, btn, deleteWithUndo, Modal, toast } from "./ui";
 import { emptyForm, JSON_TEMPLATE, jsonToForm, type FormState } from "./json-import";
 import { projects } from "@/lib/projects";
 
-const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.mitravya.com").replace(/^https?:\/\//, "");
+const SITE_HOST = (/vercel\.app/.test(process.env.NEXT_PUBLIC_SITE_URL || "") ? "" : process.env.NEXT_PUBLIC_SITE_URL || "https://www.mitravya.com")
+  .replace(/^https?:\/\//, "") || "www.mitravya.com";
 
 type Category = { id: string; slug: string; name: string };
 

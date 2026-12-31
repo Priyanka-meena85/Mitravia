@@ -32,9 +32,10 @@ export async function proxy(req: NextRequest) {
   // One public address: once the real domain is live, send the old *.vercel.app address to it (308 keeps the
   // method and path). Off by default so nothing breaks while DNS is still being connected; enable with
   // REDIRECT_TO_SITE_URL=1 after the domain shows as valid in Vercel.
-  if (process.env.REDIRECT_TO_SITE_URL === "1" && process.env.NEXT_PUBLIC_SITE_URL) {
+  if (process.env.REDIRECT_TO_SITE_URL === "1") {
     try {
-      const canonical = new URL(process.env.NEXT_PUBLIC_SITE_URL);
+      const configured = process.env.NEXT_PUBLIC_SITE_URL || "";
+      const canonical = new URL(!configured || /vercel\.app/.test(configured) ? "https://www.mitravya.com" : configured);
       const bareHost = host.split(":")[0];
       if (bareHost === "mitravia-mu.vercel.app" && canonical.host !== bareHost) {
         return NextResponse.redirect(new URL(`${pathname}${req.nextUrl.search}`, canonical.origin), 308);
