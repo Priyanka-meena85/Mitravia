@@ -126,6 +126,23 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section className="container-x mt-36">
+        <SectionHeading eyebrow="Pricing" title="Clear pricing," accent="no surprises." />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {[
+            { h: "Marketing websites", t: "Start well under ₹1 lakh, depending on pages and features." },
+            { h: "Web apps & SaaS MVPs", t: "Priced per milestone, so you pay as each part is delivered." },
+            { h: "Fixed proposal", t: "After a free demo call you get an itemised, fixed-price proposal." },
+          ].map((c, i) => (
+            <Reveal key={c.h} delay={i * 0.08} className="rounded-[1.75rem] border border-white/[0.07] p-7">
+              <h3 className="text-lg font-semibold text-white">{c.h}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-fog">{c.t}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Link href="/book-demo" className="btn-primary mt-8 inline-flex">Get a fixed quote <ArrowUpRight className="h-4 w-4" /></Link>
+      </section>
+
       <section className="container-x mt-36 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading eyebrow="FAQ" title="Before you" accent="ask." />

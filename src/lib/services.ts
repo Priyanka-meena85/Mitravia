@@ -22,7 +22,7 @@ export const services: Service[] = [
     title: "Full-Stack Web Apps & SaaS",
     short: "Production-grade Next.js and Node.js platforms, built end-to-end.",
     description:
-      "From the database schema to the last pixel: multi-role portals, dashboards and SaaS MVPs built with Next.js, React, Node.js and MongoDB/PostgreSQL — the same stack behind OxMaint AI, iFactory AI and FleetRabbit.",
+      "From the database schema to the last pixel: multi-role portals, dashboards and SaaS MVPs built with Next.js, React, Node.js and MongoDB/PostgreSQL — the same stack behind the enterprise SaaS platforms at JRS Innovation.",
     deliverables: ["Product architecture", "Next.js SSR/ISR frontend", "REST APIs", "Admin dashboards", "Vercel deployment"],
     icon: "layers",
   },

@@ -9,6 +9,12 @@ export type Project = {
     | "CRM" | "Hospitality" | "Food & Bakery" | "Retail" | "Beauty & Wellness" | "PropTech";
   icon: ProjectIconName;
   flagship?: boolean;
+  /** "client" = built for and used by a real client. Anything else is a Mitravya demo project. */
+  kind?: "client";
+  /** Public name of the client, shown on client products. */
+  clientName?: string;
+  /** Fill in only with a quote the client has approved in writing. */
+  clientQuote?: { text: string; by: string; role: string };
   year: string;
   summary: string;
   outcome: string;
@@ -325,17 +331,58 @@ export const projects: Project[] = [
     hue: ["#8b5cf6", "#22d3ee"],
   },
   {
+    slug: "house-of-dseehra",
+    name: "House of D\u2019Seehra",
+    title: "House of D\u2019Seehra \u2014 Ethnic Wear Store with Checkout, Try-On & Supplier Portal",
+    category: "Retail",
+    kind: "client",
+    clientName: "House of D\u2019Seehra",
+    icon: "sparkles",
+    year: "2026",
+    summary:
+      "A client product: an Indian women\u2019s ethnic wear store with category and occasion browsing, online payments, an AI stylist, virtual try-on and a supplier portal.",
+    outcome: "A branded, mobile-first store where shoppers browse by silhouette or occasion, try styles virtually and pay online.",
+    challenge:
+      "A heritage-inspired label needed a store that feels like the brand, not a template, and that lets shoppers choose confidently without trying clothes on.",
+    solution:
+      "Six clothing categories and five occasion edits, a size and fabric guide, an AI fashion stylist, virtual try-on, Razorpay checkout, free-shipping thresholds, customisation requests, a WhatsApp concierge and a separate supplier area.",
+    decision:
+      "Browse by occasion as well as by product type, because shoppers buy for a wedding or festival first and a garment second.",
+    features: [
+      "Six categories: 3-piece sets, 2-piece sets, co-ord sets, kurtis, festive wear, bottom wear",
+      "Shop by occasion: wedding guest, festive, everyday, party, wedding",
+      "AI fashion stylist and virtual try-on",
+      "Razorpay checkout with account, wishlist and cart",
+      "Size guide, fabric guide and customisation requests",
+      "WhatsApp concierge",
+      "Supplier portal",
+      "Structured data for search results",
+    ],
+    metrics: [
+      { value: "6", label: "Product categories" },
+      { value: "5", label: "Occasion edits" },
+      { value: "2", label: "Portals (shop, supplier)" },
+    ],
+    stack: ["Next.js", "Razorpay", "Cloudinary", "Vercel"],
+    live: "https://wardrobe-well.vercel.app/",
+    embeddable: false,
+    screenshot: "/projects/house-of-dseehra.webp",
+    hue: ["#c9a46a", "#0f3a52"],
+  },
+  {
     slug: "eca-meena-alumni",
     name: "ECA Meena Alumni Platform",
     title: "SANGAM 2026 — Alumni, Scholarship & Welfare Platform",
     category: "Education & Community",
+    kind: "client",
+    clientName: "ECA Meena Welfare Association",
     icon: "graduation",
     year: "2026",
     summary:
-      "A digital home for the GT ECA Meena Educational & Welfare Association: alumni directory, scholarships, welfare aid, mentorship and transparent donations.",
+      "A client product: the digital home of an alumni and welfare association, with a member directory, scholarships, welfare aid, mentorship and transparent donations.",
     outcome: "A member portal with QR-verified digital ID cards and an admin ERP with 11-role access control.",
     challenge:
-      "An alumni and student community spread across batches had no single place for profiles, scholarships, help requests and fund accountability.",
+      "An alumni and student community spread across many batches had no single place for profiles, scholarships, help requests and fund accountability.",
     solution:
       "A directory of members from 1998 to 2025, a scholarship finder with online applications, a welfare desk, mentorship and referrals, and a donation page with audit receipts.",
     decision:
@@ -468,10 +515,12 @@ export const projects: Project[] = [
     name: "NutraGen Agro Tech",
     title: "NutraGen Agro Tech — Organic Botanicals Export Site",
     category: "Export & Trade",
+    kind: "client",
+    clientName: "NutraGen Agro Tech",
     icon: "globe",
     year: "2026",
     summary:
-      "An export-focused site for an Indian organic botanicals company, with category pages, a quote bag, sample kits and multi-language, multi-currency browsing.",
+      "A client product: an export-focused site for an Indian organic botanicals company, with category pages, a quote bag, sample kits and multi-language, multi-currency browsing.",
     outcome: "A buyer-facing storefront where international formulators browse ingredients, request quotes and order a sample kit.",
     challenge:
       "Overseas brands need specs, compliance and quick quotes before they trust a new supplier.",
@@ -552,10 +601,16 @@ export const projectGroups: ProjectGroup[] = [
   { id: "proptech", label: "PropTech", blurb: "Rentals and property flows", icon: "building", categories: ["PropTech"] },
 ];
 
+export const isClientProject = (p: Project) => p.kind === "client";
+/** Real client products, highlighted first everywhere. */
+export const clientProjects = projects.filter(isClientProject);
+/** Everything else is a Mitravya demo project. */
+export const demoProjects = projects.filter((p) => !isClientProject(p));
+
 export const groupedProjects = projectGroups
   .map((g) => ({
     ...g,
-    projects: projects
+    projects: demoProjects
       .filter((p) => g.categories.includes(p.category))
       .sort((a, b) => Number(!!b.flagship) - Number(!!a.flagship)),
   }))

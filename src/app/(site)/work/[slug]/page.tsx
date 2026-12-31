@@ -89,6 +89,15 @@ export default async function ProjectPage({ params }: Props) {
         ))}
       </section>
 
+      {p.clientQuote && (
+        <section className="container-x mt-12">
+          <figure className="rounded-[1.75rem] border border-gold/40 bg-gold/5 p-8">
+            <blockquote className="font-display text-2xl leading-snug text-white">“{p.clientQuote.text}”</blockquote>
+            <figcaption className="mt-4 text-sm text-fog">— {p.clientQuote.by}, {p.clientQuote.role}</figcaption>
+          </figure>
+        </section>
+      )}
+
       <section className="container-x mt-24 grid gap-14 lg:grid-cols-12">
         <div className="space-y-14 lg:col-span-8">
           {[

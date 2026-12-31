@@ -19,7 +19,8 @@ const gscToken = (() => {
 })();
 
 // Runs before first paint so there is no flash of the wrong theme. Dark is the brand default.
-const themeScript = `try{var t=localStorage.getItem("mv-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}`;
+// Dark is the default for everyone. Only an explicit choice made with the toggle (stored under the v2 key) switches to light.
+const themeScript = `try{var t=localStorage.getItem("mv-theme-v2");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}`;
 
 // Google tag (GTM container). Consent Mode v2 defaults to denied and only grants analytics
 // once the visitor picks "Accept all" in CookieBanner, matching what the banner promises.
@@ -36,11 +37,8 @@ const gtmLoader = `(function(){var d=0;function go(){if(d)return;d=1;dataLayer.p
 addEventListener("load",function(){setTimeout(go,5000)});})();`;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#05050a" },
-    { media: "(prefers-color-scheme: light)", color: "#f2f3f6" },
-  ],
-  colorScheme: "dark light",
+  themeColor: "#05050a",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };

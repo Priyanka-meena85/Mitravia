@@ -380,7 +380,7 @@ export default async function Home() {
               eyebrow="Meet the founder"
               title="Built by an engineer who"
               accent="ships."
-              text="Mitravya is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation (OxMaint AI, iFactory AI, FleetRabbit), researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
+              text="Mitravya is led by Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation, researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-2xl leading-relaxed text-fog">
@@ -397,7 +397,7 @@ export default async function Home() {
 
       {/* TESTIMONIALS */}
       <section className="container-x mt-36">
-        <SectionHeading eyebrow="Recommendations" title="Trusted by teams who" accent="build." align="center" />
+        <SectionHeading eyebrow="Colleague & mentor feedback" title="What people I’ve worked" accent="with say." align="center" />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>

@@ -66,7 +66,6 @@ const graph = {
       url: `${site.url}/about`,
       worksFor: { "@id": orgId },
       sameAs: [site.founder.linkedin, site.founder.github, site.founder.portfolio],
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Government Engineering College, Ajmer" },
       knowsAbout: ["Next.js", "React", "Node.js", "TypeScript", "MongoDB", "Technical SEO", "Web Security", "Answer Engine Optimization"],
       address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.country },
     },

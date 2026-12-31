@@ -61,20 +61,18 @@ export const learnNav = [
 ] as const;
 
 export const stats = [
-  { value: 3, suffix: "", label: "Enterprise SaaS products shipped", note: "OxMaint AI, iFactory AI & FleetRabbit" },
-  { value: projects.length, suffix: "+", label: "Live platforms deployed", note: "Healthcare, marketplace, export, CRM, retail, PropTech" },
+  { value: 3, suffix: "", label: "Enterprise SaaS platforms shipped", note: "At JRS Innovation" },
+  { value: projects.length, suffix: "+", label: "Client products & demos built", note: "Healthcare, marketplace, export, CRM, retail, PropTech" },
   { value: 50, suffix: "+", label: "Pages / day automated", note: "JSON-to-web SEO pipeline" },
   { value: 40, suffix: "%", label: "Organic visibility lift", note: "From automated technical SEO" },
 ];
 
 export const pedigree = [
-  "JRS Innovation · Enterprise SaaS",
+  "Mitravya · Product Engineering Studio",
+  "House of D’Seehra · Client Product",
   "DRDO · Applied Cryptography R&D",
   "GAIL (India) Ltd. · Anomaly Detection",
-  "OxMaint AI",
-  "iFactory AI",
-  "FleetRabbit",
-  "GEC Ajmer · B.Tech CSE",
+  "JRS Innovation · Enterprise SaaS",
 ];
 
 export const testimonials = [
@@ -87,14 +85,14 @@ export const testimonials = [
   {
     quote:
       "During her research internship at DRDO, Priyanka demonstrated exceptional technical acumen.",
-    name: "Internship Supervisor Evaluation",
-    role: "DRDO · Verified Project Review",
+    name: "Internship supervisor",
+    role: "DRDO · Internship project review",
   },
   {
     quote:
       "Priyanka developed a robust water-consumption monitoring and anomaly detection system using Python and SQL.",
-    name: "Engineering Mentor Evaluation",
-    role: "GAIL (India) Limited · Verified Trainee Review",
+    name: "Engineering mentor",
+    role: "GAIL (India) Limited · Trainee review",
   },
 ];
 
@@ -105,7 +103,7 @@ export const experience = [
     period: "Feb 2026 – Present",
     place: "Jaipur, Rajasthan",
     points: [
-      "Built REST APIs on Node.js/Express and Next.js (SSR/ISR) frontends across 3 live SaaS platforms — OxMaint AI, iFactory AI and FleetRabbit.",
+      "Built REST APIs on Node.js/Express and Next.js (SSR/ISR) frontends across 3 live enterprise SaaS platforms.",
       "Raised Lighthouse Performance to 85+ with LCP under 2.5s and CLS under 0.1.",
       "Built a Node.js content automation pipeline (XML sitemaps, JSON-LD, automated QA) publishing 50+ pages/day and driving a 40% organic traffic surge.",
       "Shipped internal analytics dashboards on the Google Search Console and Ahrefs APIs.",
