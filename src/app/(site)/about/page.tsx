@@ -80,8 +80,8 @@ export default function AboutPage() {
         <SectionHeading eyebrow="Experience" title="Where the craft was" accent="forged." />
         <ol className="relative mt-14 space-y-6 border-l border-white/10 pl-8 sm:pl-12">
           {experience.map((e, i) => (
-            <Reveal key={e.org} delay={i * 0.06}>
-              <li className="relative">
+            <li key={e.org} className="relative">
+              <Reveal delay={i * 0.06}>
                 <span aria-hidden className="absolute -left-[41px] top-8 h-4 w-4 rounded-full border-2 border-ink bg-gradient-to-br from-violet to-cyan shadow-[0_0_20px_rgba(139,92,246,0.8)] sm:-left-[57px]" />
                 <div className="ring-gradient rounded-[1.75rem] bg-ink-2 p-7 sm:p-9">
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
@@ -97,8 +97,8 @@ export default function AboutPage() {
                     ))}
                   </ul>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </section>

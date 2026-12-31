@@ -14,7 +14,8 @@ export default function ProjectCard({ p, index, large = false }: { p: Project; i
       <article className={`ring-gradient group flex h-full flex-col overflow-hidden rounded-[2rem] card-surface ${p.kind === "client" ? "ring-1 ring-gold/40 shadow-[0_0_0_1px_rgba(233,196,106,0.25),0_24px_60px_-30px_rgba(233,196,106,0.35)]" : ""}`}>
         <Link
           href={`/work/${p.slug}`}
-          aria-label={`Open ${p.name} case study`}
+          aria-hidden="true"
+          tabIndex={-1}
           className={`relative block overflow-hidden ${large ? "h-72 sm:h-80" : "h-56"}`}
           style={{ transform: "translateZ(30px)" }}
         >

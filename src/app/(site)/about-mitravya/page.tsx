@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 const pillars = [
   {
     Icon: Code2,
-    title: "Direct Founder-Engineer Delivery",
-    text: "You speak directly with Priyanka Meena from scoping call to production deploy — eliminating agency hand-offs, middle layers, and lost requirements.",
+    title: "Founder-Led, Team-Delivered",
+    text: "You speak directly with founder Priyanka Meena from scoping call to production deploy, while a dedicated backend engineer, security engineer and social media manager build, secure and promote your product. No middle layers, no lost requirements.",
   },
   {
     Icon: Zap,

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { experience, faqs, site, skills, stats } from "@/lib/site";
+import { experience, faqs, site, skills, stats, team } from "@/lib/site";
 import { process as steps, services } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
 import { projects } from "@/lib/projects";
@@ -21,6 +21,7 @@ export async function GET() {
     `- About Mitravya: ${site.url}/about-mitravya`,
     `- Blogs & Guides: ${site.url}/blogs`,
     `- Founder: ${site.founder.name} (${site.founder.role})`,
+    `- Team: ${team.map((m) => m.role).join(", ")}`,
     `- Location: ${site.location.city}, ${site.location.region}, ${site.location.countryName} (serving clients globally)`,
     `- Email: ${site.email}`,
     `- Compose in Gmail: ${site.gmailHref}`,
