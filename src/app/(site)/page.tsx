@@ -14,6 +14,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import TiltCard from "@/components/TiltCard";
 import Faq from "@/components/Faq";
 import CTA from "@/components/CTA";
+import ClientStories from "@/components/ClientStories";
 import { faqs, pedigree, site, stats, team, testimonials } from "@/lib/site";
 import { services, process } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
@@ -402,6 +403,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* CLIENT STORIES */}
+      <ClientStories />
 
       {/* TESTIMONIALS */}
       <section className="container-x mt-36">
