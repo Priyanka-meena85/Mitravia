@@ -18,7 +18,7 @@ export const revalidate = 900;
 export const metadata: Metadata = pageMetadata({
   title: "Resource Center — Guides, Case Studies & Insights",
   description:
-    "The Mitravya Resource Center: in-depth articles, engineering blogs, case studies of live products and answers to common questions — all in one place.",
+    "The Mitravya Resource Center: in-depth articles, engineering blogs, case studies of demos and client products and answers to common questions — all in one place.",
   path: "/resources",
 });
 
@@ -31,8 +31,8 @@ export default async function ResourcesPage() {
   ]);
   const hubs = [
     { href: "/articles", title: "Articles", text: "In-depth guides on SEO, speed and security.", count: `${articles.length} guides`, Icon: BookOpen },
-    { href: "/blogs", title: "All Blogs & Guides", text: "Complete Mitravya publication index.", count: `${posts.length} posts`, Icon: PenLine },
-    { href: "/work", title: "Case Studies", text: "How our live products were designed and built.", count: `${projects.length} projects`, Icon: Briefcase },
+    { href: "/blog", title: "Blog", text: "Complete Mitravya publication index.", count: `${posts.length} posts`, Icon: PenLine },
+    { href: "/work", title: "Case Studies", text: "How our demos and client products were built.", count: `${projects.length} projects`, Icon: Briefcase },
     { href: "/faq", title: "FAQ's", text: "Pricing, timelines and process answered.", count: "10 answers", Icon: HelpCircle },
     { href: "/contact", title: "Support", text: "Questions about a project? Talk to us.", count: "Reply in 1 day", Icon: LifeBuoy },
   ];

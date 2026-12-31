@@ -102,7 +102,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
   const pill = (
     <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
   );
-  const linkCls = (on: boolean) => `relative rounded-full px-3.5 py-2 text-sm transition-colors ${on ? "text-white" : "text-fog hover:text-white"}`;
+  const linkCls = (on: boolean) => `relative whitespace-nowrap rounded-full px-2 py-2 text-[13px] transition-colors xl:px-3.5 xl:text-sm ${on ? "text-white" : "text-fog hover:text-white"}`;
 
   const trigger = (id: MenuId, label: string) => (
     <button
@@ -135,7 +135,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
       <div
         ref={bar}
         onMouseLeave={scheduleClose}
-        className={`relative mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 ${
+        className={`relative mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 ${
           menu || open
             ? "nav-glass !bg-ink-2"
             : scrolled
@@ -143,7 +143,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
             : "border border-white/[0.06] bg-ink/80 backdrop-blur-md"
         }`}
       >
-        <Link href="/" aria-label="Mitravya home">
+        <Link href="/" aria-label="Mitravya home" className="shrink-0">
           <Logo size="md" />
         </Link>
 
@@ -162,7 +162,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/book-demo" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+          <Link href="/book-demo" className="btn-primary hidden shrink-0 whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
             Book a demo <ArrowUpRight className="h-4 w-4" />
           </Link>
           <button
@@ -317,7 +317,7 @@ export default function Header({ latest = [] }: { latest?: LatestPost[] }) {
                 <div className="col-span-3 flex flex-col gap-3 p-1">
                   <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
                     <p className="text-sm font-semibold text-white">Real clients, live demos</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-fog">Client products run in production. Demos show what we can build for you.</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-fog">Client products are used by real businesses. Demos show what we can build for you.</p>
                     <Link href="/work" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cyan hover:text-white">
                       All projects <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>

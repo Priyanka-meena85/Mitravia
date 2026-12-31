@@ -1,25 +1,23 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight, Check, MessageCircle, Quote } from "@/components/Icons";
 import HeroCanvas from "@/components/HeroCanvas";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { Greeting, HeroChat, Squiggle } from "@/components/HeroHuman";
-import { IconTile, IntegrationIcon, SolutionIcon } from "@/components/MenuIcons";
+import { IconTile, SolutionIcon } from "@/components/MenuIcons";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import Counter from "@/components/Counter";
-import PostCard from "@/components/PostCard";
-import ServiceIcon from "@/components/ServiceIcon";
 import TiltCard from "@/components/TiltCard";
 import Faq from "@/components/Faq";
-import CTA from "@/components/CTA";
+import ContactForm from "@/components/ContactForm";
+import Pricing from "@/components/Pricing";
+import TeamList from "@/components/TeamList";
 import ClientStories from "@/components/ClientStories";
-import { faqs, pedigree, site, stats, team, testimonials } from "@/lib/site";
-import { services, process } from "@/lib/services";
+import { contactLinks, faqs, pedigree, site, stats, testimonials } from "@/lib/site";
+import { process } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
-import { integrationGroups } from "@/lib/integrations";
-import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: {
@@ -46,9 +44,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Home() {
-  const posts = (await getAllPosts()).slice(0, 3);
-
+export default function Home() {
   return (
     <>
       {/* HERO */}
@@ -75,10 +71,15 @@ export default async function Home() {
               Custom web development, SaaS platforms, and technical SEO — built by a dedicated team of engineers, led by founder Priyanka Meena, from discovery call to launch.
             </p>
 
-            <div className="rise mt-7 sm:mt-9" style={{ animationDelay: "360ms" }}>
+            <div className="rise mt-7 flex flex-wrap gap-3 sm:mt-9" style={{ animationDelay: "360ms" }}>
               <Link href="/book-demo" className="btn-primary !px-7 !py-3.5">
                 Start with a free call <ArrowUpRight className="h-4 w-4" />
               </Link>
+              {contactLinks.whatsappHref && (
+                <a href={contactLinks.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-7 !py-3.5">
+                  <MessageCircle className="h-4 w-4" /> WhatsApp us
+                </a>
+              )}
             </div>
 
             <div className="rise mt-10 flex flex-col gap-5 sm:flex-row sm:items-center" style={{ animationDelay: "420ms" }}>
@@ -117,7 +118,7 @@ export default async function Home() {
         </div>
       </section>
 
-{/* PEDIGREE MARQUEE */}
+      {/* PEDIGREE MARQUEE */}
       <section aria-label="Experience" className="relative border-y border-white/[0.06] py-7">
         <p className="sr-only">Engineering experience across</p>
         <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
@@ -131,6 +132,9 @@ export default async function Home() {
           </ul>
         </div>
       </section>
+
+      {/* CLIENT STORIES */}
+      <ClientStories />
 
       {/* STATS */}
       <section className="container-x mt-28">
@@ -153,7 +157,7 @@ export default async function Home() {
           eyebrow="Your starting point"
           title="You do not need a blank"
           accent="page."
-          text="Choose the faster route that fits your idea. We can customize a proven product or design a completely custom system around your workflow."
+          text="Choose the faster route that fits your idea. We can customize a working demo or design a completely custom system around your workflow."
           align="center"
         />
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -163,16 +167,16 @@ export default async function Home() {
               <span className="relative font-mono text-xs uppercase tracking-[0.18em] text-cyan">Fastest route</span>
               <h3 className="relative mt-5 max-w-md text-3xl font-semibold tracking-tight text-white">Customize an existing project</h3>
               <p className="relative mt-4 max-w-xl text-sm leading-relaxed text-fog">
-                Start with a live clinic, marketplace, restaurant, retail or SaaS foundation, then adapt the design, workflows, integrations and features for your business.
+                Start with a working clinic, marketplace, restaurant, retail or SaaS foundation, then adapt the design, workflows, integrations and features for your business.
               </p>
               <ul className="relative mt-6 grid gap-2 text-sm text-white/85 sm:grid-cols-2">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Proven user journeys</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Ready-made user journeys</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan" /> Faster delivery</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-violet" /> Live demo available</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Tailored branding</li>
               </ul>
               <span className="relative mt-auto inline-flex items-center gap-2 pt-8 font-medium text-white">
-                Explore live projects <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                Explore projects <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           </Reveal>
@@ -206,7 +210,7 @@ export default async function Home() {
             eyebrow="Solutions"
             title="Built for your"
             accent="industry."
-            text="Each of these runs in production today. Pick the closest match and we’ll tailor it — or build something entirely new."
+            text="Working demos and client products you can explore. Pick the closest match and we’ll tailor it — or build something entirely new."
           />
           <Reveal>
             <Link href="/solutions" className="btn-ghost shrink-0">All solutions <ArrowRight className="h-4 w-4" /></Link>
@@ -226,86 +230,11 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-5">
-          <Link href="/custom-web-development" className="ring-gradient group relative flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-ink-2 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-            <div aria-hidden className="absolute -left-10 -top-16 h-52 w-52 rounded-full bg-violet/25 blur-[90px]" />
-            <div aria-hidden className="absolute -bottom-16 right-10 h-52 w-52 rounded-full bg-cyan/15 blur-[90px]" />
-            <div className="relative">
-              <p className="hand text-3xl text-gold">Don’t see your industry?</p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                We build <span className="font-display font-normal italic text-gradient">custom</span> web products from scratch.
-              </p>
-              <p className="mt-2 max-w-xl text-sm text-fog">Schools, gyms, logistics, NGOs, internal tools, brand-new ideas — if it runs in a browser, we can build it.</p>
-            </div>
-            <span className="btn-primary relative shrink-0"><Sparkles className="h-4 w-4" /> Share your idea</span>
-          </Link>
-        </Reveal>
       </section>
 
-      
-{/* SERVICES */}
-      <section className="container-x mt-36">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="What we do"
-            title="Everything your product needs,"
-            accent="engineered."
-            text="One team from idea to launch: product architecture, beautiful interfaces, robust APIs, and the technical SEO that brings customers in."
-          />
-          <Reveal>
-            <Link href="/services" className="btn-ghost shrink-0">All services <ArrowRight className="h-4 w-4" /></Link>
-          </Reveal>
-        </div>
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 3) * 0.08}>
-              <TiltCard className="rounded-[1.75rem]" intensity={6}>
-                <Link href={`/services#${s.id}`} className="ring-gradient flex h-full flex-col rounded-[1.75rem] bg-ink-2 p-8 transition-colors hover:bg-ink-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-violet/30 to-cyan/10 text-white ring-1 ring-white/10" style={{ transform: "translateZ(40px)" }}>
-                    <ServiceIcon name={s.icon} />
-                  </span>
-                  <h3 className="mt-7 text-xl font-semibold text-white">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-fog">{s.short}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-white/80">
-                    Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <Pricing />
 
-      {/* INTEGRATIONS */}
-      <section className="container-x mt-36">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Integrations"
-            title="Plugs into the tools you"
-            accent="already use."
-            text="WhatsApp, AI, payments, sign-in, databases, search tools and your existing software — wired in properly. Don’t see it here? We can connect almost any API or build a custom bridge."
-          />
-          <Reveal>
-            <Link href="/integrations" className="btn-ghost shrink-0">All integrations <ArrowRight className="h-4 w-4" /></Link>
-          </Reveal>
-        </div>
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {integrationGroups.map((g, i) => (
-            <Reveal key={g.id} delay={(i % 3) * 0.05}>
-              <Link href={`/integrations#${g.id}`} className="group flex h-full items-start gap-4 rounded-[1.5rem] border border-white/[0.07] p-5 transition hover:border-white/25 hover:bg-white/[0.02]">
-                <IconTile><IntegrationIcon name={g.icon} /></IconTile>
-                <span>
-                  <span className="block font-medium text-white">{g.name}</span>
-                  <span className="text-sm text-fog">{g.short}</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      
-{/* PROCESS */}
+      {/* PROCESS */}
       <section className="container-x mt-36">
         <SectionHeading eyebrow="How we work" title="A clear path from idea to" accent="launch." align="center" />
         <div className="relative mt-16 grid gap-6 md:grid-cols-4">
@@ -319,45 +248,6 @@ export default async function Home() {
               <p className="mt-3 text-sm leading-relaxed text-fog">{p.text}</p>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* ABOUT MITRAVYA */}
-      <section aria-labelledby="about-mitravya-heading" className="container-x mt-36">
-        <div className="ring-gradient relative overflow-hidden rounded-[2.25rem] bg-ink-2 p-8 sm:p-12">
-          <div aria-hidden className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-violet/15 blur-[90px]" />
-          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <span className="eyebrow">
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-cyan" />
-                About Mitravya
-              </span>
-              <h2 id="about-mitravya-heading" className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-                Engineering built like a <span className="font-display font-normal italic text-gradient">trusted friend.</span>
-              </h2>
-              <p className="mt-5 max-w-2xl leading-relaxed text-fog">
-                <strong className="font-semibold text-white">Mitravya</strong> (rooted in <em>Mitra</em>, meaning friend) is a Jaipur-based web development and SaaS engineering studio led by founder Priyanka Meena with a dedicated team. Whether you adapt one of our production platforms or build a custom web system from scratch, you talk directly to the engineers writing your code.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/about-mitravya" className="btn-primary">About Mitravya <ArrowRight className="h-4 w-4" /></Link>
-                <Link href="/services" className="btn-ghost">Explore services</Link>
-                <Link href="/blogs" className="btn-ghost">Read Mitravya blogs</Link>
-              </div>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
-              {[
-                { label: "Custom Web & SaaS", text: "Next.js, React, Node.js, and MongoDB/PostgreSQL platforms built end-to-end." },
-                { label: "Direct Ownership", text: "Full source code, repository, and deployment ownership from day one." },
-                { label: "Search & Speed Ready", text: "Semantic HTML, JSON-LD schema, XML sitemaps, and sub-2.5s Core Web Vitals." },
-                { label: "Security First", text: "Role-based access, CSRF/IDOR hardening, and audited API architecture." },
-              ].map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-                  <h3 className="text-sm font-semibold text-white">{item.label}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-fog">{item.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -381,31 +271,21 @@ export default async function Home() {
               eyebrow="Meet the team"
               title="A small team that"
               accent="ships."
-              text="Mitravya is a team led by founder Priyanka Meena — a full-stack software engineer who builds production SaaS at JRS Innovation, researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
+              text="Mitravya is a team led by founder Priyanka Meena — a full-stack software engineer who builds features for enterprise SaaS platforms at JRS Innovation, researched applied cryptography at DRDO, and built anomaly-detection systems at GAIL."
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-2xl leading-relaxed text-fog">
                 You talk directly to the founder, and a dedicated team builds, secures and promotes your product. No lost-in-translation hand-offs, honest timelines, and engineering decisions made with your business goals in mind.
               </p>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                {team.map((m) => (
-                  <li key={m.role} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-                    <p className="text-sm font-semibold text-white">{m.role}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-fog">{m.text}</p>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-7"><TeamList /></div>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/about" className="btn-primary">About Priyanka <ArrowUpRight className="h-4 w-4" /></Link>
+                <Link href="/about" className="btn-primary">About us <ArrowUpRight className="h-4 w-4" /></Link>
                 <a href={site.founder.portfolio} target="_blank" rel="noopener" className="btn-ghost">Personal portfolio</a>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
-
-      {/* CLIENT STORIES */}
-      <ClientStories />
 
       {/* TESTIMONIALS */}
       <section className="container-x mt-36">
@@ -426,30 +306,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* INSIGHTS */}
-      {posts.length > 0 && (
-        <section className="container-x mt-36">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow="Insights"
-              title="Notes from the"
-              accent="build room."
-              text="Practical articles on SEO engineering, performance and security — drawn from real projects."
-            />
-            <Reveal>
-              <Link href="/blog" className="btn-ghost shrink-0">All articles <ArrowRight className="h-4 w-4" /></Link>
-            </Reveal>
-          </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {posts.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.08}>
-                <PostCard post={p} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* FAQ */}
       <section className="container-x mt-36 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -460,7 +316,19 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      <CTA />
+      {/* SHORT ENQUIRY FORM */}
+      <section id="enquire" className="container-x mt-36 grid scroll-mt-28 items-start gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHeading eyebrow="Start here" title="Tell us what you" accent="need." text="Three quick fields. We reply within one business day." />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/book-demo" className="btn-ghost">Book a free call <ArrowUpRight className="h-4 w-4" /></Link>
+            {contactLinks.whatsappHref && (
+              <a href={contactLinks.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-ghost"><MessageCircle className="h-4 w-4" /> WhatsApp us</a>
+            )}
+          </div>
+        </div>
+        <Reveal className="lg:col-span-7"><ContactForm mode="quick" /></Reveal>
+      </section>
     </>
   );
 }

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ExternalLink, Mail, MapPin } from "@/components/Icons";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "@/components/Icons";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { InstallAppButton } from "./PwaClient";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "./Icons";
-import { site, nav } from "@/lib/site";
+import { contactLinks, site, nav } from "@/lib/site";
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
 
@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="md:col-span-2">
           <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Company</h2>
           <ul className="mt-5 space-y-3 text-sm text-fog">
-            {[{ href: "/about-mitravya", label: "About Mitravya" }, { href: "/solutions", label: "Solutions" }, { href: "/integrations", label: "Integrations" }, { href: "/custom-web-development", label: "Custom web development" }, ...nav.filter((n) => n.href !== "/services"), { href: "/blogs", label: "All Blogs & Guides" }, { href: "/blog", label: "Build Stories" }, { href: "/articles", label: "Articles" }, { href: "/resources", label: "Resource Center" }, { href: "/faq", label: "FAQ's" }].map((n) => (
+            {[{ href: "/solutions", label: "Solutions" }, { href: "/integrations", label: "Integrations" }, { href: "/custom-web-development", label: "Custom web development" }, ...nav.filter((n) => n.href !== "/services"), { href: "/blog", label: "Blog" }, { href: "/articles", label: "Articles" }, { href: "/resources", label: "Resource Center" }, { href: "/faq", label: "FAQ's" }].map((n) => (
               <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>
             ))}
             <li><Link className="hover:text-white" href="/book-demo">Book a demo</Link></li>
@@ -60,6 +60,8 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-fog">
             <li><a className="flex items-center gap-2 hover:text-white" href={site.emailHref}><Mail className="h-4 w-4 shrink-0" />{site.email}</a></li>
             <li><a className="flex items-center gap-2 hover:text-white" href={site.gmailHref} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4 shrink-0" />Compose in Gmail</a></li>
+            {contactLinks.telHref && <li><a className="flex items-center gap-2 hover:text-white" href={contactLinks.telHref}><Phone className="h-4 w-4 shrink-0" />{contactLinks.phoneDisplay}</a></li>}
+            {contactLinks.whatsappHref && <li><a className="flex items-center gap-2 hover:text-white" href={contactLinks.whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4 shrink-0" />WhatsApp us</a></li>}
             <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0" />{site.location.city}, {site.location.countryName}</li>
           </ul>
           <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white">Recent work</h3>

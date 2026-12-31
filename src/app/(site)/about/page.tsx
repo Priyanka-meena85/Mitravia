@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "@/components/Icons";
+import { ArrowUpRight, CheckCircle2, MapPin } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import TiltCard from "@/components/TiltCard";
+import TeamList from "@/components/TeamList";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
@@ -13,17 +14,27 @@ import { pageMetadata } from "@/lib/seo";
 import { experience, site, skills, testimonials } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Priyanka Meena – Founder & Full-Stack Engineer at Mitravya",
+  title: "About Mitravya – Our Story, Team & Founder Priyanka Meena",
+  absoluteTitle: true,
   description:
-    "Meet Priyanka Meena, founder of Mitravya: full-stack software engineer building production SaaS at JRS Innovation, with R&D experience at DRDO and GAIL. Next.js, Node.js, TypeScript.",
+    "Mitravya is a web development and SaaS studio in Jaipur, India, led by Priyanka Meena, a full-stack engineer with experience at JRS Innovation, DRDO and GAIL.",
   path: "/about",
-  type: "profile",
 });
 
+const partners = [
+  "Clinics & multi-speciality healthcare practices",
+  "Local service marketplaces & booking platforms",
+  "Restaurants & multi-branch hospitality brands",
+  "Retail storefronts needing calculators or try-on tools",
+  "Real estate & zero-brokerage rental operators",
+  "Founders & SaaS teams launching custom MVPs",
+];
+
 const values = [
-  { t: "Ownership", d: "Features owned end-to-end — schema, API, UI, deployment and monitoring." },
+  { t: "Ownership", d: "Features owned end-to-end — design, build, launch and monitoring." },
+  { t: "You own everything", d: "The code, the database and the hosting accounts are yours. No lock-in." },
   { t: "Speed that ranks", d: "Sub-2.5s loads and technical SEO are requirements, not extras." },
-  { t: "Security by default", d: "RBAC, ownership checks and audit logs from the first commit." },
+  { t: "Security by default", d: "People only see their own data, and important changes are logged, from day one." },
   { t: "Honest delivery", d: "Clear scope, weekly demos and timelines we actually keep." },
 ];
 
@@ -38,7 +49,31 @@ export default function AboutPage() {
         text="Mitravya — from 'Mitra', a friend — is a product engineering studio that treats every client's product like our own."
       />
 
-      <section className="container-x mt-10 grid items-start gap-12 lg:grid-cols-12">
+      <section className="container-x mt-10 grid gap-5 lg:grid-cols-12">
+        <Reveal className="ring-gradient rounded-[2rem] bg-ink-2 p-8 sm:p-10 lg:col-span-7">
+          <h2 className="text-2xl font-semibold text-white sm:text-3xl">Why Mitravya exists</h2>
+          <div className="mt-5 space-y-4 leading-relaxed text-fog">
+            <p>
+              Growing businesses often hit the same wall: templates break as soon as their work gets specific, while large agencies hand projects to junior teams and disappear after launch.
+            </p>
+            <p>
+              Mitravya bridges that gap. You can start from one of our working demos and adapt it, or have something built from the ground up. Either way you see progress every week, and the code and hosting accounts are handed over to you.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08} className="rounded-[2rem] border border-white/[0.08] p-8 sm:p-10 lg:col-span-5">
+          <h2 className="text-2xl font-semibold text-white">Who we work with</h2>
+          <ul className="mt-5 space-y-3">
+            {partners.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-white/90">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan" /> {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
+      <section id="priyanka" className="container-x mt-28 grid scroll-mt-28 items-start gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <TiltCard className="rounded-[2.5rem]" intensity={8}>
             <div className="ring-gradient relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-ink-2">
@@ -68,7 +103,6 @@ export default function AboutPage() {
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/book-demo" className="btn-primary">Work with me <ArrowUpRight className="h-4 w-4" /></Link>
-              <Link href="/about-mitravya" className="btn-ghost">About Mitravya</Link>
               <a href={site.founder.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost"><LinkedinIcon className="h-4 w-4" /> LinkedIn</a>
               <a href={site.founder.github} target="_blank" rel="noopener noreferrer" className="btn-ghost"><GithubIcon className="h-4 w-4" /> GitHub</a>
             </div>
@@ -77,7 +111,12 @@ export default function AboutPage() {
       </section>
 
       <section className="container-x mt-36">
-        <SectionHeading eyebrow="Experience" title="Where the craft was" accent="forged." />
+        <SectionHeading eyebrow="The team" title="Who builds your" accent="product." />
+        <div className="mt-10"><TeamList /></div>
+      </section>
+
+      <section className="container-x mt-36">
+        <SectionHeading eyebrow="Founder’s experience" title="Where the craft was" accent="forged." />
         <ol className="relative mt-14 space-y-6 border-l border-white/10 pl-8 sm:pl-12">
           {experience.map((e, i) => (
             <li key={e.org} className="relative">
@@ -103,7 +142,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="container-x mt-36 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <section className="container-x mt-36 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
         {values.map((v, i) => (
           <Reveal key={v.t} delay={i * 0.06} className="rounded-[1.75rem] border border-white/[0.07] p-7">
             <span className="font-display text-3xl italic text-gold">0{i + 1}</span>
@@ -128,9 +167,9 @@ export default function AboutPage() {
           </div>
         </div>
         <div>
-          <SectionHeading eyebrow="Kind words" title="What colleagues" accent="say." />
+          <SectionHeading eyebrow="Kind words" title="What colleagues and mentors" accent="say." />
           <div className="mt-5 space-y-5">
-            {testimonials.slice(0, 1).map((t) => (
+            {testimonials.map((t) => (
               <Reveal key={t.name} className="rounded-[1.75rem] border border-white/[0.07] p-8">
                 <blockquote className="font-display text-2xl leading-snug text-white">“{t.quote}”</blockquote>
                 <p className="mt-5 text-sm text-fog">— {t.name}, {t.role}</p>
@@ -143,11 +182,12 @@ export default function AboutPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          "@id": `${site.url}/about#profile`,
+          "@type": "AboutPage",
+          "@id": `${site.url}/about#page`,
           url: `${site.url}/about`,
-          name: "Priyanka Meena — Founder of Mitravya",
-          mainEntity: { "@id": `${site.url}/#founder` },
+          name: "About Mitravya",
+          mainEntity: { "@id": `${site.url}/#organization` },
+          about: { "@id": `${site.url}/#founder` },
         }}
       />
       <CTA title="Let's build something together" />

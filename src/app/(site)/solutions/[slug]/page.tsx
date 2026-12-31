@@ -100,7 +100,7 @@ export default async function SolutionPage({ params }: Props) {
       {project && (
         <section className="container-x mt-28 grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="Proof, not promises" title="Already live:" accent={project.name} text={project.outcome} />
+            <SectionHeading eyebrow={project.kind === "client" ? "Client product" : "Working demo"} title="See it working:" accent={project.name} text={project.outcome} />
             <ul className="mt-8 grid grid-cols-3 gap-3">
               {project.metrics.map((m) => (
                 <li key={m.label} className="rounded-2xl border border-white/[0.07] p-4">
@@ -116,7 +116,7 @@ export default async function SolutionPage({ params }: Props) {
 
       {extraProjects.length > 0 && (
         <section className="container-x mt-28">
-          <SectionHeading eyebrow="More live work" title="Related projects" accent="we have shipped." />
+          <SectionHeading eyebrow="More of our work" title="Related projects" accent="to explore." />
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {extraProjects.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 3) * 0.08}>

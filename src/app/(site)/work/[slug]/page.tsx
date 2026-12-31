@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
       >
         <Reveal delay={0.1} className="mt-9 flex flex-wrap gap-3">
           {p.live && (
-            <a href={p.live} target="_blank" rel="noopener" className="btn-primary">View live product <ArrowUpRight className="h-4 w-4" /></a>
+            <a href={p.live} target="_blank" rel="noopener" className="btn-primary">{p.kind === "client" ? "Visit live site" : "Open live demo"} <ArrowUpRight className="h-4 w-4" /></a>
           )}
           {p.github && (
             <a href={p.github} target="_blank" rel="noopener" className="btn-ghost"><GithubIcon className="h-4 w-4" /> Source code</a>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, ExternalLink } from "@/components/Icons";
+import { Mail, MapPin, ExternalLink, MessageCircle, Phone } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/Icons";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { contactLinks, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Start Your Project",
@@ -16,6 +16,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   const channels = [
+    ...(contactLinks.whatsappHref ? [{ Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: contactLinks.whatsappHref }] : []),
+    ...(contactLinks.telHref ? [{ Icon: Phone, label: "Phone", value: contactLinks.phoneDisplay, href: contactLinks.telHref }] : []),
     { Icon: Mail, label: "Email", value: site.email, href: site.emailHref },
     { Icon: ExternalLink, label: "Gmail", value: "Compose directly in Gmail", href: site.gmailHref },
     { Icon: LinkedinIcon, label: "LinkedIn", value: "Priyanka Meena", href: site.founder.linkedin },

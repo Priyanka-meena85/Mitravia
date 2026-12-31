@@ -11,6 +11,9 @@ function resolveSiteUrl() {
     return CANONICAL;
   }
 }
+/** Public contact address. Set NEXT_PUBLIC_CONTACT_EMAIL to a mitravya.com mailbox once that mailbox can receive mail. */
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "Priyankameena4656@gmail.com";
+
 export const site = {
   name: "Mitravya",
   legalName: "Mitravya",
@@ -19,10 +22,10 @@ export const site = {
     "Mitravya is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
   url: resolveSiteUrl(),
   locale: "en_IN",
-  email: "Priyankameena4656@gmail.com",
-  emailHref: "mailto:Priyankameena4656@gmail.com",
+  email: contactEmail,
+  emailHref: `mailto:${contactEmail}`,
   gmailHref:
-    "https://mail.google.com/mail/?view=cm&fs=1&to=Priyankameena4656@gmail.com&su=Project%20Enquiry%20%E2%80%94%20Mitravya",
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=Project%20Enquiry%20%E2%80%94%20Mitravya`,
   instagram: "https://www.instagram.com/mitra_vya/",
   instagramHandle: "@mitra_vya",
   location: { city: "Jaipur", region: "Rajasthan", country: "IN", countryName: "India" },
@@ -65,26 +68,29 @@ export const nav = [
 
 export const learnNav = [
   { href: "/resources", label: "Resource Center", text: "Guides, playbooks and everything in one place", icon: "library" },
-  { href: "/blog", label: "Blogs", text: "Build stories and engineering notes", icon: "pen" },
+  { href: "/blog", label: "Blog", text: "Build stories, guides and engineering notes", icon: "pen" },
   { href: "/articles", label: "Articles", text: "In-depth guides on SEO, speed and security", icon: "book" },
-  { href: "/work", label: "Case Studies", text: "How our live products were built", icon: "briefcase" },
+  { href: "/work", label: "Case Studies", text: "How our demos and client products were built", icon: "briefcase" },
   { href: "/faq", label: "FAQ's", text: "Pricing, timelines and process answered", icon: "help" },
   { href: "/contact", label: "Support", text: "Talk to us — we reply within a day", icon: "life" },
 ] as const;
 
 export const stats = [
-  { value: 3, suffix: "", label: "Enterprise SaaS platforms shipped", note: "At JRS Innovation" },
+  { value: 3, suffix: "", label: "Enterprise SaaS platforms we built features for", note: "Founder\u2019s work at JRS Innovation" },
   { value: projects.length, suffix: "+", label: "Client products & demos built", note: "Healthcare, marketplace, export, CRM, retail, PropTech" },
   { value: 50, suffix: "+", label: "Pages / day automated", note: "JSON-to-web SEO pipeline" },
   { value: 40, suffix: "%", label: "Organic visibility lift", note: "From automated technical SEO" },
 ];
 
-export const team = [
-  { role: "Founder & Full-Stack Lead", name: "Priyanka Meena", text: "Scopes every project, owns architecture and delivery." },
+/** Add a real name and photo (under /public/images) to a member once they have agreed to be shown. */
+export type TeamMember = { role: string; name?: string; image?: string; text: string };
+
+export const team: TeamMember[] = [
+  { role: "Founder & Full-Stack Lead", name: "Priyanka Meena", image: "/images/priyanka-meena.webp", text: "Scopes every project, owns architecture and delivery." },
   { role: "Backend Engineer", text: "APIs, databases, integrations and performance." },
   { role: "Security Engineer", text: "Access control, hardening, audits and incident readiness." },
   { role: "Social Media Manager", text: "Launch content, brand presence and growth after go-live." },
-] as const;
+];
 
 export const pedigree = [
   "Mitravya · Product Engineering Studio",
@@ -124,7 +130,7 @@ export const experience = [
     points: [
       "Built REST APIs on Node.js/Express and Next.js (SSR/ISR) frontends across 3 live enterprise SaaS platforms.",
       "Raised Lighthouse Performance to 85+ with LCP under 2.5s and CLS under 0.1.",
-      "Built a Node.js content automation pipeline (XML sitemaps, JSON-LD, automated QA) publishing 50+ pages/day and driving a 40% organic traffic surge.",
+      "Built a Node.js content automation pipeline (XML sitemaps, structured data, automated QA) publishing 50+ pages/day and driving a 40% organic traffic surge.",
       "Shipped internal analytics dashboards on the Google Search Console and Ahrefs APIs.",
     ],
   },
@@ -153,8 +159,8 @@ export const experience = [
 export const skills = {
   "Frontend": ["Next.js (App Router, SSR/ISR)", "React 19", "TypeScript", "Tailwind CSS", "PWA", "WCAG / ARIA"],
   "Backend": ["Node.js", "Express", "REST APIs", "MongoDB", "PostgreSQL / SQL", "Firebase"],
-  "Security": ["JWT / OTP auth", "RBAC", "CSRF protection", "IDOR / SQLi hardening", "Applied cryptography"],
-  "Growth & Delivery": ["Core Web Vitals", "Technical SEO & JSON-LD", "AEO", "AI automation", "Vercel & Docker", "GitHub Actions CI"],
+  "Security": ["JWT / OTP auth", "Role-based access", "Protection from forged requests", "Private-data access checks", "Applied cryptography"],
+  "Growth & Delivery": ["Core Web Vitals", "Technical SEO", "AEO", "AI automation", "Vercel & Docker", "GitHub Actions CI"],
 };
 
 export const faqs = [
@@ -168,7 +174,7 @@ export const faqs = [
   },
   {
     q: "Will my website rank on Google?",
-    a: "Every build ships with technical SEO built in: server-rendered pages, semantic HTML, JSON-LD structured data, XML sitemaps, canonical URLs and Core Web Vitals budgets (LCP under 2.5s). Rankings also depend on content and competition, so we help you plan articles and landing pages too.",
+    a: "Every build ships with technical SEO built in: server-rendered pages, details Google can read and show in results, a sitemap, and pages built to load in under 2.5 seconds. Rankings also depend on content and competition, so we help you plan articles and landing pages too.",
   },
   {
     q: "How long does a project take?",
@@ -176,8 +182,22 @@ export const faqs = [
   },
   {
     q: "How do we get started?",
-    a: "Book a free 30-minute demo call. We'll walk through your goals, show relevant live projects, and send a scoped proposal within 48 hours.",
+    a: "Book a free 30-minute demo call. We'll walk through your goals, show relevant demos and client products, and send a scoped proposal within 48 hours.",
   },
+];
+
+/** Starting points and typical timelines, shown on the home and services pages. */
+export const pricing = [
+  { name: "Marketing website", price: "Starts under \u20b91 lakh", time: "2\u20133 weeks", text: "A fast, search-ready site for your business. The price depends on pages and features." },
+  { name: "Web app or SaaS MVP", price: "Priced per milestone", time: "6\u201310 weeks", text: "Portals, stores and dashboards. You pay as each part is delivered." },
+  { name: "Not sure yet?", price: "Free 30-minute call", time: "Proposal in 48 hours", text: "Tell us the problem and you get an itemised, fixed-price proposal." },
+];
+
+/** What happens after launch. Keep the length and monthly price out of here until they are decided. */
+export const afterLaunch = [
+  { title: "Included with every project", text: "A support window after launch to fix problems and answer questions." },
+  { title: "Optional monthly plan", text: "Updates, monitoring, SEO content and new features." },
+  { title: "Agreed before you start", text: "The support length and any monthly cost are written into your proposal." },
 ];
 
 /**

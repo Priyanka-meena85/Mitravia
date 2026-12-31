@@ -67,10 +67,10 @@ const NODES: WorkflowNode[] = [
     y: 149,
     w: 172,
     h: 72,
-    title: "JSON-LD Schema",
+    title: "Search-ready details",
     subtitle: "FAQ · Product · Article",
     accent: "#6366f1",
-    payload: "Injected Schema.org WebPage + BreadcrumbList + FAQPage JSON-LD",
+    payload: "Injected Schema.org page, breadcrumb and FAQ details for search engines",
     Icon: Braces,
   },
   {
@@ -220,7 +220,7 @@ export default function WorkflowTreeAnimation({ interactive = false }: { interac
           className="h-full w-full"
           preserveAspectRatio="xMidYMid meet"
           role="img"
-          aria-label="Animated n8n-style horizontal workflow tree transforming JSON records into static pages, JSON-LD schema, XML sitemaps, and QA checks"
+          aria-label="Animated n8n-style horizontal workflow tree transforming JSON records into static pages, search-ready details, XML sitemaps, and QA checks"
         >
           <defs>
             <filter id="n8n-glow" x="-30%" y="-30%" width="160%" height="160%">

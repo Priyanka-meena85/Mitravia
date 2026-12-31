@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return [
+      // Merged pages keep their old links and search ranking.
+      { source: "/about-mitravya", destination: "/about", permanent: true },
+      { source: "/blogs", destination: "/blog", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

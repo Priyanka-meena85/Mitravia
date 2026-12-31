@@ -35,8 +35,8 @@ export const integrationGroups: IntegrationGroup[] = [
     items: [
       { name: "Firebase Auth", text: "Fast, managed sign-in for patients and customers." },
       { name: "JWT & OTP login", text: "Token sessions and one-time passwords." },
-      { name: "Role-based access (RBAC)", text: "Separate portals and permissions per role." },
-      { name: "CSRF / IDOR protection", text: "Ownership checks and audit logs on every action." },
+      { name: "Role-based access", text: "Separate portals and permissions per role." },
+      { name: "Private-data protection", text: "People can only open their own records, and changes are logged." },
     ],
     seenIn: ["aroclin", "kaammitra"],
   },
@@ -71,13 +71,13 @@ export const integrationGroups: IntegrationGroup[] = [
   {
     id: "seo",
     name: "SEO & Analytics",
-    short: "Search Console, Ahrefs, JSON-LD and sitemaps",
+    short: "Search Console, Ahrefs, rich results and sitemaps",
     icon: "chart",
     description: "Be found on Google and in AI answers — and measure it.",
     items: [
       { name: "Google Search Console API", text: "Impressions, clicks and indexing in your dashboard." },
       { name: "Ahrefs API", text: "Keyword and backlink data alongside your pages." },
-      { name: "JSON-LD structured data", text: "Product, FAQ, Article and Organization schema." },
+      { name: "Rich search results", text: "Product, FAQ and article details Google can show." },
       { name: "XML sitemaps & indexing", text: "Atomic updates with link checks before deploy." },
     ],
     seenIn: ["forgeflow", "ai-content-automation"],

@@ -10,24 +10,24 @@ import { site } from "@/lib/site";
 export const revalidate = 900;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blogs — Build Stories & Engineering Notes",
+  title: "Blog — Build Stories, Guides & Engineering Notes",
   description:
     "The Mitravya blog: behind-the-scenes build stories, case studies and engineering notes on Next.js, Node.js, security and SEO from real client projects.",
   path: "/blog",
 });
 
 export default async function BlogPage() {
-  const [posts, categories] = await Promise.all([getAllPosts({ type: "blog" }), getCategories()]);
+  const [posts, categories] = await Promise.all([getAllPosts(), getCategories()]);
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Blogs", href: "/blog" }]}
-        eyebrow="Blogs"
+        crumbs={[{ name: "Blog", href: "/blog" }]}
+        eyebrow="Blog"
         title="Notes from the"
         accent="build room."
-        text="Build stories and engineering notes — what we shipped, what we learned, and the decisions behind it."
+        text="Build stories, in-depth guides and engineering notes — what we shipped, what we learned, and the decisions behind it."
       />
-      <PostListing posts={posts} categories={categories} allLabel="All blogs" />
+      <PostListing posts={posts} categories={categories} allLabel="All posts" />
       <JsonLd
         data={{
           "@context": "https://schema.org",
