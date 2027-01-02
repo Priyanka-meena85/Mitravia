@@ -48,11 +48,11 @@ export default function ClientStories() {
                 </figure>
               )}
               <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-8 text-sm font-medium">
-                <Link href={`/work/${p.slug}`} aria-label={`Read the ${p.name} case study`} className="inline-flex min-h-11 items-center gap-1.5 text-white hover:text-cyan">
+                <Link href={`/work/${p.slug}`} aria-label={`Read case study: ${p.name}`} className="inline-flex min-h-11 items-center gap-1.5 text-white hover:text-cyan">
                   Read case study <ArrowRight className="h-4 w-4" />
                 </Link>
                 {p.live && (
-                  <a href={p.live} target="_blank" rel="noopener" aria-label={`Visit the ${p.name} website`} className="inline-flex min-h-11 items-center gap-1.5 text-fog hover:text-white">
+                  <a href={p.live} target="_blank" rel="noopener" aria-label={`Visit site: ${p.name}`} className="inline-flex min-h-11 items-center gap-1.5 text-fog hover:text-white">
                     Visit site <ArrowUpRight className="h-4 w-4" />
                   </a>
                 )}

@@ -6,7 +6,8 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import CTA from "@/components/CTA";
 import { process } from "@/lib/services";
-import { markets, site, team } from "@/lib/site";
+import TeamList from "@/components/TeamList";
+import { markets, site } from "@/lib/site";
 
 const title = "How We Work: Process, Security & Code Ownership | Mitravya";
 const description =
@@ -88,14 +89,7 @@ export default function HowWeWorkPage() {
       <section className="container-x mt-28 grid gap-12 lg:grid-cols-2">
         <div>
           <SectionHeading eyebrow="The team" title="Who builds" accent="your project." />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {team.map((m) => (
-              <li key={m.role} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <p className="text-sm font-semibold text-white">{m.role}</p>
-                <p className="mt-1 text-xs leading-relaxed text-fog">{m.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8"><TeamList /></div>
         </div>
         <div>
           <SectionHeading eyebrow="Time zones" title="Calls in" accent="your hours." />
