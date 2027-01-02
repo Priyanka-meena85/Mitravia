@@ -87,7 +87,7 @@ export type TeamMember = { role: string; name?: string; image?: string; text: st
 
 export const team: TeamMember[] = [
   { role: "Founder & Full-Stack Lead", name: "Priyanka Meena", image: "/images/priyanka-meena.webp", text: "Scopes every project, owns architecture and delivery." },
-  { role: "Backend Engineer", text: "APIs, databases, integrations and performance." },
+  { role: "Backend Engineer", name: "Kartik Pareek", image: "/images/kartik-pareek.webp", text: "APIs, databases, integrations and performance." },
   { role: "Security Engineer", text: "Access control, hardening, audits and incident readiness." },
   { role: "Social Media Manager", text: "Launch content, brand presence and growth after go-live." },
 ];
