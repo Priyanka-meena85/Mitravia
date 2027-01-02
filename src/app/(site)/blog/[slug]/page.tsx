@@ -151,7 +151,7 @@ export default async function PostPage({ params }: Props) {
             : `${site.url}/blog/${post.slug}/opengraph-image`,
           keywords: post.tags.join(", "),
           articleSection: post.category,
-          inLanguage: "en-IN",
+          inLanguage: "en",
           wordCount: post.html.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length,
           author: { "@type": "Person", name: post.author, url: `${site.url}/about` },
           publisher: { "@id": `${site.url}/#organization` },

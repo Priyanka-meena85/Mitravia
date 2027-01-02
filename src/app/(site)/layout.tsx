@@ -30,7 +30,7 @@ const graph = {
       image: `${site.url}/opengraph-image`,
       description: site.description,
       email: site.email,
-      priceRange: "₹₹",
+      priceRange: "$$",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
@@ -44,7 +44,7 @@ const graph = {
         addressRegion: site.location.region,
         addressCountry: site.location.country,
       },
-      areaServed: ["IN", "Worldwide"],
+      areaServed: ["US", "GB", "CA", "AU", "AE", "SG", "Worldwide"],
       founder: { "@id": personId },
       sameAs: [site.founder.linkedin, site.founder.github, site.instagram],
       hasOfferCatalog: {
@@ -76,7 +76,7 @@ const graph = {
       name: site.name,
       alternateName: "Mitravia",
       description: site.description,
-      inLanguage: "en-IN",
+      inLanguage: "en",
       publisher: { "@id": orgId },
       potentialAction: [
         {
@@ -97,7 +97,7 @@ const graph = {
       url: site.url,
       name: `${site.name} — Next.js & Node.js Product Engineering Studio`,
       description: site.description,
-      inLanguage: "en-IN",
+      inLanguage: "en",
       isPartOf: { "@id": `${site.url}/#website` },
       about: { "@id": orgId },
       primaryImageOfPage: `${site.url}/opengraph-image`,

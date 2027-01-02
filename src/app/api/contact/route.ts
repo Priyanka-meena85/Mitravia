@@ -4,7 +4,7 @@ import { securityFailure } from "@/lib/security-errors";
 import { readJsonObject } from "@/lib/admin-api";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 
-const FIELDS = ["name", "email", "company", "phone", "service", "budget", "date", "slot", "message", "type"] as const;
+const FIELDS = ["name", "email", "company", "phone", "service", "budget", "date", "slot", "timezone", "message", "type"] as const;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const WINDOW_MS = 10 * 60 * 1000;

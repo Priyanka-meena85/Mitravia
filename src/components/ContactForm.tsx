@@ -12,8 +12,26 @@ type Status = "idle" | "sending" | "sent" | "error" | "draft";
 type CaptchaState = "loading" | "ready" | "error";
 type Challenge = { question: string; token: string };
 
-const budgets = ["Under ₹50k", "₹50k – ₹1.5L", "₹1.5L – ₹5L", "₹5L+", "Not sure yet"];
-const slots = ["Morning (10am – 1pm IST)", "Afternoon (1pm – 5pm IST)", "Evening (5pm – 8pm IST)"];
+const budgets = ["Under $1,500", "$1,500 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"];
+// Call windows are in India time (IST, UTC+5:30). The visitor sees them converted to their own time zone.
+const SLOT_DEFS = [
+  { name: "Morning", from: 10, to: 13 },
+  { name: "Afternoon", from: 13, to: 17 },
+  { name: "Evening", from: 17, to: 20 },
+];
+const ist = (h: number) => `${h % 12 === 0 ? 12 : h % 12}${h < 12 ? "am" : "pm"}`;
+function slotLabel(s: (typeof SLOT_DEFS)[number], tz: string) {
+  const base = `${s.name} (${ist(s.from)} – ${ist(s.to)} IST)`;
+  if (!tz || tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return base;
+  try {
+    const d = new Date();
+    const at = (h: number) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h - 5, -30));
+    const f = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
+    return `${base} = ${f.format(at(s.from))} – ${f.format(at(s.to))} your time`;
+  } catch {
+    return base;
+  }
+}
 
 const isChallenge = (v: unknown): v is Challenge =>
   !!v && typeof v === "object" && typeof (v as Challenge).question === "string" && typeof (v as Challenge).token === "string" && (v as Challenge).token.length > 0;
@@ -58,6 +76,10 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
   const [captchaError, setCaptchaError] = useState("");
   const [captchaAnswer, setCaptchaAnswer] = useState("");
   const latestRequest = useRef(0);
+  const [tz, setTz] = useState("");
+  useEffect(() => {
+    try { setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch { /* keep IST labels */ }
+  }, []);
   const rootRef = useRef<HTMLDivElement>(null);
   const today = new Date().toISOString().slice(0, 10);
 
@@ -260,7 +282,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
                   <label className="label" htmlFor="slot">Preferred time *</label>
                   <select className="field appearance-none" id="slot" aria-invalid={errors.slot ? true : undefined} aria-describedby={errors.slot ? "slot-err" : undefined} onBlur={(e) => checkField(e.currentTarget.form!, "slot")} name="slot" required defaultValue="">
                     <option value="" disabled className="bg-ink">Pick a slot</option>
-                    {slots.map((s) => <option key={s} className="bg-ink">{s}</option>)}
+                    {SLOT_DEFS.map((s) => { const l = slotLabel(s, tz); return <option key={s.name} value={l} className="bg-ink">{l}</option>; })}
                   </select>
                   <FieldError id="slot" msg={errors.slot} />
                 </div>
@@ -336,6 +358,7 @@ export default function ContactForm({ mode = "contact" }: { mode?: Mode }) {
             </div>
 
             {/* honeypot */}
+            <input type="hidden" name="timezone" value={tz} />
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             <div className="flex flex-col items-start gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-fog">We reply within one business day. Protected against automated spam.</p>
