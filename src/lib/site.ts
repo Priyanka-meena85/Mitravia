@@ -21,7 +21,7 @@ export const site = {
   description:
     "Mitravya is a product engineering studio founded by Priyanka Meena. We design and build custom web apps, SaaS products, portals and marketplaces with Next.js & Node.js — for clinics, restaurants, retail, real estate and any idea you bring. Fast, secure and built to rank on Google.",
   url: resolveSiteUrl(),
-  locale: "en_IN",
+  locale: "en_US",
   email: contactEmail,
   emailHref: `mailto:${contactEmail}`,
   gmailHref:
@@ -187,9 +187,19 @@ export const faqs = [
 ];
 
 /** Starting points and typical timelines, shown on the home and services pages. */
+/** Markets we sell to. Used for structured data and the time-zone note on the contact page. */
+export const markets = [
+  { code: "US", name: "United States", tz: "America/New_York" },
+  { code: "GB", name: "United Kingdom", tz: "Europe/London" },
+  { code: "CA", name: "Canada", tz: "America/Toronto" },
+  { code: "AU", name: "Australia", tz: "Australia/Sydney" },
+  { code: "AE", name: "United Arab Emirates", tz: "Asia/Dubai" },
+  { code: "SG", name: "Singapore", tz: "Asia/Singapore" },
+] as const;
+
 export const pricing = [
-  { name: "Marketing website", price: "Starts under \u20b91 lakh", time: "2\u20133 weeks", text: "A fast, search-ready site for your business. The price depends on pages and features." },
-  { name: "Web app or SaaS MVP", price: "Priced per milestone", time: "6\u201310 weeks", text: "Portals, stores and dashboards. You pay as each part is delivered." },
+  { name: "Marketing website", price: "From USD 3,000", time: "2\u20133 weeks", text: "A fast, search-ready site for your business. The price depends on pages and features." },
+  { name: "Web app or SaaS MVP", price: "Priced per milestone, from USD 8,000", time: "6\u201310 weeks", text: "Portals, stores and dashboards. You pay as each part is delivered." },
   { name: "Not sure yet?", price: "Free 30-minute call", time: "Proposal in 48 hours", text: "Tell us the problem and you get an itemised, fixed-price proposal." },
 ];
 

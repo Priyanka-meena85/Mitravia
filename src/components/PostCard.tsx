@@ -3,7 +3,7 @@ import { ArrowUpRight, Clock } from "@/components/Icons";
 import type { PostMeta } from "@/lib/blog";
 
 export const formatDate = (d: string) =>
-  new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 export default function PostCard({ post, featured = false }: { post: PostMeta; featured?: boolean }) {
   const [a, b] = post.cover;

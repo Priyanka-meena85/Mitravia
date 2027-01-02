@@ -10,3 +10,6 @@ next-env.d.ts
 # local content store (posts/images when MONGODB_URI is not set)
 /data
 .palate
+
+# local SEO planning sheets (not for the public repo)
+/seo-plan/
